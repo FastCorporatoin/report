@@ -1,0 +1,2 @@
+date,window,attempt,startedAt,runId,suite,version,dsrVersion,key,text
+2026-12-03,2026-12-03-morning,1,2026-12-03T03:10:29.7569142Z,20261203-040936-ui-main-home-2050g-slot1,ui-main-home,2050g,,490b9a2122,'I Agree' button not found in 'Setup Wizard'
