@@ -1,2 +1,5 @@
 date,window,attempt,startedAt,runId,suite,version,dsrVersion,key,text
 2026-12-03,2026-12-03-morning,1,2026-12-03T03:10:29.7569142Z,20261203-040936-ui-main-home-2050g-slot1,ui-main-home,2050g,,490b9a2122,'I Agree' button not found in 'Setup Wizard'
+2026-12-06,2026-12-06-morning,1,2026-12-06T03:24:57.1798293Z,20261206-042359-random-apps-2050h-slot3,random-apps,2050h,,68d1c4bed3,Install button not found (or page still loading) for Angry Birds <N>
+2026-12-06,2026-12-06-morning,1,2026-12-06T06:26:02.5010969Z,20261206-072507-ui-installer-2050kb-slot3,ui-installer,2050kb,,e75f3e9a49,page.goto: Timeout <N>ms exceeded.
+2026-12-06,2026-12-06-morning,1,2026-12-06T06:26:02.5010969Z,20261206-072507-ui-installer-2050kb-slot3,ui-installer,2050kb,,864c6fc4ff,Terms of Use page verification failed.
