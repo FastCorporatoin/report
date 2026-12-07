@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>domain_check report</title>
+<style>
+  :root {
+    --bg: #ffffff; --fg: #1a1a1a; --muted: #6b7280; --border: #e5e7eb;
+    --head: #f9fafb; --clean: #15803d; --warn: #b45309; --threat: #b91c1c;
+    --error: #b91c1c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1115; --fg: #e5e7eb; --muted: #9ca3af; --border: #272b33;
+      --head: #161920; --clean: #4ade80; --warn: #fbbf24; --threat: #f87171;
+      --error: #f87171;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px; background: var(--bg); color: var(--fg);
+         font: 15px/1.5 -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .meta { color: var(--muted); margin-bottom: 16px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .pill { padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: 600;
+          border: 1px solid var(--border); }
+  .pill.clean { color: var(--clean); } .pill.warn { color: var(--warn); }
+  .pill.threat, .pill.error { color: var(--threat); }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border);
+           vertical-align: top; }
+  th { background: var(--head); font-size: 12px; text-transform: uppercase;
+        letter-spacing: .04em; color: var(--muted); }
+  td.app { font-weight: 600; }
+  td.app a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+  td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td.details { color: var(--fg); font-size: 13px; word-break: break-word; }
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 12px;
+         font-weight: 600; border: 1px solid currentColor; }
+  .tag.clean { color: var(--clean); } .tag.warn { color: var(--warn); }
+  .tag.threat, .tag.error { color: var(--threat); }
+  .ok { color: var(--clean); } .warn-text { color: var(--warn); font-weight: 600; }
+  .muted { color: var(--muted); }
+  h2 { font-size: 16px; margin: 28px 0 4px; }
+  h2 .muted { font-size: 13px; font-weight: 400; margin-left: 6px; }
+  details.shot summary { cursor: pointer; color: var(--threat); text-decoration: underline; }
+  details.shot img { display: block; max-width: 900px; width: 100%; margin-top: 6px;
+                     border: 1px solid var(--border); border-radius: 4px; }
+</style>
+</head>
+<body>
+  <h1>domain_check</h1>
+  <div class="meta">2026-12-07 08:35 UTC &middot; live versions: 2050g, 2050h, 2050j, 2050ja, 2050kb &middot; tested in the browser: 2050j</div>
+  <div class="pills"><span class="pill clean">32 OK</span></div>
+  <h2>Browser protection <span class="muted">2 of 2 OK</span></h2><table>
+    <thead>
+      <tr><th>Browser</th><th>Status</th><th>Result</th></tr>
+    </thead>
+    <tbody>
+<tr><td class="app">Chrome</td><td><span class="tag clean">OK</span></td><td class="details"><span class="muted">Blocked: dangerous host</span></td></tr>
+<tr><td class="app">Edge</td><td><span class="tag clean">OK</span></td><td class="details"><span class="muted">Blocked: dangerous content</span></td></tr>
+    </tbody>
+  </table>
+<h2>Downloads in the browser <span class="muted">10 of 10 OK</span></h2><table>
+    <thead>
+      <tr><th>Page</th><th>Browser</th><th>Version</th><th>Status</th><th>File</th><th>Notes</th></tr>
+    </thead>
+    <tbody>
+<tr><td class="app">pcappstore.com</td><td>Chrome</td><td class="num">2050j</td><td><span class="tag clean">OK</span></td><td class="num">Setup.exe, 5,032,848 B, signed</td><td class="details"><span class="muted"></span></td></tr>
+<tr><td class="app">pcappstore.com</td><td>Edge</td><td class="num">2050j</td><td><span class="tag clean">OK</span></td><td class="num">Setup.exe, 5,032,848 B, signed</td><td class="details"><span class="muted">reputation unknown, no warning</span></td></tr>
+<tr><td class="app">pcapp.store</td><td>Chrome</td><td class="num">2050j</td><td><span class="tag clean">OK</span></td><td class="num">Setup.exe, 5,032,848 B, signed</td><td class="details"><span class="muted"></span></td></tr>
+<tr><td class="app">pcapp.store</td><td>Edge</td><td class="num">2050j</td><td><span class="tag clean">OK</span></td><td class="num">Setup.exe, 5,032,848 B, signed</td><td class="details"><span class="muted">reputation unknown, no warning</span></td></tr>
+<tr><td class="app">cdn.pcappstore.com</td><td>Chrome</td><td class="num">2050h</td><td><span class="tag clean">OK</span></td><td class="num">Setup.exe, 4,951,952 B, signed</td><td class="details"><span class="muted"></span></td></tr>
+<tr><td class="app">cdn.pcappstore.com</td><td>Edge</td><td class="num">2050h</td><td><span class="tag clean">OK</span></td><td class="num">Setup.exe, 4,951,952 B, signed</td><td class="details"><span class="muted">reputation unknown, no warning</span></td></tr>
+<tr><td class="app">veryfast.io</td><td>Chrome</td><td class="num">2050j</td><td><span class="tag clean">OK</span></td><td class="num">Setup.exe, 5,032,848 B, signed</td><td class="details"><span class="muted"></span></td></tr>
+<tr><td class="app">veryfast.io</td><td>Edge</td><td class="num">2050j</td><td><span class="tag clean">OK</span></td><td class="num">Setup.exe, 5,032,848 B, signed</td><td class="details"><span class="muted">reputation unknown, no warning</span></td></tr>
+<tr><td class="app">themuze.ai</td><td>Chrome</td><td class="num">2050j</td><td><span class="tag clean">OK</span></td><td class="num">Setup.exe, 5,032,848 B, signed</td><td class="details"><span class="muted"></span></td></tr>
+<tr><td class="app">themuze.ai</td><td>Edge</td><td class="num">2050j</td><td><span class="tag clean">OK</span></td><td class="num">Setup.exe, 5,032,848 B, signed</td><td class="details"><span class="muted">reputation unknown, no warning</span></td></tr>
+    </tbody>
+  </table>
+<h2>Landing pages <span class="muted">5 of 5 OK</span></h2><table>
+    <thead>
+      <tr><th>Page</th><th>Status</th><th>Notes</th></tr>
+    </thead>
+    <tbody>
+<tr><td class="app">pcappstore.com</td><td><span class="tag clean">OK</span></td><td class="details"><span class="muted">HTTP 200, download button present</span></td></tr>
+<tr><td class="app">pcapp.store</td><td><span class="tag clean">OK</span></td><td class="details"><span class="muted">HTTP 200, download button present</span></td></tr>
+<tr><td class="app">cdn.pcappstore.com</td><td><span class="tag clean">OK</span></td><td class="details"><span class="muted">HTTP 200, download button present</span></td></tr>
+<tr><td class="app">veryfast.io</td><td><span class="tag clean">OK</span></td><td class="details"><span class="muted">HTTP 200</span></td></tr>
+<tr><td class="app">themuze.ai</td><td><span class="tag clean">OK</span></td><td class="details"><span class="muted">HTTP 200</span></td></tr>
+    </tbody>
+  </table>
+<h2>Download servers <span class="muted">15 of 15 OK</span></h2><table>
+    <thead>
+      <tr><th>Server</th><th>Version</th><th>Status</th><th>Notes</th></tr>
+    </thead>
+    <tbody>
+<tr><td class="app">repcdn.pcapp.store</td><td class="num">2050g</td><td><span class="tag clean">OK</span></td><td class="details"><span class="muted">HTTP 200, 4,906,896 bytes</span></td></tr>
+<tr><td class="app">repcdn.pcapp.store</td><td class="num">2050h</td><td><span class="tag clean">OK</span></td><td class="details"><span class="muted">HTTP 200, 4,951,952 bytes</span></td></tr>
+<tr><td class="app">repcdn.pcapp.store</td><td class="num">2050j</td><td><span class="tag clean">OK</span></td><td class="details"><span class="muted">HTTP 200, 5,032,848 bytes</span></td></tr>
+<tr><td class="app">repcdn.pcapp.store</td><td class="num">2050ja</td><td><span class="tag clean">OK</span></td><td class="details"><span class="muted">HTTP 200, 5,041,040 bytes</span></td></tr>
+<tr><td class="app">repcdn.pcapp.store</td><td class="num">2050kb</td><td><span class="tag clean">OK</span></td><td class="details"><span class="muted">HTTP 200, 5,485,456 bytes</span></td></tr>
+<tr><td class="app">repcdn.veryfast.io</td><td class="num">2050g</td><td><span class="tag clean">OK</span></td><td class="details"><span class="muted">HTTP 200, 4,906,896 bytes</span></td></tr>
+<tr><td class="app">repcdn.veryfast.io</td><td class="num">2050h</td><td><span class="tag clean">OK</span></td><td class="details"><span class="muted">HTTP 200, 4,951,952 bytes</span></td></tr>
+<tr><td class="app">repcdn.veryfast.io</td><td class="num">2050j</td><td><span class="tag clean">OK</span></td><td class="details"><span class="muted">HTTP 200, 5,032,848 bytes</span></td></tr>
+<tr><td class="app">repcdn.veryfast.io</td><td class="num">2050ja</td><td><span class="tag clean">OK</span></td><td class="details"><span class="muted">HTTP 200, 5,041,040 bytes</span></td></tr>
+<tr><td class="app">repcdn.veryfast.io</td><td class="num">2050kb</td><td><span class="tag clean">OK</span></td><td class="details"><span class="muted">HTTP 200, 5,485,456 bytes</span></td></tr>
+<tr><td class="app">cdn.themuze.ai</td><td class="num">2050g</td><td><span class="tag clean">OK</span></td><td class="details"><span class="muted">HTTP 200, 4,906,896 bytes</span></td></tr>
+<tr><td class="app">cdn.themuze.ai</td><td class="num">2050h</td><td><span class="tag clean">OK</span></td><td class="details"><span class="muted">HTTP 200, 4,951,952 bytes</span></td></tr>
+<tr><td class="app">cdn.themuze.ai</td><td class="num">2050j</td><td><span class="tag clean">OK</span></td><td class="details"><span class="muted">HTTP 200, 5,032,848 bytes</span></td></tr>
+<tr><td class="app">cdn.themuze.ai</td><td class="num">2050ja</td><td><span class="tag clean">OK</span></td><td class="details"><span class="muted">HTTP 200, 5,041,040 bytes</span></td></tr>
+<tr><td class="app">cdn.themuze.ai</td><td class="num">2050kb</td><td><span class="tag clean">OK</span></td><td class="details"><span class="muted">HTTP 200, 5,485,456 bytes</span></td></tr>
+    </tbody>
+  </table>
+</body>
+</html>
