@@ -73,3 +73,9 @@ date,window,attempt,startedAt,runId,build,version,dsrVersion,metric,value,allowe
 2026-12-08,2026-12-08-morning,1,2026-12-08T05:51:48.9222810Z,20261208-065056-metrics-2050j-slot4,708,2050j,,PCA CPU (background),1.28,1.38,core(s),-7.2,92.8
 2026-12-08,2026-12-08-morning,1,2026-12-08T07:30:36.8228121Z,20261208-082944-metrics-2050kb-slot1,708,2050kb,,PCA CPU (foreground),1.44,2.76,core(s),-47.8,52.2
 2026-12-08,2026-12-08-morning,1,2026-12-08T07:30:36.8228121Z,20261208-082944-metrics-2050kb-slot1,708,2050kb,,PCA CPU (background),1.35,1.38,core(s),-2.2,97.8
+2026-12-09,2026-12-09-morning,1,2026-12-09T04:05:50.0025124Z,20261209-050455-metrics-2050g-slot1,709,2050g,,PCA CPU (foreground),0.26,2.76,core(s),-90.6,9.4
+2026-12-09,2026-12-09-morning,1,2026-12-09T04:05:50.0025124Z,20261209-050455-metrics-2050g-slot1,709,2050g,,PCA CPU (background),0.19,1.38,core(s),-86.2,13.8
+2026-12-09,2026-12-09-morning,1,2026-12-09T05:56:53.5846923Z,20261209-065600-metrics-2050ja-slot5,709,2050ja,,PCA CPU (foreground),1.19,2.76,core(s),-56.9,43.1
+2026-12-09,2026-12-09-morning,1,2026-12-09T05:56:53.5846923Z,20261209-065600-metrics-2050ja-slot5,709,2050ja,,PCA CPU (background),1.31,1.38,core(s),-5.1,94.9
+2026-12-09,2026-12-09-morning,1,2026-12-09T07:41:36.6230224Z,20261209-084043-metrics-2050kb-slot1,709,2050kb,,PCA CPU (foreground),1.52,2.76,core(s),-44.9,55.1
+2026-12-09,2026-12-09-morning,1,2026-12-09T07:41:36.6230224Z,20261209-084043-metrics-2050kb-slot1,709,2050kb,,PCA CPU (background),1.43,1.38,core(s),3.6,103.6
