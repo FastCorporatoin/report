@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Template background · 9 Dec 2026, 15:24 Kyiv</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --text:#1d2330; --muted:#6b7385; --line:#e3e6eb; --red:#d93a3a; --grey:#8a93a6; --amber:#d98a00; --green:#2f9e5b; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); }
+  main { max-width:1280px; margin:0 auto; padding:28px 24px 60px; }
+  h1 { margin:0 0 4px; font-size:22px; } .meta { color:var(--muted); margin-bottom:20px; }
+  .tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin-bottom:12px; }
+  .tile { display:block; background:var(--card); border:1px solid var(--line); border-top:4px solid var(--grey); border-radius:10px; padding:14px 16px; color:inherit; text-decoration:none; }
+  .tile b { display:block; font-size:28px; } .tile span { color:var(--muted); }
+  .tile.flash { border-top-color:var(--red); } .tile.notOpened { border-top-color:var(--amber); } .tile.pass { border-top-color:var(--green); }
+  .note { color:var(--muted); margin:0 0 26px; }
+  section { margin-top:30px; } h2 { font-size:17px; margin:0 0 12px; } h2 small { color:var(--muted); font-weight:400; font-size:13px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(380px,1fr)); gap:12px; }
+  .card { background:var(--card); border:1px solid var(--line); border-left:4px solid var(--grey); border-radius:10px; padding:12px 14px; }
+  .card.flash { border-left-color:var(--red); } .card.notOpened { border-left-color:var(--amber); } .card.pass { border-left-color:var(--green); }
+  .head { display:flex; gap:8px; align-items:center; flex-wrap:wrap; } .head b { word-break:break-all; }
+  .kind { font-size:11px; font-weight:700; color:#fff; background:var(--text); border-radius:4px; padding:1px 6px; }
+  .tag { margin-left:auto; font-weight:700; color:var(--red); } .tag.dark { color:#444; font-weight:400; margin-left:0; }
+  .detail { color:var(--muted); margin:4px 0 8px; overflow-wrap:anywhere; }
+  .shots { display:flex; gap:8px; } .shot { flex:1; min-width:0; color:var(--muted); text-decoration:none; font-size:12px; text-align:center; }
+  .shot img { width:100%; aspect-ratio:1256/720; object-fit:cover; border:1px solid var(--line); border-radius:6px; background:#fff; display:block; margin-bottom:3px; }
+  .shot.bad img { border:2px solid var(--red); } .shot.bad span { color:var(--red); }
+  details summary { cursor:pointer; color:var(--muted); margin-bottom:10px; }
+</style></head>
+<body><main>
+  <h1>Template background · PP and CC load without a white screen</h1>
+  <div class="meta">9 Dec 2026, 15:24 Kyiv · 213 templates · 2 guids (slot4, slot5) · build #726 · 34 min</div>
+  <div class="tiles"><a class="tile flash" href="#flash"><b>65</b><span>🟥 White flash while loading</span></a><a class="tile whiteAfter" href="#whiteAfter"><b>6</b><span>⬜ White page after it loaded</span></a><a class="tile notOpened" href="#notOpened"><b>0</b><span>⚠️ Did not open</span></a><a class="tile pass" href="#pass"><b>142</b><span>✅ Passed</span></a></div>
+  <p class="note">A page fails when ≥90 % of the screen is white in any frame while it loads on a slow network (300 ms, 100 KB/s), or once loaded with JavaScript off. Times are on that slow network. 🌑 3 with a dark flash: a note, not a failure.</p>
+  <p class="note">Full-size screenshots of every template, passed ones too: <a href="https://bitbucket.org/veryfastio/aqa/pipelines/results/726">build artifacts in Bitbucket</a>, <code>09.12.2026_14-24-00/report.html</code>.</p>
+  <section id="flash"><h2>🟥 White flash while loading <small>65 · the bug this check is for</small></h2><div class="grid">
+  <div class="card flash">
+    <div class="head"><span class="kind">PP</span><b>pp_radio_468x770_r1_dynamic_bundle</b><span class="tag">5.5 s</span></div>
+    <div class="detail">white 5.5 s, from 0.5 s · white with JavaScript off</div>
+    <div class="shots">
+      <a class="shot bad" href="pp_radio_468x770_r1_dynamic_bundle-white-frame.jpg" target="_blank"><img loading="lazy" src="pp_radio_468x770_r1_dynamic_bundle-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot bad" href="pp_radio_468x770_r1_dynamic_bundle-white-without-js.jpg" target="_blank"><img loading="lazy" src="pp_radio_468x770_r1_dynamic_bundle-white-without-js.jpg" alt=""><span>JavaScript off</span></a>
+      <a class="shot " href="pp_radio_468x770_r1_dynamic_bundle-loaded.jpg" target="_blank"><img loading="lazy" src="pp_radio_468x770_r1_dynamic_bundle-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">PP</span><b>pp_radio_468x770_r1_dynamic_bundle_black_friday</b><span class="tag">5.4 s</span></div>
+    <div class="detail">white 5.4 s, from 0.6 s · white with JavaScript off</div>
+    <div class="shots">
+      <a class="shot bad" href="pp_radio_468x770_r1_dynamic_bundle_black_friday-white-frame.jpg" target="_blank"><img loading="lazy" src="pp_radio_468x770_r1_dynamic_bundle_black_friday-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot bad" href="pp_radio_468x770_r1_dynamic_bundle_black_friday-white-without-js.jpg" target="_blank"><img loading="lazy" src="pp_radio_468x770_r1_dynamic_bundle_black_friday-white-without-js.jpg" alt=""><span>JavaScript off</span></a>
+      <a class="shot " href="pp_radio_468x770_r1_dynamic_bundle_black_friday-loaded.jpg" target="_blank"><img loading="lazy" src="pp_radio_468x770_r1_dynamic_bundle_black_friday-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">PP</span><b>pp_radio_full_nba_dynamic_r1</b><span class="tag">5.1 s</span><span class="tag dark">dark 0.3 s</span></div>
+    <div class="detail">white 5.1 s, from 0.6 s · white with JavaScript off</div>
+    <div class="shots">
+      <a class="shot bad" href="pp_radio_full_nba_dynamic_r1-white-frame.jpg" target="_blank"><img loading="lazy" src="pp_radio_full_nba_dynamic_r1-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot bad" href="pp_radio_full_nba_dynamic_r1-white-without-js.jpg" target="_blank"><img loading="lazy" src="pp_radio_full_nba_dynamic_r1-white-without-js.jpg" alt=""><span>JavaScript off</span></a>
+      <a class="shot " href="pp_radio_full_nba_dynamic_r1-dark-frame.jpg" target="_blank"><img loading="lazy" src="pp_radio_full_nba_dynamic_r1-dark-frame.jpg" alt=""><span>dark frame</span></a>
+      <a class="shot " href="pp_radio_full_nba_dynamic_r1-loaded.jpg" target="_blank"><img loading="lazy" src="pp_radio_full_nba_dynamic_r1-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">PP</span><b>pp_radio_468x770_r1_dynamic_black_friday</b><span class="tag">3.9 s</span></div>
+    <div class="detail">white 3.9 s, from 0.5 s · white with JavaScript off</div>
+    <div class="shots">
+      <a class="shot bad" href="pp_radio_468x770_r1_dynamic_black_friday-white-frame.jpg" target="_blank"><img loading="lazy" src="pp_radio_468x770_r1_dynamic_black_friday-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot bad" href="pp_radio_468x770_r1_dynamic_black_friday-white-without-js.jpg" target="_blank"><img loading="lazy" src="pp_radio_468x770_r1_dynamic_black_friday-white-without-js.jpg" alt=""><span>JavaScript off</span></a>
+      <a class="shot " href="pp_radio_468x770_r1_dynamic_black_friday-loaded.jpg" target="_blank"><img loading="lazy" src="pp_radio_468x770_r1_dynamic_black_friday-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">PP</span><b>pp_radio_468x770_r1_dynamic_bundle_halloween</b><span class="tag">3.9 s</span></div>
+    <div class="detail">white 3.9 s, from 0.6 s · white with JavaScript off</div>
+    <div class="shots">
+      <a class="shot bad" href="pp_radio_468x770_r1_dynamic_bundle_halloween-white-frame.jpg" target="_blank"><img loading="lazy" src="pp_radio_468x770_r1_dynamic_bundle_halloween-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot bad" href="pp_radio_468x770_r1_dynamic_bundle_halloween-white-without-js.jpg" target="_blank"><img loading="lazy" src="pp_radio_468x770_r1_dynamic_bundle_halloween-white-without-js.jpg" alt=""><span>JavaScript off</span></a>
+      <a class="shot " href="pp_radio_468x770_r1_dynamic_bundle_halloween-loaded.jpg" target="_blank"><img loading="lazy" src="pp_radio_468x770_r1_dynamic_bundle_halloween-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">PP</span><b>pp_store_product_r2</b><span class="tag">3.7 s</span></div>
+    <div class="detail">white 3.7 s, from 0.6 s · white with JavaScript off</div>
+    <div class="shots">
+      <a class="shot bad" href="pp_store_product_r2-white-frame.jpg" target="_blank"><img loading="lazy" src="pp_store_product_r2-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot bad" href="pp_store_product_r2-white-without-js.jpg" target="_blank"><img loading="lazy" src="pp_store_product_r2-white-without-js.jpg" alt=""><span>JavaScript off</span></a>
+      <a class="shot " href="pp_store_product_r2-loaded.jpg" target="_blank"><img loading="lazy" src="pp_store_product_r2-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">PP</span><b>pp_radio_full_super_bowl_dynamic_r1</b><span class="tag">3.4 s</span></div>
+    <div class="detail">white 3.4 s, from 0.6 s · white with JavaScript off</div>
+    <div class="shots">
+      <a class="shot bad" href="pp_radio_full_super_bowl_dynamic_r1-white-frame.jpg" target="_blank"><img loading="lazy" src="pp_radio_full_super_bowl_dynamic_r1-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot bad" href="pp_radio_full_super_bowl_dynamic_r1-white-without-js.jpg" target="_blank"><img loading="lazy" src="pp_radio_full_super_bowl_dynamic_r1-white-without-js.jpg" alt=""><span>JavaScript off</span></a>
+      <a class="shot " href="pp_radio_full_super_bowl_dynamic_r1-loaded.jpg" target="_blank"><img loading="lazy" src="pp_radio_full_super_bowl_dynamic_r1-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">PP</span><b>pp_radio_468x770_r2_dynamic</b><span class="tag">3.4 s</span></div>
+    <div class="detail">white 3.4 s, from 0.6 s · white with JavaScript off</div>
+    <div class="shots">
+      <a class="shot bad" href="pp_radio_468x770_r2_dynamic-white-frame.jpg" target="_blank"><img loading="lazy" src="pp_radio_468x770_r2_dynamic-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot bad" href="pp_radio_468x770_r2_dynamic-white-without-js.jpg" target="_blank"><img loading="lazy" src="pp_radio_468x770_r2_dynamic-white-without-js.jpg" alt=""><span>JavaScript off</span></a>
+      <a class="shot " href="pp_radio_468x770_r2_dynamic-loaded.jpg" target="_blank"><img loading="lazy" src="pp_radio_468x770_r2_dynamic-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">PP</span><b>pp_radio_full_womans_day_dynamic_r1</b><span class="tag">3.3 s</span></div>
+    <div class="detail">white 3.3 s, from 0.6 s</div>
+    <div class="shots">
+      <a class="shot bad" href="pp_radio_full_womans_day_dynamic_r1-white-frame.jpg" target="_blank"><img loading="lazy" src="pp_radio_full_womans_day_dynamic_r1-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot " href="pp_radio_full_womans_day_dynamic_r1-loaded.jpg" target="_blank"><img loading="lazy" src="pp_radio_full_womans_day_dynamic_r1-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">PP</span><b>pp_radio_iolo_1256x720_r1_dynamic</b><span class="tag">2.9 s</span></div>
+    <div class="detail">white 2.9 s, from 0.6 s · white with JavaScript off</div>
+    <div class="shots">
+      <a class="shot bad" href="pp_radio_iolo_1256x720_r1_dynamic-white-frame.jpg" target="_blank"><img loading="lazy" src="pp_radio_iolo_1256x720_r1_dynamic-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot bad" href="pp_radio_iolo_1256x720_r1_dynamic-white-without-js.jpg" target="_blank"><img loading="lazy" src="pp_radio_iolo_1256x720_r1_dynamic-white-without-js.jpg" alt=""><span>JavaScript off</span></a>
+      <a class="shot " href="pp_radio_iolo_1256x720_r1_dynamic-loaded.jpg" target="_blank"><img loading="lazy" src="pp_radio_iolo_1256x720_r1_dynamic-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">PP</span><b>pp_radio_468x770_r1_dynamic_halloween</b><span class="tag">2.3 s</span></div>
+    <div class="detail">white 2.3 s, from 0.5 s · white with JavaScript off</div>
+    <div class="shots">
+      <a class="shot bad" href="pp_radio_468x770_r1_dynamic_halloween-white-frame.jpg" target="_blank"><img loading="lazy" src="pp_radio_468x770_r1_dynamic_halloween-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot bad" href="pp_radio_468x770_r1_dynamic_halloween-white-without-js.jpg" target="_blank"><img loading="lazy" src="pp_radio_468x770_r1_dynamic_halloween-white-without-js.jpg" alt=""><span>JavaScript off</span></a>
+      <a class="shot " href="pp_radio_468x770_r1_dynamic_halloween-loaded.jpg" target="_blank"><img loading="lazy" src="pp_radio_468x770_r1_dynamic_halloween-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">PP</span><b>pp_radio_468x770_r1_dynamic</b><span class="tag">2.3 s</span></div>
+    <div class="detail">white 2.3 s, from 0.5 s · white with JavaScript off</div>
+    <div class="shots">
+      <a class="shot bad" href="pp_radio_468x770_r1_dynamic-white-frame.jpg" target="_blank"><img loading="lazy" src="pp_radio_468x770_r1_dynamic-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot bad" href="pp_radio_468x770_r1_dynamic-white-without-js.jpg" target="_blank"><img loading="lazy" src="pp_radio_468x770_r1_dynamic-white-without-js.jpg" alt=""><span>JavaScript off</span></a>
+      <a class="shot " href="pp_radio_468x770_r1_dynamic-loaded.jpg" target="_blank"><img loading="lazy" src="pp_radio_468x770_r1_dynamic-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_3e</b><span class="tag">2.1 s</span></div>
+    <div class="detail">white 2.1 s, from 0.9 s</div>
+    <div class="shots">
+      <a class="shot bad" href="cc_form_onboarding_registration_r1_nox_video_3e-white-frame.jpg" target="_blank"><img loading="lazy" src="cc_form_onboarding_registration_r1_nox_video_3e-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot " href="cc_form_onboarding_registration_r1_nox_video_3e-loaded.jpg" target="_blank"><img loading="lazy" src="cc_form_onboarding_registration_r1_nox_video_3e-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_3a</b><span class="tag">2.1 s</span></div>
+    <div class="detail">white 2.1 s, from 0.9 s</div>
+    <div class="shots">
+      <a class="shot bad" href="cc_form_onboarding_registration_r1_nox_video_3a-white-frame.jpg" target="_blank"><img loading="lazy" src="cc_form_onboarding_registration_r1_nox_video_3a-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot " href="cc_form_onboarding_registration_r1_nox_video_3a-loaded.jpg" target="_blank"><img loading="lazy" src="cc_form_onboarding_registration_r1_nox_video_3a-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">PP</span><b>pp_one_cta_470x290_dynamic_r1</b><span class="tag">2.1 s</span></div>
+    <div class="detail">white 2.1 s, from 0.5 s · white with JavaScript off</div>
+    <div class="shots">
+      <a class="shot bad" href="pp_one_cta_470x290_dynamic_r1-white-frame.jpg" target="_blank"><img loading="lazy" src="pp_one_cta_470x290_dynamic_r1-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot bad" href="pp_one_cta_470x290_dynamic_r1-white-without-js.jpg" target="_blank"><img loading="lazy" src="pp_one_cta_470x290_dynamic_r1-white-without-js.jpg" alt=""><span>JavaScript off</span></a>
+      <a class="shot " href="pp_one_cta_470x290_dynamic_r1-loaded.jpg" target="_blank"><img loading="lazy" src="pp_one_cta_470x290_dynamic_r1-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_3c</b><span class="tag">2.0 s</span></div>
+    <div class="detail">white 2.0 s, from 0.9 s</div>
+    <div class="shots">
+      <a class="shot bad" href="cc_form_onboarding_registration_r1_nox_video_3c-white-frame.jpg" target="_blank"><img loading="lazy" src="cc_form_onboarding_registration_r1_nox_video_3c-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot " href="cc_form_onboarding_registration_r1_nox_video_3c-loaded.jpg" target="_blank"><img loading="lazy" src="cc_form_onboarding_registration_r1_nox_video_3c-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">PP</span><b>pp_radio_full_valentine_dynamic_r1</b><span class="tag">1.8 s</span></div>
+    <div class="detail">white 1.8 s, from 0.0 s · white with JavaScript off</div>
+    <div class="shots">
+      <a class="shot bad" href="pp_radio_full_valentine_dynamic_r1-white-frame.jpg" target="_blank"><img loading="lazy" src="pp_radio_full_valentine_dynamic_r1-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot bad" href="pp_radio_full_valentine_dynamic_r1-white-without-js.jpg" target="_blank"><img loading="lazy" src="pp_radio_full_valentine_dynamic_r1-white-without-js.jpg" alt=""><span>JavaScript off</span></a>
+      <a class="shot " href="pp_radio_full_valentine_dynamic_r1-loaded.jpg" target="_blank"><img loading="lazy" src="pp_radio_full_valentine_dynamic_r1-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">PP</span><b>pp_card_full_gift_dynamic_r1</b><span class="tag">1.7 s</span></div>
+    <div class="detail">white 1.7 s, from 0.5 s · white with JavaScript off</div>
+    <div class="shots">
+      <a class="shot bad" href="pp_card_full_gift_dynamic_r1-white-frame.jpg" target="_blank"><img loading="lazy" src="pp_card_full_gift_dynamic_r1-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot bad" href="pp_card_full_gift_dynamic_r1-white-without-js.jpg" target="_blank"><img loading="lazy" src="pp_card_full_gift_dynamic_r1-white-without-js.jpg" alt=""><span>JavaScript off</span></a>
+      <a class="shot " href="pp_card_full_gift_dynamic_r1-loaded.jpg" target="_blank"><img loading="lazy" src="pp_card_full_gift_dynamic_r1-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_3d</b><span class="tag">1.6 s</span></div>
+    <div class="detail">white 1.6 s, from 0.9 s · white with JavaScript off</div>
+    <div class="shots">
+      <a class="shot bad" href="cc_form_onboarding_registration_r1_nox_video_3d-white-frame.jpg" target="_blank"><img loading="lazy" src="cc_form_onboarding_registration_r1_nox_video_3d-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot bad" href="cc_form_onboarding_registration_r1_nox_video_3d-white-without-js.jpg" target="_blank"><img loading="lazy" src="cc_form_onboarding_registration_r1_nox_video_3d-white-without-js.jpg" alt=""><span>JavaScript off</span></a>
+      <a class="shot " href="cc_form_onboarding_registration_r1_nox_video_3d-loaded.jpg" target="_blank"><img loading="lazy" src="cc_form_onboarding_registration_r1_nox_video_3d-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_3b</b><span class="tag">1.6 s</span></div>
+    <div class="detail">white 1.6 s, from 1.0 s · white with JavaScript off</div>
+    <div class="shots">
+      <a class="shot bad" href="cc_form_onboarding_registration_r1_nox_video_3b-white-frame.jpg" target="_blank"><img loading="lazy" src="cc_form_onboarding_registration_r1_nox_video_3b-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot bad" href="cc_form_onboarding_registration_r1_nox_video_3b-white-without-js.jpg" target="_blank"><img loading="lazy" src="cc_form_onboarding_registration_r1_nox_video_3b-white-without-js.jpg" alt=""><span>JavaScript off</span></a>
+      <a class="shot " href="cc_form_onboarding_registration_r1_nox_video_3b-loaded.jpg" target="_blank"><img loading="lazy" src="cc_form_onboarding_registration_r1_nox_video_3b-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">PP</span><b>pp_store_product_bundle_r1</b><span class="tag">1.4 s</span></div>
+    <div class="detail">white 1.4 s, from 0.5 s · white with JavaScript off</div>
+    <div class="shots">
+      <a class="shot bad" href="pp_store_product_bundle_r1-white-frame.jpg" target="_blank"><img loading="lazy" src="pp_store_product_bundle_r1-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot bad" href="pp_store_product_bundle_r1-white-without-js.jpg" target="_blank"><img loading="lazy" src="pp_store_product_bundle_r1-white-without-js.jpg" alt=""><span>JavaScript off</span></a>
+      <a class="shot " href="pp_store_product_bundle_r1-loaded.jpg" target="_blank"><img loading="lazy" src="pp_store_product_bundle_r1-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">PP</span><b>pp_radio_full_onboarding_r11_dynamic_black_friday</b><span class="tag">1.4 s</span><span class="tag dark">dark 0.2 s</span></div>
+    <div class="detail">white 1.4 s, from 0.6 s · white with JavaScript off</div>
+    <div class="shots">
+      <a class="shot bad" href="pp_radio_full_onboarding_r11_dynamic_black_friday-white-frame.jpg" target="_blank"><img loading="lazy" src="pp_radio_full_onboarding_r11_dynamic_black_friday-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot bad" href="pp_radio_full_onboarding_r11_dynamic_black_friday-white-without-js.jpg" target="_blank"><img loading="lazy" src="pp_radio_full_onboarding_r11_dynamic_black_friday-white-without-js.jpg" alt=""><span>JavaScript off</span></a>
+      <a class="shot " href="pp_radio_full_onboarding_r11_dynamic_black_friday-dark-frame.jpg" target="_blank"><img loading="lazy" src="pp_radio_full_onboarding_r11_dynamic_black_friday-dark-frame.jpg" alt=""><span>dark frame</span></a>
+      <a class="shot " href="pp_radio_full_onboarding_r11_dynamic_black_friday-loaded.jpg" target="_blank"><img loading="lazy" src="pp_radio_full_onboarding_r11_dynamic_black_friday-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">CC</span><b>cc_store_1200x800_r1_blue</b><span class="tag">1.1 s</span></div>
+    <div class="detail">white 1.1 s, from 0.9 s · white with JavaScript off</div>
+    <div class="shots">
+      <a class="shot bad" href="cc_store_1200x800_r1_blue-white-frame.jpg" target="_blank"><img loading="lazy" src="cc_store_1200x800_r1_blue-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot bad" href="cc_store_1200x800_r1_blue-white-without-js.jpg" target="_blank"><img loading="lazy" src="cc_store_1200x800_r1_blue-white-without-js.jpg" alt=""><span>JavaScript off</span></a>
+      <a class="shot " href="cc_store_1200x800_r1_blue-loaded.jpg" target="_blank"><img loading="lazy" src="cc_store_1200x800_r1_blue-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">CC</span><b>cc_store_1200x800_r1</b><span class="tag">1.1 s</span></div>
+    <div class="detail">white 1.1 s, from 0.9 s · white with JavaScript off</div>
+    <div class="shots">
+      <a class="shot bad" href="cc_store_1200x800_r1-white-frame.jpg" target="_blank"><img loading="lazy" src="cc_store_1200x800_r1-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot bad" href="cc_store_1200x800_r1-white-without-js.jpg" target="_blank"><img loading="lazy" src="cc_store_1200x800_r1-white-without-js.jpg" alt=""><span>JavaScript off</span></a>
+      <a class="shot " href="cc_store_1200x800_r1-loaded.jpg" target="_blank"><img loading="lazy" src="cc_store_1200x800_r1-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">CC</span><b>cc_store_1200x800_r1_bright</b><span class="tag">1.1 s</span></div>
+    <div class="detail">white 1.1 s, from 0.9 s</div>
+    <div class="shots">
+      <a class="shot bad" href="cc_store_1200x800_r1_bright-white-frame.jpg" target="_blank"><img loading="lazy" src="cc_store_1200x800_r1_bright-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot " href="cc_store_1200x800_r1_bright-loaded.jpg" target="_blank"><img loading="lazy" src="cc_store_1200x800_r1_bright-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">CC</span><b>cc_store_1200x800_r1_valid</b><span class="tag">0.9 s</span></div>
+    <div class="detail">white 0.9 s, from 1.1 s · white with JavaScript off</div>
+    <div class="shots">
+      <a class="shot bad" href="cc_store_1200x800_r1_valid-white-frame.jpg" target="_blank"><img loading="lazy" src="cc_store_1200x800_r1_valid-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot bad" href="cc_store_1200x800_r1_valid-white-without-js.jpg" target="_blank"><img loading="lazy" src="cc_store_1200x800_r1_valid-white-without-js.jpg" alt=""><span>JavaScript off</span></a>
+      <a class="shot " href="cc_store_1200x800_r1_valid-loaded.jpg" target="_blank"><img loading="lazy" src="cc_store_1200x800_r1_valid-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">CC</span><b>cc_form_store_820x492_r1</b><span class="tag">0.9 s</span></div>
+    <div class="detail">white 0.9 s, from 0.9 s · white with JavaScript off</div>
+    <div class="shots">
+      <a class="shot bad" href="cc_form_store_820x492_r1-white-frame.jpg" target="_blank"><img loading="lazy" src="cc_form_store_820x492_r1-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot bad" href="cc_form_store_820x492_r1-white-without-js.jpg" target="_blank"><img loading="lazy" src="cc_form_store_820x492_r1-white-without-js.jpg" alt=""><span>JavaScript off</span></a>
+      <a class="shot " href="cc_form_store_820x492_r1-loaded.jpg" target="_blank"><img loading="lazy" src="cc_form_store_820x492_r1-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">CC</span><b>cc_form_full_1296_r1_purple_paypal_gpay</b><span class="tag">0.9 s</span></div>
+    <div class="detail">white 0.9 s, from 0.9 s · white with JavaScript off</div>
+    <div class="shots">
+      <a class="shot bad" href="cc_form_full_1296_r1_purple_paypal_gpay-white-frame.jpg" target="_blank"><img loading="lazy" src="cc_form_full_1296_r1_purple_paypal_gpay-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot bad" href="cc_form_full_1296_r1_purple_paypal_gpay-white-without-js.jpg" target="_blank"><img loading="lazy" src="cc_form_full_1296_r1_purple_paypal_gpay-white-without-js.jpg" alt=""><span>JavaScript off</span></a>
+      <a class="shot " href="cc_form_full_1296_r1_purple_paypal_gpay-loaded.jpg" target="_blank"><img loading="lazy" src="cc_form_full_1296_r1_purple_paypal_gpay-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">CC</span><b>cc_form_store_r2_blue_valid</b><span class="tag">0.9 s</span></div>
+    <div class="detail">white 0.9 s, from 0.9 s · white with JavaScript off</div>
+    <div class="shots">
+      <a class="shot bad" href="cc_form_store_r2_blue_valid-white-frame.jpg" target="_blank"><img loading="lazy" src="cc_form_store_r2_blue_valid-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot bad" href="cc_form_store_r2_blue_valid-white-without-js.jpg" target="_blank"><img loading="lazy" src="cc_form_store_r2_blue_valid-white-without-js.jpg" alt=""><span>JavaScript off</span></a>
+      <a class="shot " href="cc_form_store_r2_blue_valid-loaded.jpg" target="_blank"><img loading="lazy" src="cc_form_store_r2_blue_valid-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">CC</span><b>cc_form_full_1296_r2_purple</b><span class="tag">0.8 s</span></div>
+    <div class="detail">white 0.8 s, from 0.9 s · white with JavaScript off</div>
+    <div class="shots">
+      <a class="shot bad" href="cc_form_full_1296_r2_purple-white-frame.jpg" target="_blank"><img loading="lazy" src="cc_form_full_1296_r2_purple-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot bad" href="cc_form_full_1296_r2_purple-white-without-js.jpg" target="_blank"><img loading="lazy" src="cc_form_full_1296_r2_purple-white-without-js.jpg" alt=""><span>JavaScript off</span></a>
+      <a class="shot " href="cc_form_full_1296_r2_purple-loaded.jpg" target="_blank"><img loading="lazy" src="cc_form_full_1296_r2_purple-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">CC</span><b>cc_form_store_r3_blue</b><span class="tag">0.8 s</span></div>
+    <div class="detail">white 0.8 s, from 0.9 s · white with JavaScript off</div>
+    <div class="shots">
+      <a class="shot bad" href="cc_form_store_r3_blue-white-frame.jpg" target="_blank"><img loading="lazy" src="cc_form_store_r3_blue-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot bad" href="cc_form_store_r3_blue-white-without-js.jpg" target="_blank"><img loading="lazy" src="cc_form_store_r3_blue-white-without-js.jpg" alt=""><span>JavaScript off</span></a>
+      <a class="shot " href="cc_form_store_r3_blue-loaded.jpg" target="_blank"><img loading="lazy" src="cc_form_store_r3_blue-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">CC</span><b>cc_form_full_1296_r2_purple_gbp</b><span class="tag">0.8 s</span></div>
+    <div class="detail">white 0.8 s, from 0.9 s · white with JavaScript off</div>
+    <div class="shots">
+      <a class="shot bad" href="cc_form_full_1296_r2_purple_gbp-white-frame.jpg" target="_blank"><img loading="lazy" src="cc_form_full_1296_r2_purple_gbp-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot bad" href="cc_form_full_1296_r2_purple_gbp-white-without-js.jpg" target="_blank"><img loading="lazy" src="cc_form_full_1296_r2_purple_gbp-white-without-js.jpg" alt=""><span>JavaScript off</span></a>
+      <a class="shot " href="cc_form_full_1296_r2_purple_gbp-loaded.jpg" target="_blank"><img loading="lazy" src="cc_form_full_1296_r2_purple_gbp-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">CC</span><b>cc_form_store_r2_blue</b><span class="tag">0.8 s</span></div>
+    <div class="detail">white 0.8 s, from 0.9 s · white with JavaScript off</div>
+    <div class="shots">
+      <a class="shot bad" href="cc_form_store_r2_blue-white-frame.jpg" target="_blank"><img loading="lazy" src="cc_form_store_r2_blue-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot bad" href="cc_form_store_r2_blue-white-without-js.jpg" target="_blank"><img loading="lazy" src="cc_form_store_r2_blue-white-without-js.jpg" alt=""><span>JavaScript off</span></a>
+      <a class="shot " href="cc_form_store_r2_blue-loaded.jpg" target="_blank"><img loading="lazy" src="cc_form_store_r2_blue-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">CC</span><b>cc_form_full_1060x600_r3_no_back_paypal_gpay</b><span class="tag">0.8 s</span></div>
+    <div class="detail">white 0.8 s, from 0.9 s</div>
+    <div class="shots">
+      <a class="shot bad" href="cc_form_full_1060x600_r3_no_back_paypal_gpay-white-frame.jpg" target="_blank"><img loading="lazy" src="cc_form_full_1060x600_r3_no_back_paypal_gpay-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot " href="cc_form_full_1060x600_r3_no_back_paypal_gpay-loaded.jpg" target="_blank"><img loading="lazy" src="cc_form_full_1060x600_r3_no_back_paypal_gpay-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">CC</span><b>cc_form_full_1296_r1_purple_paypal</b><span class="tag">0.8 s</span></div>
+    <div class="detail">white 0.8 s, from 0.9 s · white with JavaScript off</div>
+    <div class="shots">
+      <a class="shot bad" href="cc_form_full_1296_r1_purple_paypal-white-frame.jpg" target="_blank"><img loading="lazy" src="cc_form_full_1296_r1_purple_paypal-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot bad" href="cc_form_full_1296_r1_purple_paypal-white-without-js.jpg" target="_blank"><img loading="lazy" src="cc_form_full_1296_r1_purple_paypal-white-without-js.jpg" alt=""><span>JavaScript off</span></a>
+      <a class="shot " href="cc_form_full_1296_r1_purple_paypal-loaded.jpg" target="_blank"><img loading="lazy" src="cc_form_full_1296_r1_purple_paypal-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">CC</span><b>cc_form_store_r2</b><span class="tag">0.8 s</span></div>
+    <div class="detail">white 0.8 s, from 0.9 s · white with JavaScript off</div>
+    <div class="shots">
+      <a class="shot bad" href="cc_form_store_r2-white-frame.jpg" target="_blank"><img loading="lazy" src="cc_form_store_r2-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot bad" href="cc_form_store_r2-white-without-js.jpg" target="_blank"><img loading="lazy" src="cc_form_store_r2-white-without-js.jpg" alt=""><span>JavaScript off</span></a>
+      <a class="shot " href="cc_form_store_r2-loaded.jpg" target="_blank"><img loading="lazy" src="cc_form_store_r2-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">CC</span><b>cc_form_store_r3_purple</b><span class="tag">0.7 s</span></div>
+    <div class="detail">white 0.7 s, from 0.9 s · white with JavaScript off</div>
+    <div class="shots">
+      <a class="shot bad" href="cc_form_store_r3_purple-white-frame.jpg" target="_blank"><img loading="lazy" src="cc_form_store_r3_purple-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot bad" href="cc_form_store_r3_purple-white-without-js.jpg" target="_blank"><img loading="lazy" src="cc_form_store_r3_purple-white-without-js.jpg" alt=""><span>JavaScript off</span></a>
+      <a class="shot " href="cc_form_store_r3_purple-loaded.jpg" target="_blank"><img loading="lazy" src="cc_form_store_r3_purple-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">CC</span><b>cc_form_full_1296_r1_purple</b><span class="tag">0.7 s</span></div>
+    <div class="detail">white 0.7 s, from 0.9 s · white with JavaScript off</div>
+    <div class="shots">
+      <a class="shot bad" href="cc_form_full_1296_r1_purple-white-frame.jpg" target="_blank"><img loading="lazy" src="cc_form_full_1296_r1_purple-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot bad" href="cc_form_full_1296_r1_purple-white-without-js.jpg" target="_blank"><img loading="lazy" src="cc_form_full_1296_r1_purple-white-without-js.jpg" alt=""><span>JavaScript off</span></a>
+      <a class="shot " href="cc_form_full_1296_r1_purple-loaded.jpg" target="_blank"><img loading="lazy" src="cc_form_full_1296_r1_purple-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">CC</span><b>cc_form_full_1296_r1_purple_gbp</b><span class="tag">0.7 s</span></div>
+    <div class="detail">white 0.7 s, from 0.9 s · white with JavaScript off</div>
+    <div class="shots">
+      <a class="shot bad" href="cc_form_full_1296_r1_purple_gbp-white-frame.jpg" target="_blank"><img loading="lazy" src="cc_form_full_1296_r1_purple_gbp-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot bad" href="cc_form_full_1296_r1_purple_gbp-white-without-js.jpg" target="_blank"><img loading="lazy" src="cc_form_full_1296_r1_purple_gbp-white-without-js.jpg" alt=""><span>JavaScript off</span></a>
+      <a class="shot " href="cc_form_full_1296_r1_purple_gbp-loaded.jpg" target="_blank"><img loading="lazy" src="cc_form_full_1296_r1_purple_gbp-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">CC</span><b>cc_form_full_1060x600_r3_no_back_gpay</b><span class="tag">0.6 s</span></div>
+    <div class="detail">white 0.6 s, from 0.9 s</div>
+    <div class="shots">
+      <a class="shot bad" href="cc_form_full_1060x600_r3_no_back_gpay-white-frame.jpg" target="_blank"><img loading="lazy" src="cc_form_full_1060x600_r3_no_back_gpay-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot " href="cc_form_full_1060x600_r3_no_back_gpay-loaded.jpg" target="_blank"><img loading="lazy" src="cc_form_full_1060x600_r3_no_back_gpay-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">CC</span><b>cc_form_full_store_r1_purple</b><span class="tag">0.6 s</span></div>
+    <div class="detail">white 0.6 s, from 0.9 s · white with JavaScript off</div>
+    <div class="shots">
+      <a class="shot bad" href="cc_form_full_store_r1_purple-white-frame.jpg" target="_blank"><img loading="lazy" src="cc_form_full_store_r1_purple-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot bad" href="cc_form_full_store_r1_purple-white-without-js.jpg" target="_blank"><img loading="lazy" src="cc_form_full_store_r1_purple-white-without-js.jpg" alt=""><span>JavaScript off</span></a>
+      <a class="shot " href="cc_form_full_store_r1_purple-loaded.jpg" target="_blank"><img loading="lazy" src="cc_form_full_store_r1_purple-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">CC</span><b>cc_form_full_1460x720_r01_scarcity</b><span class="tag">0.6 s</span></div>
+    <div class="detail">white 0.6 s, from 0.9 s</div>
+    <div class="shots">
+      <a class="shot bad" href="cc_form_full_1460x720_r01_scarcity-white-frame.jpg" target="_blank"><img loading="lazy" src="cc_form_full_1460x720_r01_scarcity-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot " href="cc_form_full_1460x720_r01_scarcity-loaded.jpg" target="_blank"><img loading="lazy" src="cc_form_full_1460x720_r01_scarcity-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">CC</span><b>cc_form_full_1460x720_r01_fomo</b><span class="tag">0.5 s</span></div>
+    <div class="detail">white 0.5 s, from 0.9 s</div>
+    <div class="shots">
+      <a class="shot bad" href="cc_form_full_1460x720_r01_fomo-white-frame.jpg" target="_blank"><img loading="lazy" src="cc_form_full_1460x720_r01_fomo-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot " href="cc_form_full_1460x720_r01_fomo-loaded.jpg" target="_blank"><img loading="lazy" src="cc_form_full_1460x720_r01_fomo-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">CC</span><b>cc_form_full_1460x720_r01_timer_1</b><span class="tag">0.5 s</span></div>
+    <div class="detail">white 0.5 s, from 0.9 s</div>
+    <div class="shots">
+      <a class="shot bad" href="cc_form_full_1460x720_r01_timer_1-white-frame.jpg" target="_blank"><img loading="lazy" src="cc_form_full_1460x720_r01_timer_1-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot " href="cc_form_full_1460x720_r01_timer_1-loaded.jpg" target="_blank"><img loading="lazy" src="cc_form_full_1460x720_r01_timer_1-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">CC</span><b>cc_form_full_1460x720_r02_addon_1</b><span class="tag">0.5 s</span></div>
+    <div class="detail">white 0.5 s, from 0.9 s</div>
+    <div class="shots">
+      <a class="shot bad" href="cc_form_full_1460x720_r02_addon_1-white-frame.jpg" target="_blank"><img loading="lazy" src="cc_form_full_1460x720_r02_addon_1-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot " href="cc_form_full_1460x720_r02_addon_1-loaded.jpg" target="_blank"><img loading="lazy" src="cc_form_full_1460x720_r02_addon_1-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">CC</span><b>cc_form_full_1460x720_r02_addon_2</b><span class="tag">0.5 s</span></div>
+    <div class="detail">white 0.5 s, from 0.9 s</div>
+    <div class="shots">
+      <a class="shot bad" href="cc_form_full_1460x720_r02_addon_2-white-frame.jpg" target="_blank"><img loading="lazy" src="cc_form_full_1460x720_r02_addon_2-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot " href="cc_form_full_1460x720_r02_addon_2-loaded.jpg" target="_blank"><img loading="lazy" src="cc_form_full_1460x720_r02_addon_2-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">CC</span><b>cc_form_full_1460x720_r01_scarcity_fomo</b><span class="tag">0.5 s</span></div>
+    <div class="detail">white 0.5 s, from 0.9 s</div>
+    <div class="shots">
+      <a class="shot bad" href="cc_form_full_1460x720_r01_scarcity_fomo-white-frame.jpg" target="_blank"><img loading="lazy" src="cc_form_full_1460x720_r01_scarcity_fomo-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot " href="cc_form_full_1460x720_r01_scarcity_fomo-loaded.jpg" target="_blank"><img loading="lazy" src="cc_form_full_1460x720_r01_scarcity_fomo-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">CC</span><b>cc_form_full_1460x720_r02_paypal</b><span class="tag">0.5 s</span></div>
+    <div class="detail">white 0.5 s, from 0.9 s</div>
+    <div class="shots">
+      <a class="shot bad" href="cc_form_full_1460x720_r02_paypal-white-frame.jpg" target="_blank"><img loading="lazy" src="cc_form_full_1460x720_r02_paypal-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot " href="cc_form_full_1460x720_r02_paypal-loaded.jpg" target="_blank"><img loading="lazy" src="cc_form_full_1460x720_r02_paypal-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">CC</span><b>cc_coupon_full_1460x720_r1</b><span class="tag">0.5 s</span></div>
+    <div class="detail">white 0.5 s, from 1.0 s</div>
+    <div class="shots">
+      <a class="shot bad" href="cc_coupon_full_1460x720_r1-white-frame.jpg" target="_blank"><img loading="lazy" src="cc_coupon_full_1460x720_r1-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot " href="cc_coupon_full_1460x720_r1-loaded.jpg" target="_blank"><img loading="lazy" src="cc_coupon_full_1460x720_r1-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">CC</span><b>cc_form_coupon_full_1460x720_r2</b><span class="tag">0.5 s</span></div>
+    <div class="detail">white 0.5 s, from 0.9 s</div>
+    <div class="shots">
+      <a class="shot bad" href="cc_form_coupon_full_1460x720_r2-white-frame.jpg" target="_blank"><img loading="lazy" src="cc_form_coupon_full_1460x720_r2-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot " href="cc_form_coupon_full_1460x720_r2-loaded.jpg" target="_blank"><img loading="lazy" src="cc_form_coupon_full_1460x720_r2-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">CC</span><b>cc_form_full_1460x720_r01_review</b><span class="tag">0.5 s</span></div>
+    <div class="detail">white 0.5 s, from 0.9 s</div>
+    <div class="shots">
+      <a class="shot bad" href="cc_form_full_1460x720_r01_review-white-frame.jpg" target="_blank"><img loading="lazy" src="cc_form_full_1460x720_r01_review-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot " href="cc_form_full_1460x720_r01_review-loaded.jpg" target="_blank"><img loading="lazy" src="cc_form_full_1460x720_r01_review-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">CC</span><b>cc_form_sa_full_1460x720_r1</b><span class="tag">0.5 s</span></div>
+    <div class="detail">white 0.5 s, from 0.9 s</div>
+    <div class="shots">
+      <a class="shot bad" href="cc_form_sa_full_1460x720_r1-white-frame.jpg" target="_blank"><img loading="lazy" src="cc_form_sa_full_1460x720_r1-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot " href="cc_form_sa_full_1460x720_r1-loaded.jpg" target="_blank"><img loading="lazy" src="cc_form_sa_full_1460x720_r1-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">CC</span><b>cc_form_fast_800x425_r3</b><span class="tag">0.4 s</span></div>
+    <div class="detail">white 0.4 s, from 0.9 s</div>
+    <div class="shots">
+      <a class="shot bad" href="cc_form_fast_800x425_r3-white-frame.jpg" target="_blank"><img loading="lazy" src="cc_form_fast_800x425_r3-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot " href="cc_form_fast_800x425_r3-loaded.jpg" target="_blank"><img loading="lazy" src="cc_form_fast_800x425_r3-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">CC</span><b>cc_form_full_1060x600_r2_no_back_coupon_1</b><span class="tag">0.4 s</span></div>
+    <div class="detail">white 0.4 s, from 0.9 s</div>
+    <div class="shots">
+      <a class="shot bad" href="cc_form_full_1060x600_r2_no_back_coupon_1-white-frame.jpg" target="_blank"><img loading="lazy" src="cc_form_full_1060x600_r2_no_back_coupon_1-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot " href="cc_form_full_1060x600_r2_no_back_coupon_1-loaded.jpg" target="_blank"><img loading="lazy" src="cc_form_full_1060x600_r2_no_back_coupon_1-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">CC</span><b>cc_form_full_1060x600_r2_no_back_timer_1</b><span class="tag">0.4 s</span></div>
+    <div class="detail">white 0.4 s, from 0.9 s</div>
+    <div class="shots">
+      <a class="shot bad" href="cc_form_full_1060x600_r2_no_back_timer_1-white-frame.jpg" target="_blank"><img loading="lazy" src="cc_form_full_1060x600_r2_no_back_timer_1-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot " href="cc_form_full_1060x600_r2_no_back_timer_1-loaded.jpg" target="_blank"><img loading="lazy" src="cc_form_full_1060x600_r2_no_back_timer_1-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">CC</span><b>cc_form_full_1060x600_r2_no_back_timer_2</b><span class="tag">0.4 s</span></div>
+    <div class="detail">white 0.4 s, from 0.9 s</div>
+    <div class="shots">
+      <a class="shot bad" href="cc_form_full_1060x600_r2_no_back_timer_2-white-frame.jpg" target="_blank"><img loading="lazy" src="cc_form_full_1060x600_r2_no_back_timer_2-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot " href="cc_form_full_1060x600_r2_no_back_timer_2-loaded.jpg" target="_blank"><img loading="lazy" src="cc_form_full_1060x600_r2_no_back_timer_2-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">CC</span><b>cc_form_full_1060x600_r2_no_back_addon_2</b><span class="tag">0.4 s</span></div>
+    <div class="detail">white 0.4 s, from 1.0 s</div>
+    <div class="shots">
+      <a class="shot bad" href="cc_form_full_1060x600_r2_no_back_addon_2-white-frame.jpg" target="_blank"><img loading="lazy" src="cc_form_full_1060x600_r2_no_back_addon_2-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot " href="cc_form_full_1060x600_r2_no_back_addon_2-loaded.jpg" target="_blank"><img loading="lazy" src="cc_form_full_1060x600_r2_no_back_addon_2-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">CC</span><b>cc_form_full_1060x600_r2_no_back_addon_1</b><span class="tag">0.4 s</span></div>
+    <div class="detail">white 0.4 s, from 0.9 s</div>
+    <div class="shots">
+      <a class="shot bad" href="cc_form_full_1060x600_r2_no_back_addon_1-white-frame.jpg" target="_blank"><img loading="lazy" src="cc_form_full_1060x600_r2_no_back_addon_1-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot " href="cc_form_full_1060x600_r2_no_back_addon_1-loaded.jpg" target="_blank"><img loading="lazy" src="cc_form_full_1060x600_r2_no_back_addon_1-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">CC</span><b>cc_form_fast_776x428_r1</b><span class="tag">0.0 s</span></div>
+    <div class="detail">white 0.0 s, from 0.9 s</div>
+    <div class="shots">
+      <a class="shot bad" href="cc_form_fast_776x428_r1-white-frame.jpg" target="_blank"><img loading="lazy" src="cc_form_fast_776x428_r1-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot " href="cc_form_fast_776x428_r1-loaded.jpg" target="_blank"><img loading="lazy" src="cc_form_fast_776x428_r1-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">CC</span><b>cc_form_fast_800x425_r2</b><span class="tag">0.0 s</span></div>
+    <div class="detail">white 0.0 s, from 0.9 s</div>
+    <div class="shots">
+      <a class="shot bad" href="cc_form_fast_800x425_r2-white-frame.jpg" target="_blank"><img loading="lazy" src="cc_form_fast_800x425_r2-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot " href="cc_form_fast_800x425_r2-loaded.jpg" target="_blank"><img loading="lazy" src="cc_form_fast_800x425_r2-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">CC</span><b>cc_form_fast_800x425_r4</b><span class="tag">0.0 s</span></div>
+    <div class="detail">white 0.0 s, from 0.9 s</div>
+    <div class="shots">
+      <a class="shot bad" href="cc_form_fast_800x425_r4-white-frame.jpg" target="_blank"><img loading="lazy" src="cc_form_fast_800x425_r4-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot " href="cc_form_fast_800x425_r4-loaded.jpg" target="_blank"><img loading="lazy" src="cc_form_fast_800x425_r4-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_auth</b></div>
+    <div class="detail">white only with JavaScript off</div>
+    <div class="shots">
+      <a class="shot bad" href="cc_form_onboarding_registration_r1_nox_video_auth-white-without-js.jpg" target="_blank"><img loading="lazy" src="cc_form_onboarding_registration_r1_nox_video_auth-white-without-js.jpg" alt=""><span>JavaScript off</span></a>
+      <a class="shot " href="cc_form_onboarding_registration_r1_nox_video_auth-loaded.jpg" target="_blank"><img loading="lazy" src="cc_form_onboarding_registration_r1_nox_video_auth-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_auth_2</b></div>
+    <div class="detail">white only with JavaScript off</div>
+    <div class="shots">
+      <a class="shot bad" href="cc_form_onboarding_registration_r1_nox_video_auth_2-white-without-js.jpg" target="_blank"><img loading="lazy" src="cc_form_onboarding_registration_r1_nox_video_auth_2-white-without-js.jpg" alt=""><span>JavaScript off</span></a>
+      <a class="shot " href="cc_form_onboarding_registration_r1_nox_video_auth_2-loaded.jpg" target="_blank"><img loading="lazy" src="cc_form_onboarding_registration_r1_nox_video_auth_2-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_video_2_policy_text_1</b></div>
+    <div class="detail">white only with JavaScript off</div>
+    <div class="shots">
+      <a class="shot bad" href="cc_form_onboarding_registration_r1_video_2_policy_text_1-white-without-js.jpg" target="_blank"><img loading="lazy" src="cc_form_onboarding_registration_r1_video_2_policy_text_1-white-without-js.jpg" alt=""><span>JavaScript off</span></a>
+      <a class="shot " href="cc_form_onboarding_registration_r1_video_2_policy_text_1-loaded.jpg" target="_blank"><img loading="lazy" src="cc_form_onboarding_registration_r1_video_2_policy_text_1-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_video_2_policy_text_1a</b></div>
+    <div class="detail">white only with JavaScript off</div>
+    <div class="shots">
+      <a class="shot bad" href="cc_form_onboarding_registration_r1_video_2_policy_text_1a-white-without-js.jpg" target="_blank"><img loading="lazy" src="cc_form_onboarding_registration_r1_video_2_policy_text_1a-white-without-js.jpg" alt=""><span>JavaScript off</span></a>
+      <a class="shot " href="cc_form_onboarding_registration_r1_video_2_policy_text_1a-loaded.jpg" target="_blank"><img loading="lazy" src="cc_form_onboarding_registration_r1_video_2_policy_text_1a-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div></div></section><section id="whiteAfter"><h2>⬜ White page after it loaded <small>6 · white or light grey by design? confirm, then exclude</small></h2><div class="grid">
+  <div class="card whiteAfter">
+    <div class="head"><span class="kind">CC</span><b>cc_form_store_r2_bright</b></div>
+    <div class="detail">white once loaded · white with JavaScript off</div>
+    <div class="shots">
+      <a class="shot bad" href="cc_form_store_r2_bright-white-frame.jpg" target="_blank"><img loading="lazy" src="cc_form_store_r2_bright-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot bad" href="cc_form_store_r2_bright-white-without-js.jpg" target="_blank"><img loading="lazy" src="cc_form_store_r2_bright-white-without-js.jpg" alt=""><span>JavaScript off</span></a>
+      <a class="shot " href="cc_form_store_r2_bright-loaded.jpg" target="_blank"><img loading="lazy" src="cc_form_store_r2_bright-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card whiteAfter">
+    <div class="head"><span class="kind">CC</span><b>cc_form_fast_fullxfull_r1</b></div>
+    <div class="detail">white once loaded · white with JavaScript off</div>
+    <div class="shots">
+      <a class="shot bad" href="cc_form_fast_fullxfull_r1-white-frame.jpg" target="_blank"><img loading="lazy" src="cc_form_fast_fullxfull_r1-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot bad" href="cc_form_fast_fullxfull_r1-white-without-js.jpg" target="_blank"><img loading="lazy" src="cc_form_fast_fullxfull_r1-white-without-js.jpg" alt=""><span>JavaScript off</span></a>
+      <a class="shot " href="cc_form_fast_fullxfull_r1-loaded.jpg" target="_blank"><img loading="lazy" src="cc_form_fast_fullxfull_r1-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card whiteAfter">
+    <div class="head"><span class="kind">CC</span><b>cc_form_fast_800x425_r1</b></div>
+    <div class="detail">white once loaded · white with JavaScript off</div>
+    <div class="shots">
+      <a class="shot bad" href="cc_form_fast_800x425_r1-white-frame.jpg" target="_blank"><img loading="lazy" src="cc_form_fast_800x425_r1-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot bad" href="cc_form_fast_800x425_r1-white-without-js.jpg" target="_blank"><img loading="lazy" src="cc_form_fast_800x425_r1-white-without-js.jpg" alt=""><span>JavaScript off</span></a>
+      <a class="shot " href="cc_form_fast_800x425_r1-loaded.jpg" target="_blank"><img loading="lazy" src="cc_form_fast_800x425_r1-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card whiteAfter">
+    <div class="head"><span class="kind">CC</span><b>cc_form_fast_fullxfull_r2</b></div>
+    <div class="detail">white once loaded</div>
+    <div class="shots">
+      <a class="shot bad" href="cc_form_fast_fullxfull_r2-white-frame.jpg" target="_blank"><img loading="lazy" src="cc_form_fast_fullxfull_r2-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot " href="cc_form_fast_fullxfull_r2-loaded.jpg" target="_blank"><img loading="lazy" src="cc_form_fast_fullxfull_r2-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card whiteAfter">
+    <div class="head"><span class="kind">CC</span><b>cc_form_full_1296_r1_gray</b></div>
+    <div class="detail">white once loaded · white with JavaScript off</div>
+    <div class="shots">
+      <a class="shot bad" href="cc_form_full_1296_r1_gray-white-frame.jpg" target="_blank"><img loading="lazy" src="cc_form_full_1296_r1_gray-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot bad" href="cc_form_full_1296_r1_gray-white-without-js.jpg" target="_blank"><img loading="lazy" src="cc_form_full_1296_r1_gray-white-without-js.jpg" alt=""><span>JavaScript off</span></a>
+      <a class="shot " href="cc_form_full_1296_r1_gray-loaded.jpg" target="_blank"><img loading="lazy" src="cc_form_full_1296_r1_gray-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card whiteAfter">
+    <div class="head"><span class="kind">PP</span><b>pp_pay_any_r1</b></div>
+    <div class="detail">white once loaded · white with JavaScript off</div>
+    <div class="shots">
+      <a class="shot bad" href="pp_pay_any_r1-white-frame.jpg" target="_blank"><img loading="lazy" src="pp_pay_any_r1-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot bad" href="pp_pay_any_r1-white-without-js.jpg" target="_blank"><img loading="lazy" src="pp_pay_any_r1-white-without-js.jpg" alt=""><span>JavaScript off</span></a>
+      <a class="shot " href="pp_pay_any_r1-loaded.jpg" target="_blank"><img loading="lazy" src="pp_pay_any_r1-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div></div></section><section id="pass"><h2>✅ Passed <small>142</small></h2><details><summary>show 142</summary><div class="grid">
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_1256_720_r1</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_1256_720_r1_no_back</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_r1</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_r1_addon</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_r1_addon_2</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_r1_addon_3</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_r1_addon_4</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_r1_addon_4_text_1</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_r1_addon_4_text_2</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_r1_addon_4_text_3</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_r1_addon_5</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_r1_addon_5_gpay_notice_text_1</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_r1_addon_5_gpay_notice_text_2</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_r1_addon_5_progress</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_r1_addon_6</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_r1_ask</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_r1_bundle</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_r1_es</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_r1_gbp</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_r1_gpay_progressbar_1</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_r1_progressbar_1</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_r1_promo_code</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_r1_x</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_r2</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_r2_es</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_r2_gpay</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_r2_gpay_gbp</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_r2_gpay_paypal</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_r2_gpay_progressbar_1</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_auto_tab_nox_video_2_policy_text_1</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_gpay</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_gpay_nox</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_gpay_nox_notice_1</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_gpay_nox_notice_2</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_gpay_nox_notice_3</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_gpay_nox_policy</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_gpay_nox_timer_1</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_gpay_nox_video</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_gpay_nox_video_addon</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_gpay_paypal_nox</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_gpay_paypal_nox_notice_1</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_policy_text_1</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_policy_text_2</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_2</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_2_addon</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_2_address_1</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_2_address_2</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_2_address_3</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_2_address_4</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_2_back</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_2_cta_text_1</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_2_cta_text_2</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_2_policy_text_1</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_2_policy_text_1_skip_1</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_2_policy_text_1_skip_2</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_2_policy_text_17</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_2_policy_text_17_notice_price</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_2_policy_text_17_skip_1</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_2_policy_text_17_skip_2</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_2_policy_text_17_skip_3</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_2_policy_text_2</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_2_policy_text_3</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_2_policy_text_4</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_2_policy_text_5</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_2_policy_text_6</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_2_policy_text_6_1</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_2_policy_text_6_2_progress_bottom</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_2_policy_text_6_3</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_2_policy_text_6_fast</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_2_policy_text_7</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_2_policy_text_7_1</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_2_policy_text_7_1_notice_price</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_2_policy_text_7_fast</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_2_policy_text_7_zoom</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_2_policy_text_8</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_2_policy_text_8_fast</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_3</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_3_policy_text_1</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_3_policy_text_1_notice_price</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_3f</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_auth_policy_text_1</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_auth_policy_text_1_notice_price</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_timer_x_video_2_text_1</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_video_2_policy_text_1_x</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_video_2_policy_text_2</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r2_nox</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r3_nox</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r4_video_2</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r4_video_congrats_1_1</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r4_video_congrats_1_2</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r4_video_congrats_1_3</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r4_video_congrats_2_1</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r4_video_congrats_2_2</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r4_video_congrats_2_3</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r4_video_congrats_3_1</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r4_video_congrats_3_3</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r4_video_policy_text_1</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r4_video_policy_text_5</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_store_r3_blue2</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_store_r3_blue2_install</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_store_r3_blue2_survey</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_store_r4</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_store_r5</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_store_r5_gpay</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_store_1200x800_r1_no_gpay</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_card_full_gift_r1_text_3a_dynamic</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_card_full_gift_r4_dynamic</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_card_full_gift_r4c_dynamic</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_card_full_gift_r4e_dynamic</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_card_full_gift_r4f_dynamic</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_card_full_gift_r4g_dynamic</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_card_full_onboarding_r1</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_full_one_cta_dynamic_r1</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_full_one_cta_dynamic_r2</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_full_one_cta_dynamic_r3</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_full_one_cta_dynamic_r3_bundle</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_full_one_cta_dynamic_r3_cross_skip</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_full_one_cta_dynamic_r3_office</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_full_one_cta_dynamic_r4_bundle</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_full_one_cta_dynamic_r4_bundle_cross_skip</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_full_one_cta_r3_office</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_radio_1256x720_r1_dynamic</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_radio_1256x720_r2_dynamic</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_radio_468x770_r1_ask_dynamic</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_radio_full_onboarding_bundle_r2_dynamic</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_radio_full_onboarding_bundle_r2_dynamic_r1</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_radio_full_onboarding_bundle_r2_dynamic_r1_zoom</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_radio_full_onboarding_dynamic_r1</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_radio_full_onboarding_dynamic_r1_bm</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_radio_full_onboarding_dynamic_r1_credit</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_radio_full_onboarding_dynamic_r1_zoom</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_radio_full_onboarding_dynamic_r2</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_radio_full_onboarding_dynamic_r3</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_radio_full_onboarding_dynamic_r4</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_radio_full_onboarding_r11_dynamic</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_radio_full_onboarding_r11_dynamic_1</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_radio_full_onboarding_r11_text_2_dynamic_r1</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_radio_full_onboarding_r11_text_4</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_radio_full_onboarding_r13_counter_dynamic</b><span class="tag dark">dark 0.2 s</span></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="pp_radio_full_onboarding_r13_counter_dynamic-dark-frame.jpg" target="_blank"><img loading="lazy" src="pp_radio_full_onboarding_r13_counter_dynamic-dark-frame.jpg" alt=""><span>dark frame</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_store_product_r1</b></div>
+    <div class="detail"></div>
+    
+  </div></div></details></section>
+</main></body></html>
