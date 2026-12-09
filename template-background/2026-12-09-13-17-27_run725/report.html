@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Template background · 9 Dec 2026, 15:17 Kyiv</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --text:#1d2330; --muted:#6b7385; --line:#e3e6eb; --red:#d93a3a; --grey:#8a93a6; --amber:#d98a00; --green:#2f9e5b; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); }
+  main { max-width:1280px; margin:0 auto; padding:28px 24px 60px; }
+  h1 { margin:0 0 4px; font-size:22px; } .meta { color:var(--muted); margin-bottom:20px; }
+  .tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin-bottom:12px; }
+  .tile { display:block; background:var(--card); border:1px solid var(--line); border-top:4px solid var(--grey); border-radius:10px; padding:14px 16px; color:inherit; text-decoration:none; }
+  .tile b { display:block; font-size:28px; } .tile span { color:var(--muted); }
+  .tile.flash { border-top-color:var(--red); } .tile.notOpened { border-top-color:var(--amber); } .tile.pass { border-top-color:var(--green); }
+  .note { color:var(--muted); margin:0 0 26px; }
+  section { margin-top:30px; } h2 { font-size:17px; margin:0 0 12px; } h2 small { color:var(--muted); font-weight:400; font-size:13px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(380px,1fr)); gap:12px; }
+  .card { background:var(--card); border:1px solid var(--line); border-left:4px solid var(--grey); border-radius:10px; padding:12px 14px; }
+  .card.flash { border-left-color:var(--red); } .card.notOpened { border-left-color:var(--amber); } .card.pass { border-left-color:var(--green); }
+  .head { display:flex; gap:8px; align-items:center; flex-wrap:wrap; } .head b { word-break:break-all; }
+  .kind { font-size:11px; font-weight:700; color:#fff; background:var(--text); border-radius:4px; padding:1px 6px; }
+  .tag { margin-left:auto; font-weight:700; color:var(--red); } .tag.dark { color:#444; font-weight:400; margin-left:0; }
+  .detail { color:var(--muted); margin:4px 0 8px; overflow-wrap:anywhere; }
+  .shots { display:flex; gap:8px; } .shot { flex:1; min-width:0; color:var(--muted); text-decoration:none; font-size:12px; text-align:center; }
+  .shot img { width:100%; aspect-ratio:1256/720; object-fit:cover; border:1px solid var(--line); border-radius:6px; background:#fff; display:block; margin-bottom:3px; }
+  .shot.bad img { border:2px solid var(--red); } .shot.bad span { color:var(--red); }
+  details summary { cursor:pointer; color:var(--muted); margin-bottom:10px; }
+</style></head>
+<body><main>
+  <h1>Template background · PP and CC load without a white screen</h1>
+  <div class="meta">9 Dec 2026, 15:17 Kyiv · 20 templates · 2 guids (slot4, slot5) · build #725 · 4 min</div>
+  <div class="tiles"><a class="tile flash" href="#flash"><b>2</b><span>🟥 White flash while loading</span></a><a class="tile whiteAfter" href="#whiteAfter"><b>0</b><span>⬜ White page after it loaded</span></a><a class="tile notOpened" href="#notOpened"><b>0</b><span>⚠️ Did not open</span></a><a class="tile pass" href="#pass"><b>18</b><span>✅ Passed</span></a></div>
+  <p class="note">A page fails when ≥90 % of the screen is white in any frame while it loads on a slow network (300 ms, 100 KB/s), or once loaded with JavaScript off. Times are on that slow network. 🌑 1 with a dark flash: a note, not a failure.</p>
+  <p class="note">Full-size screenshots of every template, passed ones too: <a href="https://bitbucket.org/veryfastio/aqa/pipelines/results/725">build artifacts in Bitbucket</a>, <code>09.12.2026_14-17-27/report.html</code>.</p>
+  <section id="flash"><h2>🟥 White flash while loading <small>2 · the bug this check is for</small></h2><div class="grid">
+  <div class="card flash">
+    <div class="head"><span class="kind">PP</span><b>pp_radio_full_nba_dynamic_r1</b><span class="tag">5.1 s</span><span class="tag dark">dark 0.3 s</span></div>
+    <div class="detail">white 5.1 s, from 0.6 s · white with JavaScript off</div>
+    <div class="shots">
+      <a class="shot bad" href="pp_radio_full_nba_dynamic_r1-white-frame.jpg" target="_blank"><img loading="lazy" src="pp_radio_full_nba_dynamic_r1-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot bad" href="pp_radio_full_nba_dynamic_r1-white-without-js.jpg" target="_blank"><img loading="lazy" src="pp_radio_full_nba_dynamic_r1-white-without-js.jpg" alt=""><span>JavaScript off</span></a>
+      <a class="shot " href="pp_radio_full_nba_dynamic_r1-dark-frame.jpg" target="_blank"><img loading="lazy" src="pp_radio_full_nba_dynamic_r1-dark-frame.jpg" alt=""><span>dark frame</span></a>
+      <a class="shot " href="pp_radio_full_nba_dynamic_r1-loaded.jpg" target="_blank"><img loading="lazy" src="pp_radio_full_nba_dynamic_r1-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r4_video_congrats_1_1</b><span class="tag">0.0 s</span></div>
+    <div class="detail">white 0.0 s, from 0.0 s</div>
+    <div class="shots">
+      <a class="shot bad" href="cc_form_onboarding_registration_r4_video_congrats_1_1-white-frame.jpg" target="_blank"><img loading="lazy" src="cc_form_onboarding_registration_r4_video_congrats_1_1-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot " href="cc_form_onboarding_registration_r4_video_congrats_1_1-loaded.jpg" target="_blank"><img loading="lazy" src="cc_form_onboarding_registration_r4_video_congrats_1_1-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div></div></section><section id="pass"><h2>✅ Passed <small>18</small></h2><details><summary>show 18</summary><div class="grid">
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_gpay_nox_notice_2</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_gpay_nox_notice_3</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_2_address_4</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_2_policy_text_4</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_2_policy_text_5</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_2_policy_text_6</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_2_policy_text_7</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_3f</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r4_video_congrats_1_2</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_card_full_gift_r4e_dynamic</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_card_full_gift_r4f_dynamic</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_card_full_gift_r4g_dynamic</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_full_one_cta_dynamic_r3_cross_skip</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_full_one_cta_dynamic_r3_office</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_full_one_cta_dynamic_r4_bundle</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_radio_full_onboarding_dynamic_r1_bm</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_radio_full_onboarding_dynamic_r1_credit</b></div>
+    <div class="detail"></div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_radio_full_onboarding_dynamic_r2</b></div>
+    <div class="detail"></div>
+    
+  </div></div></details></section>
+</main></body></html>
