@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Template background · 14 Dec 2026, 16:19 Kyiv</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --text:#1d2330; --muted:#6b7385; --line:#e3e6eb; --red:#d93a3a; --grey:#8a93a6; --amber:#d98a00; --green:#2f9e5b; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); }
+  main { max-width:1280px; margin:0 auto; padding:28px 24px 60px; }
+  h1 { margin:0 0 4px; font-size:22px; } .meta { color:var(--muted); margin-bottom:20px; }
+  .tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin-bottom:12px; }
+  .tile { display:block; background:var(--card); border:1px solid var(--line); border-top:4px solid var(--grey); border-radius:10px; padding:14px 16px; color:inherit; text-decoration:none; }
+  .tile b { display:block; font-size:28px; } .tile span { color:var(--muted); }
+  .tile.flash { border-top-color:var(--red); } .tile.notOpened { border-top-color:var(--amber); } .tile.pass { border-top-color:var(--green); }
+  .note { color:var(--muted); margin:0 0 26px; }
+  section { margin-top:30px; } h2 { font-size:17px; margin:0 0 12px; } h2 small { color:var(--muted); font-weight:400; font-size:13px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(380px,1fr)); gap:12px; }
+  .card { background:var(--card); border:1px solid var(--line); border-left:4px solid var(--grey); border-radius:10px; padding:12px 14px; }
+  .card.flash { border-left-color:var(--red); } .card.notOpened { border-left-color:var(--amber); } .card.pass { border-left-color:var(--green); }
+  .head { display:flex; gap:8px; align-items:center; flex-wrap:wrap; } .head b { word-break:break-all; }
+  .kind { font-size:11px; font-weight:700; color:#fff; background:var(--text); border-radius:4px; padding:1px 6px; }
+  .tag { margin-left:auto; font-weight:700; color:var(--red); } .tag.dark { color:#444; font-weight:400; margin-left:0; }
+  .detail { color:var(--muted); margin:4px 0 8px; overflow-wrap:anywhere; }
+  .shots { display:flex; gap:8px; } .shot { flex:1; min-width:0; color:var(--muted); text-decoration:none; font-size:12px; text-align:center; }
+  .shot img { width:100%; aspect-ratio:1256/720; object-fit:cover; border:1px solid var(--line); border-radius:6px; background:#fff; display:block; margin-bottom:3px; }
+  .shot.bad img { border:2px solid var(--red); } .shot.bad span { color:var(--red); }
+  details summary { cursor:pointer; color:var(--muted); margin-bottom:10px; }
+</style></head>
+<body><main>
+  <h1>Template background · PP, CC and thank-you pages load without a white screen</h1>
+  <div class="meta">14 Dec 2026, 16:19 Kyiv · 72 templates (TY 72) · 2 guids (slot4, slot5) · 6 min</div>
+  <div class="tiles"><a class="tile flash" href="#flash"><b>39</b><span>🟥 White flash while loading</span></a><a class="tile whiteAfter" href="#whiteAfter"><b>5</b><span>⬜ White page after it loaded</span></a><a class="tile notOpened" href="#notOpened"><b>1</b><span>⚠️ Did not open</span></a><a class="tile pass" href="#pass"><b>27</b><span>✅ Passed</span></a></div>
+  <p class="note">A page fails when ≥90 % of the screen is white in any frame while it loads on a slow network (300 ms, 100 KB/s), or once loaded with JavaScript off. Times are on that slow network. 🌑 18 with a dark flash: a note, not a failure.</p>
+  
+  <section id="flash"><h2>🟥 White flash while loading <small>39 · the bug this check is for</small></h2><div class="grid">
+  <div class="card flash">
+    <div class="head"><span class="kind">TY</span><b>1200_800_store_bright.i1</b><span class="tag">0.8 s</span></div>
+    <div class="detail">white 0.8 s, from 0.7 s · white with JavaScript off · activated_lic_notice_13.twig</div>
+    <div class="shots">
+      <a class="shot bad" href="ty_1200_800_store_bright.i1-white-frame.jpg" target="_blank"><img loading="lazy" src="ty_1200_800_store_bright.i1-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot bad" href="ty_1200_800_store_bright.i1-white-without-js.jpg" target="_blank"><img loading="lazy" src="ty_1200_800_store_bright.i1-white-without-js.jpg" alt=""><span>JavaScript off</span></a>
+      <a class="shot " href="ty_1200_800_store_bright.i1-loaded.jpg" target="_blank"><img loading="lazy" src="ty_1200_800_store_bright.i1-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">TY</span><b>1200_800_store_blue.i0</b><span class="tag">0.7 s</span></div>
+    <div class="detail">white 0.7 s, from 0.7 s · activated_important_12_cgi.twig, activated_important_12.twig</div>
+    <div class="shots">
+      <a class="shot bad" href="ty_1200_800_store_blue.i0-white-frame.jpg" target="_blank"><img loading="lazy" src="ty_1200_800_store_blue.i0-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot " href="ty_1200_800_store_blue.i0-loaded.jpg" target="_blank"><img loading="lazy" src="ty_1200_800_store_blue.i0-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">TY</span><b>1200_800_store_blue.i1</b><span class="tag">0.7 s</span></div>
+    <div class="detail">white 0.7 s, from 0.7 s · activated_lic_notice_12.twig</div>
+    <div class="shots">
+      <a class="shot bad" href="ty_1200_800_store_blue.i1-white-frame.jpg" target="_blank"><img loading="lazy" src="ty_1200_800_store_blue.i1-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot " href="ty_1200_800_store_blue.i1-loaded.jpg" target="_blank"><img loading="lazy" src="ty_1200_800_store_blue.i1-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">TY</span><b>1200_800_store_blue.i2</b><span class="tag">0.7 s</span></div>
+    <div class="detail">white 0.7 s, from 0.7 s · activated_lic_6.twig</div>
+    <div class="shots">
+      <a class="shot bad" href="ty_1200_800_store_blue.i2-white-frame.jpg" target="_blank"><img loading="lazy" src="ty_1200_800_store_blue.i2-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot " href="ty_1200_800_store_blue.i2-loaded.jpg" target="_blank"><img loading="lazy" src="ty_1200_800_store_blue.i2-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">TY</span><b>1200_800_store_purple.i0</b><span class="tag">0.7 s</span></div>
+    <div class="detail">white 0.7 s, from 0.6 s · activated_important_10_cgi.twig, activated_important_10.twig</div>
+    <div class="shots">
+      <a class="shot bad" href="ty_1200_800_store_purple.i0-white-frame.jpg" target="_blank"><img loading="lazy" src="ty_1200_800_store_purple.i0-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot " href="ty_1200_800_store_purple.i0-loaded.jpg" target="_blank"><img loading="lazy" src="ty_1200_800_store_purple.i0-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">TY</span><b>1200_800_store_purple.i2</b><span class="tag">0.7 s</span></div>
+    <div class="detail">white 0.7 s, from 0.6 s · activated_lic_4.twig</div>
+    <div class="shots">
+      <a class="shot bad" href="ty_1200_800_store_purple.i2-white-frame.jpg" target="_blank"><img loading="lazy" src="ty_1200_800_store_purple.i2-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot " href="ty_1200_800_store_purple.i2-loaded.jpg" target="_blank"><img loading="lazy" src="ty_1200_800_store_purple.i2-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">TY</span><b>1200_800_store_purple.i1</b><span class="tag">0.6 s</span></div>
+    <div class="detail">white 0.6 s, from 0.6 s · activated_lic_notice_10.twig</div>
+    <div class="shots">
+      <a class="shot bad" href="ty_1200_800_store_purple.i1-white-frame.jpg" target="_blank"><img loading="lazy" src="ty_1200_800_store_purple.i1-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot " href="ty_1200_800_store_purple.i1-loaded.jpg" target="_blank"><img loading="lazy" src="ty_1200_800_store_purple.i1-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">TY</span><b>FULL_FULL_onboarding_3_short_qr.i0</b><span class="tag">0.6 s</span></div>
+    <div class="detail">white 0.6 s, from 0.7 s · white with JavaScript off · activated_important_onboarding_3_short_qr.twig</div>
+    <div class="shots">
+      <a class="shot bad" href="ty_FULL_FULL_onboarding_3_short_qr.i0-white-frame.jpg" target="_blank"><img loading="lazy" src="ty_FULL_FULL_onboarding_3_short_qr.i0-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot bad" href="ty_FULL_FULL_onboarding_3_short_qr.i0-white-without-js.jpg" target="_blank"><img loading="lazy" src="ty_FULL_FULL_onboarding_3_short_qr.i0-white-without-js.jpg" alt=""><span>JavaScript off</span></a>
+      <a class="shot " href="ty_FULL_FULL_onboarding_3_short_qr.i0-loaded.jpg" target="_blank"><img loading="lazy" src="ty_FULL_FULL_onboarding_3_short_qr.i0-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">TY</span><b>1256_720_r1_no_x.i0</b><span class="tag">0.6 s</span></div>
+    <div class="detail">white 0.6 s, from 0.6 s · white with JavaScript off · activated_important_1256x720_r1_no_x.twig</div>
+    <div class="shots">
+      <a class="shot bad" href="ty_1256_720_r1_no_x.i0-white-frame.jpg" target="_blank"><img loading="lazy" src="ty_1256_720_r1_no_x.i0-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot bad" href="ty_1256_720_r1_no_x.i0-white-without-js.jpg" target="_blank"><img loading="lazy" src="ty_1256_720_r1_no_x.i0-white-without-js.jpg" alt=""><span>JavaScript off</span></a>
+      <a class="shot " href="ty_1256_720_r1_no_x.i0-loaded.jpg" target="_blank"><img loading="lazy" src="ty_1256_720_r1_no_x.i0-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">TY</span><b>1256_720_r2_text_1_no.i0</b><span class="tag">0.6 s</span></div>
+    <div class="detail">white 0.6 s, from 0.6 s · white with JavaScript off · activated_important_1256x720_r2_text_1_no.twig</div>
+    <div class="shots">
+      <a class="shot bad" href="ty_1256_720_r2_text_1_no.i0-white-frame.jpg" target="_blank"><img loading="lazy" src="ty_1256_720_r2_text_1_no.i0-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot bad" href="ty_1256_720_r2_text_1_no.i0-white-without-js.jpg" target="_blank"><img loading="lazy" src="ty_1256_720_r2_text_1_no.i0-white-without-js.jpg" alt=""><span>JavaScript off</span></a>
+      <a class="shot " href="ty_1256_720_r2_text_1_no.i0-loaded.jpg" target="_blank"><img loading="lazy" src="ty_1256_720_r2_text_1_no.i0-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">TY</span><b>1256_720_r2_text_1_sv.i0</b><span class="tag">0.6 s</span></div>
+    <div class="detail">white 0.6 s, from 0.6 s · white with JavaScript off · activated_important_1256x720_r2_text_1_sv.twig</div>
+    <div class="shots">
+      <a class="shot bad" href="ty_1256_720_r2_text_1_sv.i0-white-frame.jpg" target="_blank"><img loading="lazy" src="ty_1256_720_r2_text_1_sv.i0-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot bad" href="ty_1256_720_r2_text_1_sv.i0-white-without-js.jpg" target="_blank"><img loading="lazy" src="ty_1256_720_r2_text_1_sv.i0-white-without-js.jpg" alt=""><span>JavaScript off</span></a>
+      <a class="shot " href="ty_1256_720_r2_text_1_sv.i0-loaded.jpg" target="_blank"><img loading="lazy" src="ty_1256_720_r2_text_1_sv.i0-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">TY</span><b>1256_720_r2_text_1.i0</b><span class="tag">0.6 s</span></div>
+    <div class="detail">white 0.6 s, from 0.6 s · white with JavaScript off · activated_important_1256x720_r2_text_1.twig</div>
+    <div class="shots">
+      <a class="shot bad" href="ty_1256_720_r2_text_1.i0-white-frame.jpg" target="_blank"><img loading="lazy" src="ty_1256_720_r2_text_1.i0-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot bad" href="ty_1256_720_r2_text_1.i0-white-without-js.jpg" target="_blank"><img loading="lazy" src="ty_1256_720_r2_text_1.i0-white-without-js.jpg" alt=""><span>JavaScript off</span></a>
+      <a class="shot " href="ty_1256_720_r2_text_1.i0-loaded.jpg" target="_blank"><img loading="lazy" src="ty_1256_720_r2_text_1.i0-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">TY</span><b>1256_720_r2.i0</b><span class="tag">0.6 s</span></div>
+    <div class="detail">white 0.6 s, from 0.6 s · white with JavaScript off · activated_important_1256x720_r2.twig</div>
+    <div class="shots">
+      <a class="shot bad" href="ty_1256_720_r2.i0-white-frame.jpg" target="_blank"><img loading="lazy" src="ty_1256_720_r2.i0-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot bad" href="ty_1256_720_r2.i0-white-without-js.jpg" target="_blank"><img loading="lazy" src="ty_1256_720_r2.i0-white-without-js.jpg" alt=""><span>JavaScript off</span></a>
+      <a class="shot " href="ty_1256_720_r2.i0-loaded.jpg" target="_blank"><img loading="lazy" src="ty_1256_720_r2.i0-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">TY</span><b>FULL_FULL_store_blue.i1</b><span class="tag">0.6 s</span></div>
+    <div class="detail">white 0.6 s, from 0.6 s · activated_lic_notice_11.twig</div>
+    <div class="shots">
+      <a class="shot bad" href="ty_FULL_FULL_store_blue.i1-white-frame.jpg" target="_blank"><img loading="lazy" src="ty_FULL_FULL_store_blue.i1-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot " href="ty_FULL_FULL_store_blue.i1-loaded.jpg" target="_blank"><img loading="lazy" src="ty_FULL_FULL_store_blue.i1-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">TY</span><b>FULL_FULL_store_purple.i1</b><span class="tag">0.6 s</span></div>
+    <div class="detail">white 0.6 s, from 0.6 s · activated_lic_notice_9.twig</div>
+    <div class="shots">
+      <a class="shot bad" href="ty_FULL_FULL_store_purple.i1-white-frame.jpg" target="_blank"><img loading="lazy" src="ty_FULL_FULL_store_purple.i1-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot " href="ty_FULL_FULL_store_purple.i1-loaded.jpg" target="_blank"><img loading="lazy" src="ty_FULL_FULL_store_purple.i1-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">TY</span><b>1256_720_r2_text_1_ja.i0</b><span class="tag">0.6 s</span></div>
+    <div class="detail">white 0.6 s, from 1.6 s · white with JavaScript off · activated_important_1256x720_r2_text_1_ja.twig</div>
+    <div class="shots">
+      <a class="shot bad" href="ty_1256_720_r2_text_1_ja.i0-white-frame.jpg" target="_blank"><img loading="lazy" src="ty_1256_720_r2_text_1_ja.i0-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot bad" href="ty_1256_720_r2_text_1_ja.i0-white-without-js.jpg" target="_blank"><img loading="lazy" src="ty_1256_720_r2_text_1_ja.i0-white-without-js.jpg" alt=""><span>JavaScript off</span></a>
+      <a class="shot " href="ty_1256_720_r2_text_1_ja.i0-loaded.jpg" target="_blank"><img loading="lazy" src="ty_1256_720_r2_text_1_ja.i0-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">TY</span><b>1256_720_r1.i0</b><span class="tag">0.6 s</span></div>
+    <div class="detail">white 0.6 s, from 0.6 s · white with JavaScript off · activated_important_1256x720_r1.twig</div>
+    <div class="shots">
+      <a class="shot bad" href="ty_1256_720_r1.i0-white-frame.jpg" target="_blank"><img loading="lazy" src="ty_1256_720_r1.i0-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot bad" href="ty_1256_720_r1.i0-white-without-js.jpg" target="_blank"><img loading="lazy" src="ty_1256_720_r1.i0-white-without-js.jpg" alt=""><span>JavaScript off</span></a>
+      <a class="shot " href="ty_1256_720_r1.i0-loaded.jpg" target="_blank"><img loading="lazy" src="ty_1256_720_r1.i0-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">TY</span><b>1256_720_r3.i0</b><span class="tag">0.6 s</span></div>
+    <div class="detail">white 0.6 s, from 0.6 s · white with JavaScript off · activated_important_1256x720_r3.twig</div>
+    <div class="shots">
+      <a class="shot bad" href="ty_1256_720_r3.i0-white-frame.jpg" target="_blank"><img loading="lazy" src="ty_1256_720_r3.i0-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot bad" href="ty_1256_720_r3.i0-white-without-js.jpg" target="_blank"><img loading="lazy" src="ty_1256_720_r3.i0-white-without-js.jpg" alt=""><span>JavaScript off</span></a>
+      <a class="shot " href="ty_1256_720_r3.i0-loaded.jpg" target="_blank"><img loading="lazy" src="ty_1256_720_r3.i0-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">TY</span><b>468_770_r1.i0</b><span class="tag">0.6 s</span></div>
+    <div class="detail">white 0.6 s, from 0.6 s · white with JavaScript off · activated_important_468x770_r1.twig</div>
+    <div class="shots">
+      <a class="shot bad" href="ty_468_770_r1.i0-white-frame.jpg" target="_blank"><img loading="lazy" src="ty_468_770_r1.i0-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot bad" href="ty_468_770_r1.i0-white-without-js.jpg" target="_blank"><img loading="lazy" src="ty_468_770_r1.i0-white-without-js.jpg" alt=""><span>JavaScript off</span></a>
+      <a class="shot " href="ty_468_770_r1.i0-loaded.jpg" target="_blank"><img loading="lazy" src="ty_468_770_r1.i0-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">TY</span><b>FULL_FULL_store_purple.i2</b><span class="tag">0.6 s</span></div>
+    <div class="detail">white 0.6 s, from 0.6 s · activated_lic_3.twig</div>
+    <div class="shots">
+      <a class="shot bad" href="ty_FULL_FULL_store_purple.i2-white-frame.jpg" target="_blank"><img loading="lazy" src="ty_FULL_FULL_store_purple.i2-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot " href="ty_FULL_FULL_store_purple.i2-loaded.jpg" target="_blank"><img loading="lazy" src="ty_FULL_FULL_store_purple.i2-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">TY</span><b>800_580_purple.i0</b><span class="tag">0.6 s</span></div>
+    <div class="detail">white 0.6 s, from 0.6 s · activated_important_15_cgi.twig, activated_important_15.twig</div>
+    <div class="shots">
+      <a class="shot bad" href="ty_800_580_purple.i0-white-frame.jpg" target="_blank"><img loading="lazy" src="ty_800_580_purple.i0-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot " href="ty_800_580_purple.i0-loaded.jpg" target="_blank"><img loading="lazy" src="ty_800_580_purple.i0-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">TY</span><b>800_580_purple.i1</b><span class="tag">0.6 s</span></div>
+    <div class="detail">white 0.6 s, from 0.6 s · activated_lic_notice_15.twig</div>
+    <div class="shots">
+      <a class="shot bad" href="ty_800_580_purple.i1-white-frame.jpg" target="_blank"><img loading="lazy" src="ty_800_580_purple.i1-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot " href="ty_800_580_purple.i1-loaded.jpg" target="_blank"><img loading="lazy" src="ty_800_580_purple.i1-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">TY</span><b>800_580_purple.i2</b><span class="tag">0.6 s</span></div>
+    <div class="detail">white 0.6 s, from 0.6 s · activated_lic_9.twig</div>
+    <div class="shots">
+      <a class="shot bad" href="ty_800_580_purple.i2-white-frame.jpg" target="_blank"><img loading="lazy" src="ty_800_580_purple.i2-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot " href="ty_800_580_purple.i2-loaded.jpg" target="_blank"><img loading="lazy" src="ty_800_580_purple.i2-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">TY</span><b>820_492_r1.i0</b><span class="tag">0.6 s</span></div>
+    <div class="detail">white 0.6 s, from 0.6 s · activated_important_820x492_r1.twig</div>
+    <div class="shots">
+      <a class="shot bad" href="ty_820_492_r1.i0-white-frame.jpg" target="_blank"><img loading="lazy" src="ty_820_492_r1.i0-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot " href="ty_820_492_r1.i0-loaded.jpg" target="_blank"><img loading="lazy" src="ty_820_492_r1.i0-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">TY</span><b>FULL_FULL_store_blue.i0</b><span class="tag">0.6 s</span></div>
+    <div class="detail">white 0.6 s, from 0.6 s · activated_important_11_cgi.twig, activated_important_11.twig</div>
+    <div class="shots">
+      <a class="shot bad" href="ty_FULL_FULL_store_blue.i0-white-frame.jpg" target="_blank"><img loading="lazy" src="ty_FULL_FULL_store_blue.i0-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot " href="ty_FULL_FULL_store_blue.i0-loaded.jpg" target="_blank"><img loading="lazy" src="ty_FULL_FULL_store_blue.i0-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">TY</span><b>FULL_FULL_store_blue.i2</b><span class="tag">0.5 s</span></div>
+    <div class="detail">white 0.5 s, from 0.6 s · activated_lic_5.twig</div>
+    <div class="shots">
+      <a class="shot bad" href="ty_FULL_FULL_store_blue.i2-white-frame.jpg" target="_blank"><img loading="lazy" src="ty_FULL_FULL_store_blue.i2-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot " href="ty_FULL_FULL_store_blue.i2-loaded.jpg" target="_blank"><img loading="lazy" src="ty_FULL_FULL_store_blue.i2-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">TY</span><b>1256_720_r2_text_1_de.i0</b><span class="tag">0.5 s</span></div>
+    <div class="detail">white 0.5 s, from 0.6 s · white with JavaScript off · activated_important_1256x720_r2_text_1_de.twig</div>
+    <div class="shots">
+      <a class="shot bad" href="ty_1256_720_r2_text_1_de.i0-white-frame.jpg" target="_blank"><img loading="lazy" src="ty_1256_720_r2_text_1_de.i0-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot bad" href="ty_1256_720_r2_text_1_de.i0-white-without-js.jpg" target="_blank"><img loading="lazy" src="ty_1256_720_r2_text_1_de.i0-white-without-js.jpg" alt=""><span>JavaScript off</span></a>
+      <a class="shot " href="ty_1256_720_r2_text_1_de.i0-loaded.jpg" target="_blank"><img loading="lazy" src="ty_1256_720_r2_text_1_de.i0-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">TY</span><b>FULL_FULL_store_purple.i0</b><span class="tag">0.5 s</span></div>
+    <div class="detail">white 0.5 s, from 0.6 s · activated_important_9_cgi.twig, activated_important_9.twig</div>
+    <div class="shots">
+      <a class="shot bad" href="ty_FULL_FULL_store_purple.i0-white-frame.jpg" target="_blank"><img loading="lazy" src="ty_FULL_FULL_store_purple.i0-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot " href="ty_FULL_FULL_store_purple.i0-loaded.jpg" target="_blank"><img loading="lazy" src="ty_FULL_FULL_store_purple.i0-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">TY</span><b>600_400_white_blue_skip.i1</b><span class="tag">0.1 s</span></div>
+    <div class="detail">white 0.1 s, from 1.1 s · activated_lic_notice_4.html</div>
+    <div class="shots">
+      <a class="shot bad" href="ty_600_400_white_blue_skip.i1-white-frame.jpg" target="_blank"><img loading="lazy" src="ty_600_400_white_blue_skip.i1-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot " href="ty_600_400_white_blue_skip.i1-loaded.jpg" target="_blank"><img loading="lazy" src="ty_600_400_white_blue_skip.i1-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">TY</span><b>600_400_white_blue_es.i0</b><span class="tag">0.1 s</span></div>
+    <div class="detail">white 0.1 s, from 1.1 s · activated_important_4_es_cgi.html, activated_important_4_es.html</div>
+    <div class="shots">
+      <a class="shot bad" href="ty_600_400_white_blue_es.i0-white-frame.jpg" target="_blank"><img loading="lazy" src="ty_600_400_white_blue_es.i0-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot " href="ty_600_400_white_blue_es.i0-loaded.jpg" target="_blank"><img loading="lazy" src="ty_600_400_white_blue_es.i0-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">TY</span><b>600_400_white_blue_es.i1</b><span class="tag">0.1 s</span></div>
+    <div class="detail">white 0.1 s, from 1.1 s · activated_lic_notice_4_es.html</div>
+    <div class="shots">
+      <a class="shot bad" href="ty_600_400_white_blue_es.i1-white-frame.jpg" target="_blank"><img loading="lazy" src="ty_600_400_white_blue_es.i1-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot " href="ty_600_400_white_blue_es.i1-loaded.jpg" target="_blank"><img loading="lazy" src="ty_600_400_white_blue_es.i1-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">TY</span><b>600_400_white_blue_es.i2</b><span class="tag">0.1 s</span></div>
+    <div class="detail">white 0.1 s, from 1.1 s · activated_lic_2_es.html</div>
+    <div class="shots">
+      <a class="shot bad" href="ty_600_400_white_blue_es.i2-white-frame.jpg" target="_blank"><img loading="lazy" src="ty_600_400_white_blue_es.i2-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot " href="ty_600_400_white_blue_es.i2-loaded.jpg" target="_blank"><img loading="lazy" src="ty_600_400_white_blue_es.i2-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">TY</span><b>600_400_white_blue_it.i0</b><span class="tag">0.1 s</span></div>
+    <div class="detail">white 0.1 s, from 1.1 s · activated_important_4_it.html, activated_important_4_it_cgi.html</div>
+    <div class="shots">
+      <a class="shot bad" href="ty_600_400_white_blue_it.i0-white-frame.jpg" target="_blank"><img loading="lazy" src="ty_600_400_white_blue_it.i0-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot " href="ty_600_400_white_blue_it.i0-loaded.jpg" target="_blank"><img loading="lazy" src="ty_600_400_white_blue_it.i0-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">TY</span><b>600_400_white_blue_skip.i0</b><span class="tag">0.1 s</span></div>
+    <div class="detail">white 0.1 s, from 1.1 s · activated_important_4_skip.html</div>
+    <div class="shots">
+      <a class="shot bad" href="ty_600_400_white_blue_skip.i0-white-frame.jpg" target="_blank"><img loading="lazy" src="ty_600_400_white_blue_skip.i0-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot " href="ty_600_400_white_blue_skip.i0-loaded.jpg" target="_blank"><img loading="lazy" src="ty_600_400_white_blue_skip.i0-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">TY</span><b>600_400_white_blue_skip.i2</b><span class="tag">0.1 s</span></div>
+    <div class="detail">white 0.1 s, from 1.1 s · activated_lic_2.html</div>
+    <div class="shots">
+      <a class="shot bad" href="ty_600_400_white_blue_skip.i2-white-frame.jpg" target="_blank"><img loading="lazy" src="ty_600_400_white_blue_skip.i2-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot " href="ty_600_400_white_blue_skip.i2-loaded.jpg" target="_blank"><img loading="lazy" src="ty_600_400_white_blue_skip.i2-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">TY</span><b>600_400_white_blue.i1</b><span class="tag">0.1 s</span></div>
+    <div class="detail">white 0.1 s, from 1.1 s · activated_lic_notice_4.html</div>
+    <div class="shots">
+      <a class="shot bad" href="ty_600_400_white_blue.i1-white-frame.jpg" target="_blank"><img loading="lazy" src="ty_600_400_white_blue.i1-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot " href="ty_600_400_white_blue.i1-loaded.jpg" target="_blank"><img loading="lazy" src="ty_600_400_white_blue.i1-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">TY</span><b>600_400_white_blue_it.i1</b><span class="tag">0.1 s</span></div>
+    <div class="detail">white 0.1 s, from 1.1 s · activated_lic_notice_4_it.html</div>
+    <div class="shots">
+      <a class="shot bad" href="ty_600_400_white_blue_it.i1-white-frame.jpg" target="_blank"><img loading="lazy" src="ty_600_400_white_blue_it.i1-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot " href="ty_600_400_white_blue_it.i1-loaded.jpg" target="_blank"><img loading="lazy" src="ty_600_400_white_blue_it.i1-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">TY</span><b>600_400_white_blue_it.i2</b><span class="tag">0.1 s</span></div>
+    <div class="detail">white 0.1 s, from 1.1 s · activated_lic_2_it.html</div>
+    <div class="shots">
+      <a class="shot bad" href="ty_600_400_white_blue_it.i2-white-frame.jpg" target="_blank"><img loading="lazy" src="ty_600_400_white_blue_it.i2-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot " href="ty_600_400_white_blue_it.i2-loaded.jpg" target="_blank"><img loading="lazy" src="ty_600_400_white_blue_it.i2-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">TY</span><b>600_400_white_blue.i0</b><span class="tag">0.1 s</span></div>
+    <div class="detail">white 0.1 s, from 1.1 s · activated_important_4_cgi.html, activated_important_4.html</div>
+    <div class="shots">
+      <a class="shot bad" href="ty_600_400_white_blue.i0-white-frame.jpg" target="_blank"><img loading="lazy" src="ty_600_400_white_blue.i0-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot " href="ty_600_400_white_blue.i0-loaded.jpg" target="_blank"><img loading="lazy" src="ty_600_400_white_blue.i0-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div></div></section><section id="whiteAfter"><h2>⬜ White page after it loaded <small>5 · white or light grey by design? confirm, then exclude</small></h2><div class="grid">
+  <div class="card whiteAfter">
+    <div class="head"><span class="kind">TY</span><b>1200_800_store_bright.i2</b></div>
+    <div class="detail">white once loaded · white with JavaScript off · activated_lic_7.twig</div>
+    <div class="shots">
+      <a class="shot bad" href="ty_1200_800_store_bright.i2-white-frame.jpg" target="_blank"><img loading="lazy" src="ty_1200_800_store_bright.i2-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot bad" href="ty_1200_800_store_bright.i2-white-without-js.jpg" target="_blank"><img loading="lazy" src="ty_1200_800_store_bright.i2-white-without-js.jpg" alt=""><span>JavaScript off</span></a>
+      <a class="shot " href="ty_1200_800_store_bright.i2-loaded.jpg" target="_blank"><img loading="lazy" src="ty_1200_800_store_bright.i2-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card whiteAfter">
+    <div class="head"><span class="kind">TY</span><b>FULL_FULL_store_bright.i2</b></div>
+    <div class="detail">white once loaded · white with JavaScript off · activated_lic_8.twig</div>
+    <div class="shots">
+      <a class="shot bad" href="ty_FULL_FULL_store_bright.i2-white-frame.jpg" target="_blank"><img loading="lazy" src="ty_FULL_FULL_store_bright.i2-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot bad" href="ty_FULL_FULL_store_bright.i2-white-without-js.jpg" target="_blank"><img loading="lazy" src="ty_FULL_FULL_store_bright.i2-white-without-js.jpg" alt=""><span>JavaScript off</span></a>
+      <a class="shot " href="ty_FULL_FULL_store_bright.i2-loaded.jpg" target="_blank"><img loading="lazy" src="ty_FULL_FULL_store_bright.i2-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card whiteAfter">
+    <div class="head"><span class="kind">TY</span><b>1200_800_store_bright.i0</b></div>
+    <div class="detail">white once loaded · white with JavaScript off · activated_important_13.twig, activated_important_13_cgi.twig</div>
+    <div class="shots">
+      <a class="shot bad" href="ty_1200_800_store_bright.i0-white-frame.jpg" target="_blank"><img loading="lazy" src="ty_1200_800_store_bright.i0-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot bad" href="ty_1200_800_store_bright.i0-white-without-js.jpg" target="_blank"><img loading="lazy" src="ty_1200_800_store_bright.i0-white-without-js.jpg" alt=""><span>JavaScript off</span></a>
+      <a class="shot " href="ty_1200_800_store_bright.i0-loaded.jpg" target="_blank"><img loading="lazy" src="ty_1200_800_store_bright.i0-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card whiteAfter">
+    <div class="head"><span class="kind">TY</span><b>FULL_FULL_store_bright.i1</b></div>
+    <div class="detail">white once loaded · white with JavaScript off · activated_lic_notice_14.twig</div>
+    <div class="shots">
+      <a class="shot bad" href="ty_FULL_FULL_store_bright.i1-white-frame.jpg" target="_blank"><img loading="lazy" src="ty_FULL_FULL_store_bright.i1-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot bad" href="ty_FULL_FULL_store_bright.i1-white-without-js.jpg" target="_blank"><img loading="lazy" src="ty_FULL_FULL_store_bright.i1-white-without-js.jpg" alt=""><span>JavaScript off</span></a>
+      <a class="shot " href="ty_FULL_FULL_store_bright.i1-loaded.jpg" target="_blank"><img loading="lazy" src="ty_FULL_FULL_store_bright.i1-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div>
+  <div class="card whiteAfter">
+    <div class="head"><span class="kind">TY</span><b>FULL_FULL_store_bright.i0</b></div>
+    <div class="detail">white once loaded · white with JavaScript off · activated_important_14.twig, activated_important_14_cgi.twig</div>
+    <div class="shots">
+      <a class="shot bad" href="ty_FULL_FULL_store_bright.i0-white-frame.jpg" target="_blank"><img loading="lazy" src="ty_FULL_FULL_store_bright.i0-white-frame.jpg" alt=""><span>white frame</span></a>
+      <a class="shot bad" href="ty_FULL_FULL_store_bright.i0-white-without-js.jpg" target="_blank"><img loading="lazy" src="ty_FULL_FULL_store_bright.i0-white-without-js.jpg" alt=""><span>JavaScript off</span></a>
+      <a class="shot " href="ty_FULL_FULL_store_bright.i0-loaded.jpg" target="_blank"><img loading="lazy" src="ty_FULL_FULL_store_bright.i0-loaded.jpg" alt=""><span>after load</span></a></div>
+  </div></div></section><section id="notOpened"><h2>⚠️ Did not open <small>1 · the template could not be checked</small></h2><div class="grid">
+  <div class="card notOpened">
+    <div class="head"><span class="kind">TY</span><b>FULL_FULL_onboarding_11.i0</b></div>
+    <div class="detail">the page did not open (the preview answered 418)</div>
+    
+  </div></div></section><section id="pass"><h2>✅ Passed <small>27</small></h2><details><summary>show 27</summary><div class="grid">
+  <div class="card pass">
+    <div class="head"><span class="kind">TY</span><b>1256_720_onboarding_8.i0</b><span class="tag dark">dark 0.1 s</span></div>
+    <div class="detail">activated_important_1256x720_r4.twig</div>
+    <div class="shots">
+      <a class="shot " href="ty_1256_720_onboarding_8.i0-dark-frame.jpg" target="_blank"><img loading="lazy" src="ty_1256_720_onboarding_8.i0-dark-frame.jpg" alt=""><span>dark frame</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">TY</span><b>1256_720_onboarding_9.i0</b><span class="tag dark">dark 0.1 s</span></div>
+    <div class="detail">activated_important_1256x720_r5.twig</div>
+    <div class="shots">
+      <a class="shot " href="ty_1256_720_onboarding_9.i0-dark-frame.jpg" target="_blank"><img loading="lazy" src="ty_1256_720_onboarding_9.i0-dark-frame.jpg" alt=""><span>dark frame</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">TY</span><b>600_400_white_blue.i2</b></div>
+    <div class="detail">activated_lic_2.html</div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">TY</span><b>FULL_FULL_onboarding_1.i0</b><span class="tag dark">dark 3.4 s, 0.1 s</span></div>
+    <div class="detail">activated_important_onboarding_1.twig</div>
+    <div class="shots">
+      <a class="shot " href="ty_FULL_FULL_onboarding_1.i0-dark-frame.jpg" target="_blank"><img loading="lazy" src="ty_FULL_FULL_onboarding_1.i0-dark-frame.jpg" alt=""><span>dark frame</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">TY</span><b>FULL_FULL_onboarding_10.i0</b></div>
+    <div class="detail">activated_important_onboarding_10.twig</div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">TY</span><b>FULL_FULL_onboarding_2_fast.i0</b><span class="tag dark">dark 3.3 s, 0.1 s</span></div>
+    <div class="detail">activated_important_onboarding_2_fast_r1.twig</div>
+    <div class="shots">
+      <a class="shot " href="ty_FULL_FULL_onboarding_2_fast.i0-dark-frame.jpg" target="_blank"><img loading="lazy" src="ty_FULL_FULL_onboarding_2_fast.i0-dark-frame.jpg" alt=""><span>dark frame</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">TY</span><b>FULL_FULL_onboarding_2.i0</b><span class="tag dark">dark 3.4 s, 0.1 s</span></div>
+    <div class="detail">activated_important_onboarding_2.twig</div>
+    <div class="shots">
+      <a class="shot " href="ty_FULL_FULL_onboarding_2.i0-dark-frame.jpg" target="_blank"><img loading="lazy" src="ty_FULL_FULL_onboarding_2.i0-dark-frame.jpg" alt=""><span>dark frame</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">TY</span><b>FULL_FULL_onboarding_3_center.i0</b><span class="tag dark">dark 0.2 s</span></div>
+    <div class="detail">activated_important_onboarding_3_center.twig</div>
+    <div class="shots">
+      <a class="shot " href="ty_FULL_FULL_onboarding_3_center.i0-dark-frame.jpg" target="_blank"><img loading="lazy" src="ty_FULL_FULL_onboarding_3_center.i0-dark-frame.jpg" alt=""><span>dark frame</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">TY</span><b>FULL_FULL_onboarding_3_es.i0</b><span class="tag dark">dark 0.1 s</span></div>
+    <div class="detail">activated_important_onboarding_3_es.twig</div>
+    <div class="shots">
+      <a class="shot " href="ty_FULL_FULL_onboarding_3_es.i0-dark-frame.jpg" target="_blank"><img loading="lazy" src="ty_FULL_FULL_onboarding_3_es.i0-dark-frame.jpg" alt=""><span>dark frame</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">TY</span><b>FULL_FULL_onboarding_3_short_2.i0</b></div>
+    <div class="detail">activated_important_onboarding_3_short_2.twig</div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">TY</span><b>FULL_FULL_onboarding_3_short.i0</b></div>
+    <div class="detail">activated_important_onboarding_3_short.twig</div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">TY</span><b>FULL_FULL_onboarding_3_validation.i0</b><span class="tag dark">dark 0.1 s</span></div>
+    <div class="detail">activated_important_onboarding_3_validation.twig</div>
+    <div class="shots">
+      <a class="shot " href="ty_FULL_FULL_onboarding_3_validation.i0-dark-frame.jpg" target="_blank"><img loading="lazy" src="ty_FULL_FULL_onboarding_3_validation.i0-dark-frame.jpg" alt=""><span>dark frame</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">TY</span><b>FULL_FULL_onboarding_3.i0</b><span class="tag dark">dark 0.1 s</span></div>
+    <div class="detail">activated_important_onboarding_3.twig</div>
+    <div class="shots">
+      <a class="shot " href="ty_FULL_FULL_onboarding_3.i0-dark-frame.jpg" target="_blank"><img loading="lazy" src="ty_FULL_FULL_onboarding_3.i0-dark-frame.jpg" alt=""><span>dark frame</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">TY</span><b>FULL_FULL_onboarding_4_acct.i0</b><span class="tag dark">dark 0.1 s</span></div>
+    <div class="detail">activated_important_onboarding_4_acct.twig</div>
+    <div class="shots">
+      <a class="shot " href="ty_FULL_FULL_onboarding_4_acct.i0-dark-frame.jpg" target="_blank"><img loading="lazy" src="ty_FULL_FULL_onboarding_4_acct.i0-dark-frame.jpg" alt=""><span>dark frame</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">TY</span><b>FULL_FULL_onboarding_4_es.i0</b><span class="tag dark">dark 0.1 s</span></div>
+    <div class="detail">activated_important_onboarding_4_es.twig</div>
+    <div class="shots">
+      <a class="shot " href="ty_FULL_FULL_onboarding_4_es.i0-dark-frame.jpg" target="_blank"><img loading="lazy" src="ty_FULL_FULL_onboarding_4_es.i0-dark-frame.jpg" alt=""><span>dark frame</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">TY</span><b>FULL_FULL_onboarding_4_muze.i0</b><span class="tag dark">dark 0.1 s</span></div>
+    <div class="detail">activated_important_onboarding_4_muze.twig</div>
+    <div class="shots">
+      <a class="shot " href="ty_FULL_FULL_onboarding_4_muze.i0-dark-frame.jpg" target="_blank"><img loading="lazy" src="ty_FULL_FULL_onboarding_4_muze.i0-dark-frame.jpg" alt=""><span>dark frame</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">TY</span><b>FULL_FULL_onboarding_4.i0</b><span class="tag dark">dark 0.1 s</span></div>
+    <div class="detail">activated_important_onboarding_4.twig</div>
+    <div class="shots">
+      <a class="shot " href="ty_FULL_FULL_onboarding_4.i0-dark-frame.jpg" target="_blank"><img loading="lazy" src="ty_FULL_FULL_onboarding_4.i0-dark-frame.jpg" alt=""><span>dark frame</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">TY</span><b>FULL_FULL_onboarding_5.i0</b><span class="tag dark">dark 0.2 s</span></div>
+    <div class="detail">activated_important_onboarding_5.twig</div>
+    <div class="shots">
+      <a class="shot " href="ty_FULL_FULL_onboarding_5.i0-dark-frame.jpg" target="_blank"><img loading="lazy" src="ty_FULL_FULL_onboarding_5.i0-dark-frame.jpg" alt=""><span>dark frame</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">TY</span><b>FULL_FULL_onboarding_6_lp_install.i0</b><span class="tag dark">dark 0.1 s</span></div>
+    <div class="detail">activated_important_onboarding_6_install.twig</div>
+    <div class="shots">
+      <a class="shot " href="ty_FULL_FULL_onboarding_6_lp_install.i0-dark-frame.jpg" target="_blank"><img loading="lazy" src="ty_FULL_FULL_onboarding_6_lp_install.i0-dark-frame.jpg" alt=""><span>dark frame</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">TY</span><b>FULL_FULL_onboarding_7.i0</b><span class="tag dark">dark 0.1 s</span></div>
+    <div class="detail">activated_important_onboarding_7.twig</div>
+    <div class="shots">
+      <a class="shot " href="ty_FULL_FULL_onboarding_7.i0-dark-frame.jpg" target="_blank"><img loading="lazy" src="ty_FULL_FULL_onboarding_7.i0-dark-frame.jpg" alt=""><span>dark frame</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">TY</span><b>FULL_FULL_onboarding_8.i0</b><span class="tag dark">dark 0.1 s</span></div>
+    <div class="detail">activated_important_onboarding_8.twig</div>
+    <div class="shots">
+      <a class="shot " href="ty_FULL_FULL_onboarding_8.i0-dark-frame.jpg" target="_blank"><img loading="lazy" src="ty_FULL_FULL_onboarding_8.i0-dark-frame.jpg" alt=""><span>dark frame</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">TY</span><b>FULL_FULL_onboarding_9.i0</b><span class="tag dark">dark 0.1 s</span></div>
+    <div class="detail">activated_important_onboarding_9.twig</div>
+    <div class="shots">
+      <a class="shot " href="ty_FULL_FULL_onboarding_9.i0-dark-frame.jpg" target="_blank"><img loading="lazy" src="ty_FULL_FULL_onboarding_9.i0-dark-frame.jpg" alt=""><span>dark frame</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">TY</span><b>FULL_FULL_store_blue_2_short.i0</b></div>
+    <div class="detail">activated_important_17.twig</div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">TY</span><b>FULL_FULL_store_blue_2.i0</b></div>
+    <div class="detail">activated_important_16_cgi.twig, activated_important_16.twig</div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">TY</span><b>FULL_FULL_store_blue_2.i1</b></div>
+    <div class="detail">activated_lic_notice_16.twig</div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">TY</span><b>FULL_FULL_store_blue_2.i2</b></div>
+    <div class="detail">activated_lic_10.twig</div>
+    
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">TY</span><b>FULL_FULL_store_r1.i0</b></div>
+    <div class="detail">activated_important_18.twig</div>
+    
+  </div></div></details></section>
+</main></body></html>
