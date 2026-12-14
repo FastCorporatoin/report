@@ -196,3 +196,16 @@ date,window,attempt,startedAt,runId,suite,version,dsrVersion,key,text
 2026-12-13,2026-12-13-morning,1,2026-12-13T06:36:16.0278879Z,20261213-073522-ui-start-menu-2050kb-slot3,ui-start-menu,2050kb,,b8613c6434,-> PC App Store shortcut not found at: <PATH> Menu\Programs\PC App Store.lnk #4
 2026-12-13,2026-12-13-morning,1,2026-12-13T06:36:16.0278879Z,20261213-073522-ui-start-menu-2050kb-slot3,ui-start-menu,2050kb,,7993a0c850,PC App Store is not running - the UI checks below have nothing to inspect
 2026-12-13,2026-12-13-morning,1,2026-12-13T07:59:03.6284978Z,20261213-085810-search-exact-ms-2050kb-slot3,search-exact-ms,2050kb,,9dbf0e0a83,Could not find exact match for app name on the page
+2026-12-14,2026-12-14-morning,1,2026-12-14T03:24:20.6827307Z,20261214-042322-random-apps-2050h-slot3,random-apps,2050h,,015dc95f3a,Install button not found (or page still loading) for Outlook for Windows
+2026-12-14,2026-12-14-morning,1,2026-12-14T03:35:15.3694223Z,20261214-043423-install-app-2050h-slot3,install-app,2050h,,daa0f4ae5a,-> PC App Store shortcut not found at: <PATH> Menu\Programs\PC App Store.lnk
+2026-12-14,2026-12-14-morning,1,2026-12-14T03:35:15.3694223Z,20261214-043423-install-app-2050h-slot3,install-app,2050h,,1370fbc4bf,-> PC App Store shortcut not found at: <PATH> Menu\Programs\PC App Store.lnk #2
+2026-12-14,2026-12-14-morning,1,2026-12-14T03:35:15.3694223Z,20261214-043423-install-app-2050h-slot3,install-app,2050h,,8b61ddd6b9,-> PC App Store shortcut not found at: <PATH> Menu\Programs\PC App Store.lnk #3
+2026-12-14,2026-12-14-morning,1,2026-12-14T03:35:15.3694223Z,20261214-043423-install-app-2050h-slot3,install-app,2050h,,872ccea0f4,-> PC App Store shortcut not found at: <PATH> Menu\Programs\PC App Store.lnk #4
+2026-12-14,2026-12-14-morning,1,2026-12-14T03:35:15.3694223Z,20261214-043423-install-app-2050h-slot3,install-app,2050h,,d01be25368,-> PC App Store shortcut not found at: <PATH> Menu\Programs\PC App Store.lnk #5
+2026-12-14,2026-12-14-morning,1,2026-12-14T03:35:15.3694223Z,20261214-043423-install-app-2050h-slot3,install-app,2050h,,de44a9eed3,Failed to open App Store after <N> attempts - no App Store panel in the Start Menu to click.
+2026-12-14,2026-12-14-morning,1,2026-12-14T03:35:15.3694223Z,20261214-043423-install-app-2050h-slot3,install-app,2050h,,3475d70bf6,Could not open PC App Store for Webex
+2026-12-14,2026-12-14-morning,1,2026-12-14T04:28:26.0898372Z,20261214-052730-search-exact-ms-2050h-slot3,search-exact-ms,2050h,,9dbf0e0a83,Could not find exact match for app name on the page
+2026-12-14,2026-12-14-morning,1,2026-12-14T04:31:44.2582677Z,20261214-053048-search-exact-ms-2050g-slot1,search-exact-ms,2050g,,9dbf0e0a83,Could not find exact match for app name on the page
+2026-12-14,2026-12-14-morning,1,2026-12-14T06:12:53.4380047Z,20261214-071159-search-exact-ms-2050ja-slot5,search-exact-ms,2050ja,,9dbf0e0a83,Could not find exact match for app name on the page
+2026-12-14,2026-12-14-morning,1,2026-12-14T06:15:48.3133601Z,20261214-071453-search-exact-ms-2050j-slot4,search-exact-ms,2050j,,9dbf0e0a83,Could not find exact match for app name on the page
+2026-12-14,2026-12-14-morning,1,2026-12-14T07:54:24.8980871Z,20261214-085332-search-exact-ms-2050kb-slot3,search-exact-ms,2050kb,,9dbf0e0a83,Could not find exact match for app name on the page
