@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>batch_scan report</title>
+<style>
+  :root {
+    --bg: #ffffff; --fg: #1a1a1a; --muted: #6b7280; --border: #e5e7eb;
+    --head: #f9fafb; --clean: #15803d; --warn: #b45309; --threat: #b91c1c;
+    --error: #b91c1c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1115; --fg: #e5e7eb; --muted: #9ca3af; --border: #272b33;
+      --head: #161920; --clean: #4ade80; --warn: #fbbf24; --threat: #f87171;
+      --error: #f87171;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px; background: var(--bg); color: var(--fg);
+         font: 15px/1.5 -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .meta { color: var(--muted); margin-bottom: 16px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .pill { padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: 600;
+          border: 1px solid var(--border); }
+  .pill.clean { color: var(--clean); } .pill.warn { color: var(--warn); }
+  .pill.threat, .pill.error { color: var(--threat); }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border);
+           vertical-align: top; }
+  th { background: var(--head); font-size: 12px; text-transform: uppercase;
+        letter-spacing: .04em; color: var(--muted); }
+  td.app { font-weight: 600; }
+  td.app a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+  td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td.details { color: var(--fg); font-size: 13px; word-break: break-word; }
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 12px;
+         font-weight: 600; border: 1px solid currentColor; }
+  .tag.clean { color: var(--clean); } .tag.warn { color: var(--warn); }
+  .tag.threat, .tag.error { color: var(--threat); }
+  .ok { color: var(--clean); } .warn-text { color: var(--warn); font-weight: 600; }
+  .muted { color: var(--muted); }
+  h2 { font-size: 16px; margin: 28px 0 4px; }
+  h2 .muted { font-size: 13px; font-weight: 400; margin-left: 6px; }
+  details.shot summary { cursor: pointer; color: var(--threat); text-decoration: underline; }
+  details.shot img { display: block; max-width: 900px; width: 100%; margin-top: 6px;
+                     border: 1px solid var(--border); border-radius: 4px; }
+</style>
+</head>
+<body>
+  <h1>batch_scan</h1>
+  <div class="meta">Batch ee79aa63-72eb-4e67-a806-0d62e0ca4804 &middot; 5 apps &middot; 2026-12-16 16:29 UTC</div>
+  <div class="pills"><span class="pill clean">5 Pass</span><span class="pill clean">5 Clean</span></div>
+  <table>
+    <thead>
+      <tr><th>App</th><th>Result</th><th>Defender</th><th>Signature</th><th>VM</th><th>Duration</th><th>Reason</th></tr>
+    </thead>
+    <tbody>
+<tr><td class="app"><a href="https://get.microsoft.com/installer/download/9WZDNCRFJ3TJ" title="https://get.microsoft.com/installer/download/9WZDNCRFJ3TJ" target="_blank" rel="noopener noreferrer">Netflix</a></td><td><span class="tag clean">Pass</span></td><td><span class="tag clean">Clean</span></td><td class="ok">valid (CN=52120C15-ACFA-47FC-A7E3-4974DBA79445)</td><td>vm-2</td><td class="num">2m40s</td><td class="details"></td></tr>
+<tr><td class="app"><a href="https://get.microsoft.com/installer/download/9NH2GPH4JZS4" title="https://get.microsoft.com/installer/download/9NH2GPH4JZS4" target="_blank" rel="noopener noreferrer">TikTok</a></td><td><span class="tag clean">Pass</span></td><td><span class="tag clean">Clean</span></td><td class="ok">valid (CN=73D412C5-1507-4ADC-B58F-491FD52592E3)</td><td>vm-2</td><td class="num">2m26s</td><td class="details"></td></tr>
+<tr><td class="app"><a href="https://get.microsoft.com/installer/download/9MV0B5HZVK9Z" title="https://get.microsoft.com/installer/download/9MV0B5HZVK9Z" target="_blank" rel="noopener noreferrer">Xbox</a></td><td><span class="tag clean">Pass</span></td><td><span class="tag clean">Clean</span></td><td class="ok">valid (CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US)</td><td>vm-3</td><td class="num">3m00s</td><td class="details"></td></tr>
+<tr><td class="app"><a href="https://get.microsoft.com/installer/download/9WZDNCRFHWLH" title="https://get.microsoft.com/installer/download/9WZDNCRFHWLH" target="_blank" rel="noopener noreferrer">HP Smart</a></td><td><span class="tag clean">Pass</span></td><td><span class="tag clean">Clean</span></td><td class="ok">valid (CN=ED346674-0FA1-4272-85CE-3187C9C86E26)</td><td>vm-4</td><td class="num">2m32s</td><td class="details"></td></tr>
+<tr><td class="app"><a href="https://get.microsoft.com/installer/download/9NDJWKSTBT25" title="https://get.microsoft.com/installer/download/9NDJWKSTBT25" target="_blank" rel="noopener noreferrer">TradingView</a></td><td><span class="tag clean">Pass</span></td><td><span class="tag clean">Clean</span></td><td class="ok">valid (CN=C5BAAAE7-0CF4-438D-A82B-A872D94855A7)</td><td>vm-3</td><td class="num">2m37s</td><td class="details"></td></tr>
+    </tbody>
+  </table>
+</body>
+</html>
