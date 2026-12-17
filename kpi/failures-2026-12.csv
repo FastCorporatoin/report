@@ -240,3 +240,18 @@ date,window,attempt,startedAt,runId,suite,version,dsrVersion,key,text
 2026-12-16,2026-12-16-morning,1,2026-12-16T07:57:27.1253561Z,20261216-085635-search-basic-2050kb-slot3,search-basic,2050kb,,15596c5924,Failed to find application using search field!
 2026-12-16,2026-12-16-morning,1,2026-12-16T08:09:41.8889579Z,20261216-090850-search-exact-ms-2050kb-slot3,search-exact-ms,2050kb,,32cfc47765,No search results found for query: 'Nostria'
 2026-12-16,2026-12-16-morning,1,2026-12-16T08:09:41.8889579Z,20261216-090850-search-exact-ms-2050kb-slot3,search-exact-ms,2050kb,,9dbf0e0a83,Could not find exact match for app name on the page
+2026-12-17,2026-12-17-morning,1,2026-12-17T04:17:18.6341162Z,20261217-051626-search-basic-2050h-slot3,search-basic,2050h,,15596c5924,Failed to find application using search field!
+2026-12-17,2026-12-17-morning,1,2026-12-17T04:30:24.6401387Z,20261217-052931-search-exact-ms-2050h-slot3,search-exact-ms,2050h,,32cfc47765,No search results found for query: 'Nostria'
+2026-12-17,2026-12-17-morning,1,2026-12-17T04:30:24.6401387Z,20261217-052931-search-exact-ms-2050h-slot3,search-exact-ms,2050h,,9dbf0e0a83,Could not find exact match for app name on the page
+2026-12-17,2026-12-17-morning,1,2026-12-17T04:23:29.2895180Z,20261217-052244-search-basic-2050g-slot1,search-basic,2050g,,15596c5924,Failed to find application using search field!
+2026-12-17,2026-12-17-morning,1,2026-12-17T04:38:08.6983251Z,20261217-053712-search-exact-ms-2050g-slot1,search-exact-ms,2050g,,32cfc47765,No search results found for query: 'Nostria'
+2026-12-17,2026-12-17-morning,1,2026-12-17T04:38:08.6983251Z,20261217-053712-search-exact-ms-2050g-slot1,search-exact-ms,2050g,,9dbf0e0a83,Could not find exact match for app name on the page
+2026-12-17,2026-12-17-morning,1,2026-12-17T06:07:47.3425869Z,20261217-070655-search-basic-2050j-slot4,search-basic,2050j,,15596c5924,Failed to find application using search field!
+2026-12-17,2026-12-17-morning,1,2026-12-17T06:20:55.8203270Z,20261217-071958-search-exact-ms-2050j-slot4,search-exact-ms,2050j,,32cfc47765,No search results found for query: 'Nostria'
+2026-12-17,2026-12-17-morning,1,2026-12-17T06:20:55.8203270Z,20261217-071958-search-exact-ms-2050j-slot4,search-exact-ms,2050j,,9dbf0e0a83,Could not find exact match for app name on the page
+2026-12-17,2026-12-17-morning,1,2026-12-17T06:23:52.9762998Z,20261217-072257-search-basic-2050ja-slot5,search-basic,2050ja,,15596c5924,Failed to find application using search field!
+2026-12-17,2026-12-17-morning,1,2026-12-17T06:35:09.6126692Z,20261217-073417-search-exact-ms-2050ja-slot5,search-exact-ms,2050ja,,32cfc47765,No search results found for query: 'Nostria'
+2026-12-17,2026-12-17-morning,1,2026-12-17T06:35:09.6126692Z,20261217-073417-search-exact-ms-2050ja-slot5,search-exact-ms,2050ja,,9dbf0e0a83,Could not find exact match for app name on the page
+2026-12-17,2026-12-17-morning,1,2026-12-17T07:54:43.8864363Z,20261217-085353-search-basic-2050kb-slot3,search-basic,2050kb,,15596c5924,Failed to find application using search field!
+2026-12-17,2026-12-17-morning,1,2026-12-17T08:07:40.3424120Z,20261217-090649-search-exact-ms-2050kb-slot3,search-exact-ms,2050kb,,32cfc47765,No search results found for query: 'Nostria'
+2026-12-17,2026-12-17-morning,1,2026-12-17T08:07:40.3424120Z,20261217-090649-search-exact-ms-2050kb-slot3,search-exact-ms,2050kb,,9dbf0e0a83,Could not find exact match for app name on the page
