@@ -256,3 +256,4 @@ date,window,attempt,startedAt,runId,suite,version,dsrVersion,key,text
 2026-12-17,2026-12-17-morning,1,2026-12-17T08:07:40.3424120Z,20261217-090649-search-exact-ms-2050kb-slot3,search-exact-ms,2050kb,,32cfc47765,No search results found for query: 'Nostria'
 2026-12-17,2026-12-17-morning,1,2026-12-17T08:07:40.3424120Z,20261217-090649-search-exact-ms-2050kb-slot3,search-exact-ms,2050kb,,9dbf0e0a83,Could not find exact match for app name on the page
 2026-12-20,2026-12-20-morning,1,2026-12-20T04:34:15.2845348Z,20261220-053320-search-exact-ms-2050g-slot1,search-exact-ms,2050g,,9dbf0e0a83,Could not find exact match for app name on the page
+2026-12-21,2026-12-21-morning,1,2026-12-21T03:24:55.3029724Z,20261221-042404-random-apps-2050h-slot3,random-apps,2050h,,e5df6caa27,Install button not found (or page still loading) for Opera Browser
