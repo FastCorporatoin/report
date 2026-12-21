@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>batch_scan report</title>
+<style>
+  :root {
+    --bg: #ffffff; --fg: #1a1a1a; --muted: #6b7280; --border: #e5e7eb;
+    --head: #f9fafb; --clean: #15803d; --warn: #b45309; --threat: #b91c1c;
+    --error: #b91c1c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1115; --fg: #e5e7eb; --muted: #9ca3af; --border: #272b33;
+      --head: #161920; --clean: #4ade80; --warn: #fbbf24; --threat: #f87171;
+      --error: #f87171;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px; background: var(--bg); color: var(--fg);
+         font: 15px/1.5 -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .meta { color: var(--muted); margin-bottom: 16px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .pill { padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: 600;
+          border: 1px solid var(--border); }
+  .pill.clean { color: var(--clean); } .pill.warn { color: var(--warn); }
+  .pill.threat, .pill.error { color: var(--threat); }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border);
+           vertical-align: top; }
+  th { background: var(--head); font-size: 12px; text-transform: uppercase;
+        letter-spacing: .04em; color: var(--muted); }
+  td.app { font-weight: 600; }
+  td.app a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+  td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td.details { color: var(--fg); font-size: 13px; word-break: break-word; }
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 12px;
+         font-weight: 600; border: 1px solid currentColor; }
+  .tag.clean { color: var(--clean); } .tag.warn { color: var(--warn); }
+  .tag.threat, .tag.error { color: var(--threat); }
+  .ok { color: var(--clean); } .warn-text { color: var(--warn); font-weight: 600; }
+  .muted { color: var(--muted); }
+  h2 { font-size: 16px; margin: 28px 0 4px; }
+  h2 .muted { font-size: 13px; font-weight: 400; margin-left: 6px; }
+  details.shot summary { cursor: pointer; color: var(--threat); text-decoration: underline; }
+  details.shot img { display: block; max-width: 900px; width: 100%; margin-top: 6px;
+                     border: 1px solid var(--border); border-radius: 4px; }
+</style>
+</head>
+<body>
+  <h1>batch_scan</h1>
+  <div class="meta">Batch 935e774f-d55d-4fa3-ba5b-6a1a707162c9 &middot; 23 apps &middot; 2026-12-21 17:52 UTC</div>
+  <div class="pills"><span class="pill error">1 Error</span><span class="pill clean">22 Pass</span><span class="pill warn">1 Download failed</span><span class="pill clean">22 Clean</span></div>
+  <table>
+    <thead>
+      <tr><th>App</th><th>Result</th><th>Defender</th><th>Signature</th><th>VM</th><th>Duration</th><th>Reason</th></tr>
+    </thead>
+    <tbody>
+<tr><td class="app"><a href="https://get.microsoft.com/installer/download/XPDM0976WHK52T" title="https://get.microsoft.com/installer/download/XPDM0976WHK52T" target="_blank" rel="noopener noreferrer">MajorM</a></td><td><span class="tag error">Error</span></td><td><span class="tag warn">Download failed</span></td><td class="muted">—</td><td>vm-4</td><td class="num">1m19s</td><td class="details"><span class="muted">download: Exception calling &quot;DownloadFile&quot; with &quot;2&quot; argument(s): &quot;The remote server returned an error: (403) Forbidden.&quot; | The remote server returned an error: (403) Forbidden.</span></td></tr>
+<tr><td class="app"><a href="https://get.microsoft.com/installer/download/XP8LWHQW3SMGRD" title="https://get.microsoft.com/installer/download/XP8LWHQW3SMGRD" target="_blank" rel="noopener noreferrer">ThinLinc Client</a></td><td><span class="tag clean">Pass</span></td><td><span class="tag clean">Clean</span></td><td class="ok">valid (E=drift@cendio.se, CN=Cendio AB, O=Cendio AB, STREET=Teknikringen 8 3tr, L=Linköping, S=Östergötland, C=SE, OID.1.3.6.1.4.1.311.60.2.1.3=SE, SERIALNUMBER=556450-2507, OID.2.5.4.15=Private Organization)</td><td>vm-4</td><td class="num">1m50s</td><td class="details"></td></tr>
+<tr><td class="app"><a href="https://get.microsoft.com/installer/download/XPDDZS9L38TQPH" title="https://get.microsoft.com/installer/download/XPDDZS9L38TQPH" target="_blank" rel="noopener noreferrer">Master Packager</a></td><td><span class="tag clean">Pass</span></td><td><span class="tag clean">Clean</span></td><td class="ok">valid (CN=Master Packager, O=Master Packager, L=Rīga, C=LV)</td><td>vm-4</td><td class="num">3m10s</td><td class="details"></td></tr>
+<tr><td class="app"><a href="https://get.microsoft.com/installer/download/XPDDZSQ57XQ0WG" title="https://get.microsoft.com/installer/download/XPDDZSQ57XQ0WG" target="_blank" rel="noopener noreferrer">Fluent Editor</a></td><td><span class="tag clean">Pass</span></td><td><span class="tag clean">Clean</span></td><td class="ok">valid (E=office@cognitum.eu, CN=Cognitum Company, O=Cognitum Sp. z o.o., C=PL)</td><td>vm-4</td><td class="num">2m33s</td><td class="details"></td></tr>
+<tr><td class="app"><a href="https://get.microsoft.com/installer/download/XP8C26VDWLP4T4" title="https://get.microsoft.com/installer/download/XP8C26VDWLP4T4" target="_blank" rel="noopener noreferrer">ILSpy Fresh</a></td><td><span class="tag clean">Pass</span></td><td><span class="tag clean">Clean</span></td><td class="ok">valid (CN=Open Source Developer Christoph Wille, O=Open Source Developer, L=Leoben, S=Styria, C=AT)</td><td>vm-4</td><td class="num">1m51s</td><td class="details"></td></tr>
+<tr><td class="app"><a href="https://get.microsoft.com/installer/download/XPDLNG5248Q7NC" title="https://get.microsoft.com/installer/download/XPDLNG5248Q7NC" target="_blank" rel="noopener noreferrer">HttpMaster Express</a></td><td><span class="tag clean">Pass</span></td><td><span class="tag clean">Clean</span></td><td class="ok">valid (CN=&quot;Borvid, Informacijske storitve, Janez Čas s.p.&quot;, O=&quot;Borvid, Informacijske storitve, Janez Čas s.p.&quot;, L=Celje, C=SI)</td><td>vm-4</td><td class="num">1m44s</td><td class="details"></td></tr>
+<tr><td class="app"><a href="https://get.microsoft.com/installer/download/9NBLGGH4XVGN" title="https://get.microsoft.com/installer/download/9NBLGGH4XVGN" target="_blank" rel="noopener noreferrer">4000 Essential English Words 1</a></td><td><span class="tag clean">Pass</span></td><td><span class="tag clean">Clean</span></td><td class="ok">valid (CN=ECDF9AC9-5E6F-4D6B-9DE8-2C34C276407B)</td><td>vm-4</td><td class="num">1m55s</td><td class="details"></td></tr>
+<tr><td class="app"><a href="https://get.microsoft.com/installer/download/XPFM5P5KDWF0JP" title="https://get.microsoft.com/installer/download/XPFM5P5KDWF0JP" target="_blank" rel="noopener noreferrer">Viber</a></td><td><span class="tag clean">Pass</span></td><td><span class="tag clean">Clean</span></td><td class="ok">valid (CN=Viber Media S.a r.l., O=Viber Media S.a r.l., L=Luxembourg City, C=LU, SERIALNUMBER=B184956, OID.2.5.4.15=Private Organization, OID.1.3.6.1.4.1.311.60.2.1.3=LU)</td><td>vm-4</td><td class="num">1m38s</td><td class="details"></td></tr>
+<tr><td class="app"><a href="https://get.microsoft.com/installer/download/XP8K0K57PQ0VF7" title="https://get.microsoft.com/installer/download/XP8K0K57PQ0VF7" target="_blank" rel="noopener noreferrer">CompanionLink for Outlook</a></td><td><span class="tag clean">Pass</span></td><td><span class="tag clean">Clean</span></td><td class="ok">valid (CN=&quot;CompanionLink Software, Inc.&quot;, O=&quot;CompanionLink Software, Inc.&quot;, L=PORTLAND, S=Oregon, C=US, OID.2.5.4.15=Private Organization, OID.1.3.6.1.4.1.311.60.2.1.2=Oregon, OID.1.3.6.1.4.1.311.60.2.1.3=US, SERIALNUMBER=608636-86)</td><td>vm-4</td><td class="num">1m38s</td><td class="details"></td></tr>
+<tr><td class="app"><a href="https://get.microsoft.com/installer/download/XPDLPC5J70NW9J" title="https://get.microsoft.com/installer/download/XPDLPC5J70NW9J" target="_blank" rel="noopener noreferrer">InstallAware Developer</a></td><td><span class="tag clean">Pass</span></td><td><span class="tag clean">Clean</span></td><td class="ok">valid (CN=InstallAware Software Corporation, O=InstallAware Software Corporation, STREET=336 Guerrero St., L=San Francisco, S=CA, PostalCode=94103-3332, C=US)</td><td>vm-4</td><td class="num">1m51s</td><td class="details"></td></tr>
+<tr><td class="app"><a href="https://get.microsoft.com/installer/download/XP8K1GHCB0F1R2" title="https://get.microsoft.com/installer/download/XP8K1GHCB0F1R2" target="_blank" rel="noopener noreferrer">Redis Insight</a></td><td><span class="tag clean">Pass</span></td><td><span class="tag clean">Clean</span></td><td class="ok">valid (CN=Redis Inc., O=Redis Inc., L=San Francisco, S=California, C=US)</td><td>vm-4</td><td class="num">1m47s</td><td class="details"></td></tr>
+<tr><td class="app"><a href="https://get.microsoft.com/installer/download/9MV0B5HZVK9Z" title="https://get.microsoft.com/installer/download/9MV0B5HZVK9Z" target="_blank" rel="noopener noreferrer">Xbox</a></td><td><span class="tag clean">Pass</span></td><td><span class="tag clean">Clean</span></td><td class="ok">valid (CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US)</td><td>vm-4</td><td class="num">1m54s</td><td class="details"></td></tr>
+<tr><td class="app"><a href="https://get.microsoft.com/installer/download/9NBLGGH2P17P" title="https://get.microsoft.com/installer/download/9NBLGGH2P17P" target="_blank" rel="noopener noreferrer">My Attendance GIRITON</a></td><td><span class="tag clean">Pass</span></td><td><span class="tag clean">Clean</span></td><td class="ok">valid (CN=FCA7C347-DD3E-4E18-BF58-A825B0D76D3C)</td><td>vm-4</td><td class="num">1m46s</td><td class="details"></td></tr>
+<tr><td class="app"><a href="https://get.microsoft.com/installer/download/9NVBZPBTK78W" title="https://get.microsoft.com/installer/download/9NVBZPBTK78W" target="_blank" rel="noopener noreferrer">Dockerun</a></td><td><span class="tag clean">Pass</span></td><td><span class="tag clean">Clean</span></td><td class="ok">valid (CN=66F39B82-20A4-418E-AEF3-EC397BADFA46)</td><td>vm-4</td><td class="num">1m55s</td><td class="details"></td></tr>
+<tr><td class="app"><a href="https://get.microsoft.com/installer/download/9NBLGGH50ZGH" title="https://get.microsoft.com/installer/download/9NBLGGH50ZGH" target="_blank" rel="noopener noreferrer">DevTools</a></td><td><span class="tag clean">Pass</span></td><td><span class="tag clean">Clean</span></td><td class="ok">valid (CN=1A0CB3D7-345F-402E-836A-42FC1819E427)</td><td>vm-4</td><td class="num">1m45s</td><td class="details"></td></tr>
+<tr><td class="app"><a href="https://get.microsoft.com/installer/download/9NBLGGH31BXT" title="https://get.microsoft.com/installer/download/9NBLGGH31BXT" target="_blank" rel="noopener noreferrer">XAML UI Controls</a></td><td><span class="tag clean">Pass</span></td><td><span class="tag clean">Clean</span></td><td class="ok">valid (CN=FD594222-4ABA-4DF8-A34B-981319D16DCC)</td><td>vm-4</td><td class="num">1m57s</td><td class="details"></td></tr>
+<tr><td class="app"><a href="https://get.microsoft.com/installer/download/9MT9NTLLRQSR" title="https://get.microsoft.com/installer/download/9MT9NTLLRQSR" target="_blank" rel="noopener noreferrer">Clockwork Runtime</a></td><td><span class="tag clean">Pass</span></td><td><span class="tag clean">Clean</span></td><td class="ok">valid (CN=5F63796F-84F4-4C45-860F-616E76512FFB)</td><td>vm-4</td><td class="num">1m45s</td><td class="details"></td></tr>
+<tr><td class="app"><a href="https://get.microsoft.com/installer/download/9MX38NL4SFCL" title="https://get.microsoft.com/installer/download/9MX38NL4SFCL" target="_blank" rel="noopener noreferrer">IEC61850ModelDecorator</a></td><td><span class="tag clean">Pass</span></td><td><span class="tag clean">Clean</span></td><td class="ok">valid (CN=B90FAAB6-831D-4DEE-A362-A9AF405A9FBE)</td><td>vm-4</td><td class="num">1m56s</td><td class="details"></td></tr>
+<tr><td class="app"><a href="https://get.microsoft.com/installer/download/9N6DMFZXW6SX" title="https://get.microsoft.com/installer/download/9N6DMFZXW6SX" target="_blank" rel="noopener noreferrer">NoesisGUI Controls Gallery</a></td><td><span class="tag clean">Pass</span></td><td><span class="tag clean">Clean</span></td><td class="ok">valid (CN=B85D958E-EA98-496D-AAD1-9994FEA802B4)</td><td>vm-4</td><td class="num">1m47s</td><td class="details"></td></tr>
+<tr><td class="app"><a href="https://get.microsoft.com/installer/download/9NV2934L98T0" title="https://get.microsoft.com/installer/download/9NV2934L98T0" target="_blank" rel="noopener noreferrer">LEEA Academy</a></td><td><span class="tag clean">Pass</span></td><td><span class="tag clean">Clean</span></td><td class="ok">valid (CN=B1F41958-C5E1-4D33-A947-DE69F7E99101)</td><td>vm-4</td><td class="num">1m44s</td><td class="details"></td></tr>
+<tr><td class="app"><a href="https://get.microsoft.com/installer/download/9WZDNCRDCSFW" title="https://get.microsoft.com/installer/download/9WZDNCRDCSFW" target="_blank" rel="noopener noreferrer">Diurnal Word</a></td><td><span class="tag clean">Pass</span></td><td><span class="tag clean">Clean</span></td><td class="ok">valid (CN=C4E2946C-8C8F-4242-983E-EB7115BE0E91)</td><td>vm-4</td><td class="num">2m17s</td><td class="details"></td></tr>
+<tr><td class="app"><a href="https://get.microsoft.com/installer/download/9WZDNCRCS2LF" title="https://get.microsoft.com/installer/download/9WZDNCRCS2LF" target="_blank" rel="noopener noreferrer">Crash Course Viewer</a></td><td><span class="tag clean">Pass</span></td><td><span class="tag clean">Clean</span></td><td class="ok">valid (CN=8319E0B4-EA47-4086-B770-CDCF1F1D0C1D)</td><td>vm-4</td><td class="num">2m50s</td><td class="details"></td></tr>
+<tr><td class="app"><a href="https://get.microsoft.com/installer/download/9WZDNCRDS1H8" title="https://get.microsoft.com/installer/download/9WZDNCRDS1H8" target="_blank" rel="noopener noreferrer">My First Book of German</a></td><td><span class="tag clean">Pass</span></td><td><span class="tag clean">Clean</span></td><td class="ok">valid (CN=8E436188-0477-4D03-A72A-E821FA258058)</td><td>vm-4</td><td class="num">1m57s</td><td class="details"></td></tr>
+    </tbody>
+  </table>
+</body>
+</html>
