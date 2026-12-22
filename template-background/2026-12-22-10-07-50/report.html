@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Template background · 22 Dec 2026, 12:07 Kyiv</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --text:#1d2330; --muted:#6b7385; --line:#e3e6eb; --red:#d93a3a; --grey:#8a93a6; --amber:#d98a00; --green:#2f9e5b; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); }
+  main { max-width:1280px; margin:0 auto; padding:28px 24px 60px; }
+  h1 { margin:0 0 4px; font-size:22px; } .meta { color:var(--muted); margin-bottom:20px; }
+  .tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin-bottom:12px; }
+  .tile { display:block; background:var(--card); border:1px solid var(--line); border-top:4px solid var(--grey); border-radius:10px; padding:14px 16px; color:inherit; text-decoration:none; }
+  .tile b { display:block; font-size:28px; } .tile span { color:var(--muted); }
+  .tile.flash { border-top-color:var(--red); } .tile.notOpened { border-top-color:var(--amber); } .tile.pass { border-top-color:var(--green); }
+  .note { color:var(--muted); margin:0 0 26px; }
+  section { margin-top:30px; } h2 { font-size:17px; margin:0 0 12px; } h2 small { color:var(--muted); font-weight:400; font-size:13px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(380px,1fr)); gap:12px; }
+  .card { background:var(--card); border:1px solid var(--line); border-left:4px solid var(--grey); border-radius:10px; padding:12px 14px; }
+  .card.flash { border-left-color:var(--red); } .card.light { border-left-color:var(--line); } .card.notOpened { border-left-color:var(--amber); } .card.pass { border-left-color:var(--green); }
+  .head { display:flex; gap:8px; align-items:center; flex-wrap:wrap; } .head b { word-break:break-all; }
+  .kind { font-size:11px; font-weight:700; color:#fff; background:var(--text); border-radius:4px; padding:1px 6px; }
+  .tag { margin-left:auto; font-weight:700; color:var(--red); } .tag.dark { color:#444; font-weight:400; margin-left:0; }
+  .detail { color:var(--muted); margin:4px 0 8px; overflow-wrap:anywhere; } .detail a.video { color:var(--text); white-space:nowrap; }
+  .shots { display:flex; gap:8px; } .shot { flex:1; min-width:0; color:var(--muted); text-decoration:none; font-size:12px; text-align:center; }
+  .shot img, .shot .crop { width:100%; aspect-ratio:1280/720; object-fit:cover; border:1px solid var(--line); border-radius:6px; background-color:#fff; background-repeat:no-repeat; display:block; margin-bottom:3px; }
+  .shot.bad img, .shot.bad .crop { border:2px solid var(--red); } .shot.bad span { color:var(--red); }
+  details summary { cursor:pointer; color:var(--muted); margin-bottom:10px; }
+  .names { display:flex; flex-wrap:wrap; gap:6px 16px; color:var(--muted); } .names > span { white-space:nowrap; }
+</style></head>
+<body><main>
+  <h1>Template background · PP, CC and thank-you pages load without a white screen</h1>
+  <div class="meta">22 Dec 2026, 12:07 Kyiv · 2 templates (PP 1, TY 1) · 2 guids (slot4, slot5) · 0 min</div>
+  <div class="tiles"><a class="tile flash" href="#flash"><b>2</b><span>🟥 White flash while loading</span></a><a class="tile notOpened" href="#notOpened"><b>0</b><span>⚠️ Did not open</span></a><a class="tile pass" href="#pass"><b>0</b><span>✅ Passed</span></a><a class="tile light" href="#light"><b>0</b><span>⬜ Light design, not checked</span></a></div>
+  <p class="note">Each template: <b>Before JS</b> - the first frame with JavaScript off, <b>Final</b> - 4 s after the load at 1280×720. A page fails when ≥90 % of the screen is white in any frame while it loads on a slow network (300 ms, 100 KB/s), or once loaded with JavaScript off. Times are on that slow network. A page that is white once loaded is a light design: a white flash cannot show on it, so it is listed, not checked. 🌑 1 with a dark flash: a note, not a failure. 🎬 A failed template has a video of the load: it starts on a magenta blank page, the load begins when that goes away.</p>
+  
+  <section id="flash"><h2>🟥 White flash while loading <small>2 · the bug this check is for</small></h2><div class="grid">
+  <div class="card flash">
+    <div class="head"><span class="kind">PP</span><b>pp_store_product_r2</b><span class="tag">0.7 s</span><span class="tag dark">dark 3.3 s</span></div>
+    <div class="detail">white 0.7 s, from 0.6 s · white with JavaScript off · <a class="video" href="pp_pp_store_product_r2.webm" target="_blank">🎬 video of the load</a> · <a class="video" href="pp_pp_store_product_r2_nojs.webm" target="_blank">🎬 video with JavaScript off</a></div>
+    <div class="shots">
+      <a class="shot " href="pp_pp_store_product_r2.jpg" target="_blank"><div class="crop" style="background-image:url('pp_pp_store_product_r2.jpg');background-size:400% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot bad" href="pp_pp_store_product_r2.jpg" target="_blank"><div class="crop" style="background-image:url('pp_pp_store_product_r2.jpg');background-size:400% 100%;background-position:33.33333333333333% 0"></div><span>white frame</span></a>
+      <a class="shot " href="pp_pp_store_product_r2.jpg" target="_blank"><div class="crop" style="background-image:url('pp_pp_store_product_r2.jpg');background-size:400% 100%;background-position:66.66666666666666% 0"></div><span>dark frame</span></a>
+      <a class="shot " href="pp_pp_store_product_r2.jpg" target="_blank"><div class="crop" style="background-image:url('pp_pp_store_product_r2.jpg');background-size:400% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card flash">
+    <div class="head"><span class="kind">TY</span><b>FULL_FULL_onboarding_3_short_qr.i0</b></div>
+    <div class="detail">white only with JavaScript off · activated_important_onboarding_3_short_qr.twig · <a class="video" href="ty_FULL_FULL_onboarding_3_short_qr.i0_nojs.webm" target="_blank">🎬 video with JavaScript off</a></div>
+    <div class="shots">
+      <a class="shot " href="ty_FULL_FULL_onboarding_3_short_qr.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_FULL_FULL_onboarding_3_short_qr.i0.jpg');background-size:300% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot bad" href="ty_FULL_FULL_onboarding_3_short_qr.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_FULL_FULL_onboarding_3_short_qr.i0.jpg');background-size:300% 100%;background-position:50% 0"></div><span>JavaScript off</span></a>
+      <a class="shot " href="ty_FULL_FULL_onboarding_3_short_qr.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_FULL_FULL_onboarding_3_short_qr.i0.jpg');background-size:300% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div></div></section>
+</main></body></html>
