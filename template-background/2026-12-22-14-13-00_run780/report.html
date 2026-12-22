@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Template background · 22 Dec 2026, 16:13 Kyiv</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --text:#1d2330; --muted:#6b7385; --line:#e3e6eb; --red:#d93a3a; --grey:#8a93a6; --amber:#d98a00; --green:#2f9e5b; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); }
+  main { max-width:1280px; margin:0 auto; padding:28px 24px 60px; }
+  h1 { margin:0 0 4px; font-size:22px; } .meta { color:var(--muted); margin-bottom:20px; }
+  .tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin-bottom:12px; }
+  .tile { display:block; background:var(--card); border:1px solid var(--line); border-top:4px solid var(--grey); border-radius:10px; padding:14px 16px; color:inherit; text-decoration:none; }
+  .tile b { display:block; font-size:28px; } .tile span { color:var(--muted); }
+  .tile.flash { border-top-color:var(--red); } .tile.notOpened { border-top-color:var(--amber); } .tile.pass { border-top-color:var(--green); }
+  .note { color:var(--muted); margin:0 0 26px; }
+  section { margin-top:30px; } h2 { font-size:17px; margin:0 0 12px; } h2 small { color:var(--muted); font-weight:400; font-size:13px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(380px,1fr)); gap:12px; }
+  .card { background:var(--card); border:1px solid var(--line); border-left:4px solid var(--grey); border-radius:10px; padding:12px 14px; }
+  .card.flash { border-left-color:var(--red); } .card.light { border-left-color:var(--line); } .card.notOpened { border-left-color:var(--amber); } .card.pass { border-left-color:var(--green); }
+  .head { display:flex; gap:8px; align-items:center; flex-wrap:wrap; } .head b { word-break:break-all; }
+  .kind { font-size:11px; font-weight:700; color:#fff; background:var(--text); border-radius:4px; padding:1px 6px; }
+  .tag { margin-left:auto; font-weight:700; color:var(--red); } .tag.dark { color:#444; font-weight:400; margin-left:0; }
+  .detail { color:var(--muted); margin:4px 0 8px; overflow-wrap:anywhere; } .detail a.video { color:var(--text); white-space:nowrap; }
+  .shots { display:flex; gap:8px; } .shot { flex:1; min-width:0; color:var(--muted); text-decoration:none; font-size:12px; text-align:center; }
+  .shot img, .shot .crop { width:100%; aspect-ratio:1280/720; object-fit:cover; border:1px solid var(--line); border-radius:6px; background-color:#fff; background-repeat:no-repeat; display:block; margin-bottom:3px; }
+  .shot.bad img, .shot.bad .crop { border:2px solid var(--red); } .shot.bad span { color:var(--red); }
+  details summary { cursor:pointer; color:var(--muted); margin-bottom:10px; }
+  .names { display:flex; flex-wrap:wrap; gap:6px 16px; color:var(--muted); } .names > span { white-space:nowrap; }
+</style></head>
+<body><main>
+  <h1>Template background · PP, CC and thank-you pages load without a white screen</h1>
+  <div class="meta">22 Dec 2026, 16:13 Kyiv · 194 templates (PP 33, CC 120, TY 41) · 91 on the ignore list · 2 guids (slot4, slot5) · build #780 · 30 min</div>
+  <div class="tiles"><a class="tile flash" href="#flash"><b>1</b><span>🟥 White flash while loading</span></a><a class="tile notOpened" href="#notOpened"><b>0</b><span>⚠️ Did not open</span></a><a class="tile pass" href="#pass"><b>176</b><span>✅ Passed</span></a><a class="tile light" href="#light"><b>17</b><span>⬜ Light design, not checked</span></a></div>
+  <p class="note">Each template: <b>Before JS</b> - the first frame with JavaScript off, <b>Final</b> - 4 s after the load at 1280×720. A page fails when ≥90 % of the screen is white in any frame while it loads on a slow network (300 ms, 100 KB/s), or once loaded with JavaScript off. Times are on that slow network. A page that is white once loaded is a light design: a white flash cannot show on it, so it is listed, not checked. 🌑 20 with a dark flash: a note, not a failure. 🎬 A failed template has a video of the load: it starts on a magenta blank page, the load begins when that goes away (here the 20 longest flashes, all of them in the build artifacts).</p>
+  <p class="note">Full-size screenshots of every template, passed ones too: <a href="https://bitbucket.org/veryfastio/aqa/pipelines/results/780">build artifacts in Bitbucket</a>, <code>22.12.2026_15-12-59/report.html</code>.</p>
+  <section id="flash"><h2>🟥 White flash while loading <small>1 · the bug this check is for</small></h2><div class="grid">
+  <div class="card flash">
+    <div class="head"><span class="kind">PP</span><b>pp_store_product_r2</b><span class="tag">0.7 s</span><span class="tag dark">dark 9.9 s</span></div>
+    <div class="detail">white 0.7 s, from 0.6 s · white with JavaScript off · <a class="video" href="pp_pp_store_product_r2.webm" target="_blank">🎬 video of the load</a> · <a class="video" href="pp_pp_store_product_r2_nojs.webm" target="_blank">🎬 video with JavaScript off</a></div>
+    <div class="shots">
+      <a class="shot " href="pp_pp_store_product_r2.jpg" target="_blank"><div class="crop" style="background-image:url('pp_pp_store_product_r2.jpg');background-size:400% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot bad" href="pp_pp_store_product_r2.jpg" target="_blank"><div class="crop" style="background-image:url('pp_pp_store_product_r2.jpg');background-size:400% 100%;background-position:33.33333333333333% 0"></div><span>white frame</span></a>
+      <a class="shot " href="pp_pp_store_product_r2.jpg" target="_blank"><div class="crop" style="background-image:url('pp_pp_store_product_r2.jpg');background-size:400% 100%;background-position:66.66666666666666% 0"></div><span>dark frame</span></a>
+      <a class="shot " href="pp_pp_store_product_r2.jpg" target="_blank"><div class="crop" style="background-image:url('pp_pp_store_product_r2.jpg');background-size:400% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div></div></section><section id="pass"><h2>✅ Passed <small>176</small></h2><details><summary>show 176</summary><div class="grid">
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_1256_720_r1</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_1256_720_r1.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_1256_720_r1.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_1256_720_r1.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_1256_720_r1.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_1256_720_r1_no_back</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_1256_720_r1_no_back.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_1256_720_r1_no_back.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_1256_720_r1_no_back.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_1256_720_r1_no_back.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_r1</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_r1.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_r1.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_r1.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_r1.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_r1_addon_2</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_r1_addon_2.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_r1_addon_2.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_r1_addon_2.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_r1_addon_2.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_r1_addon_3</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_r1_addon_3.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_r1_addon_3.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_r1_addon_3.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_r1_addon_3.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_r1_addon_4</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_r1_addon_4.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_r1_addon_4.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_r1_addon_4.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_r1_addon_4.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_r1_addon_4_text_1</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_r1_addon_4_text_1.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_r1_addon_4_text_1.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_r1_addon_4_text_1.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_r1_addon_4_text_1.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_r1_addon_4_text_2</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_r1_addon_4_text_2.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_r1_addon_4_text_2.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_r1_addon_4_text_2.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_r1_addon_4_text_2.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_r1_addon_4_text_3</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_r1_addon_4_text_3.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_r1_addon_4_text_3.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_r1_addon_4_text_3.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_r1_addon_4_text_3.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_r1_addon_5</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_r1_addon_5.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_r1_addon_5.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_r1_addon_5.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_r1_addon_5.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_r1_addon_5_gpay_notice_text_1</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_r1_addon_5_gpay_notice_text_1.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_r1_addon_5_gpay_notice_text_1.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_r1_addon_5_gpay_notice_text_1.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_r1_addon_5_gpay_notice_text_1.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_r1_addon_5_gpay_notice_text_2</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_r1_addon_5_gpay_notice_text_2.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_r1_addon_5_gpay_notice_text_2.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_r1_addon_5_gpay_notice_text_2.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_r1_addon_5_gpay_notice_text_2.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_r1_addon_5_progress</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_r1_addon_5_progress.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_r1_addon_5_progress.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_r1_addon_5_progress.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_r1_addon_5_progress.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_r1_addon_6</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_r1_addon_6.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_r1_addon_6.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_r1_addon_6.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_r1_addon_6.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_r1_ask</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_r1_ask.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_r1_ask.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_r1_ask.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_r1_ask.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_r1_bundle</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_r1_bundle.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_r1_bundle.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_r1_bundle.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_r1_bundle.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_r1_es</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_r1_es.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_r1_es.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_r1_es.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_r1_es.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_r1_gbp</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_r1_gbp.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_r1_gbp.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_r1_gbp.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_r1_gbp.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_r1_gpay_progressbar_1</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_r1_gpay_progressbar_1.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_r1_gpay_progressbar_1.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_r1_gpay_progressbar_1.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_r1_gpay_progressbar_1.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_r1_progressbar_1</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_r1_progressbar_1.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_r1_progressbar_1.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_r1_progressbar_1.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_r1_progressbar_1.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_r1_promo_code</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_r1_promo_code.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_r1_promo_code.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_r1_promo_code.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_r1_promo_code.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_r1_x</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_r1_x.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_r1_x.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_r1_x.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_r1_x.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_r2</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_r2.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_r2.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_r2.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_r2.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_r2_es</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_r2_es.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_r2_es.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_r2_es.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_r2_es.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_r2_gpay</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_r2_gpay.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_r2_gpay.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_r2_gpay.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_r2_gpay.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_r2_gpay_gbp</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_r2_gpay_gbp.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_r2_gpay_gbp.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_r2_gpay_gbp.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_r2_gpay_gbp.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_r2_gpay_paypal</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_r2_gpay_paypal.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_r2_gpay_paypal.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_r2_gpay_paypal.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_r2_gpay_paypal.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_r2_gpay_progressbar_1</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_r2_gpay_progressbar_1.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_r2_gpay_progressbar_1.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_r2_gpay_progressbar_1.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_r2_gpay_progressbar_1.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_auto_tab_nox_video_2_policy_text_1</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_auto_tab_nox_video_2_policy_text_1.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_auto_tab_nox_video_2_policy_text_1.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_auto_tab_nox_video_2_policy_text_1.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_auto_tab_nox_video_2_policy_text_1.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_gpay</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_gpay.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_gpay.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_gpay.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_gpay.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_gpay_nox</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_gpay_nox.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_gpay_nox.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_gpay_nox.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_gpay_nox.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_gpay_nox_notice_1</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_gpay_nox_notice_1.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_gpay_nox_notice_1.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_gpay_nox_notice_1.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_gpay_nox_notice_1.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_gpay_nox_notice_2</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_gpay_nox_notice_2.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_gpay_nox_notice_2.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_gpay_nox_notice_2.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_gpay_nox_notice_2.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_gpay_nox_notice_3</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_gpay_nox_notice_3.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_gpay_nox_notice_3.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_gpay_nox_notice_3.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_gpay_nox_notice_3.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_gpay_nox_timer_1</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_gpay_nox_timer_1.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_gpay_nox_timer_1.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_gpay_nox_timer_1.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_gpay_nox_timer_1.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_gpay_nox_video</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_gpay_nox_video.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_gpay_nox_video.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_gpay_nox_video.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_gpay_nox_video.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_gpay_nox_video_addon</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_gpay_nox_video_addon.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_gpay_nox_video_addon.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_gpay_nox_video_addon.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_gpay_nox_video_addon.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_gpay_paypal_nox</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_gpay_paypal_nox.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_gpay_paypal_nox.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_gpay_paypal_nox.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_gpay_paypal_nox.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_gpay_paypal_nox_notice_1</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_gpay_paypal_nox_notice_1.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_gpay_paypal_nox_notice_1.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_gpay_paypal_nox_notice_1.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_gpay_paypal_nox_notice_1.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_policy_text_1</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_policy_text_1.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_policy_text_1.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_policy_text_1.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_policy_text_1.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_policy_text_2</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_policy_text_2.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_policy_text_2.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_policy_text_2.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_policy_text_2.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_2</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_2.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_2.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_2.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_2.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_2_addon</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_2_addon.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_2_addon.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_2_addon.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_2_addon.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_2_address_1</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_2_address_1.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_2_address_1.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_2_address_1.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_2_address_1.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_2_address_2</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_2_address_2.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_2_address_2.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_2_address_2.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_2_address_2.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_2_address_3</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_2_address_3.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_2_address_3.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_2_address_3.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_2_address_3.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_2_address_4</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_2_address_4.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_2_address_4.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_2_address_4.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_2_address_4.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_2_back</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_2_back.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_2_back.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_2_back.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_2_back.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_2_cta_text_1</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_2_cta_text_1.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_2_cta_text_1.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_2_cta_text_1.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_2_cta_text_1.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_2_cta_text_2</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_2_cta_text_2.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_2_cta_text_2.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_2_cta_text_2.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_2_cta_text_2.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_2_policy_text_1</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_1.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_1.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_1.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_1.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_2_policy_text_1_skip_1</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_1_skip_1.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_1_skip_1.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_1_skip_1.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_1_skip_1.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_2_policy_text_1_skip_2</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_1_skip_2.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_1_skip_2.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_1_skip_2.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_1_skip_2.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_2_policy_text_17</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_17.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_17.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_17.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_17.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_2_policy_text_17_notice_price</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_17_notice_price.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_17_notice_price.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_17_notice_price.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_17_notice_price.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_2_policy_text_17_skip_1</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_17_skip_1.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_17_skip_1.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_17_skip_1.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_17_skip_1.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_2_policy_text_17_skip_2</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_17_skip_2.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_17_skip_2.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_17_skip_2.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_17_skip_2.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_2_policy_text_17_skip_3</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_17_skip_3.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_17_skip_3.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_17_skip_3.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_17_skip_3.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_2_policy_text_2</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_2.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_2.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_2.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_2.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_2_policy_text_3</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_3.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_3.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_3.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_3.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_2_policy_text_4</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_4.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_4.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_4.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_4.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_2_policy_text_5</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_5.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_5.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_5.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_5.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_2_policy_text_6</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_6.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_6.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_6.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_6.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_2_policy_text_6_1</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_6_1.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_6_1.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_6_1.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_6_1.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_2_policy_text_6_2_progress_bottom</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_6_2_progress_bottom.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_6_2_progress_bottom.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_6_2_progress_bottom.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_6_2_progress_bottom.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_2_policy_text_6_3</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_6_3.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_6_3.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_6_3.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_6_3.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_2_policy_text_6_fast</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_6_fast.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_6_fast.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_6_fast.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_6_fast.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_2_policy_text_7</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_7.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_7.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_7.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_7.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_2_policy_text_7_1</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_7_1.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_7_1.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_7_1.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_7_1.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_2_policy_text_7_1_notice_price</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_7_1_notice_price.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_7_1_notice_price.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_7_1_notice_price.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_7_1_notice_price.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_2_policy_text_7_fast</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_7_fast.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_7_fast.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_7_fast.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_7_fast.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_2_policy_text_7_zoom</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_7_zoom.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_7_zoom.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_7_zoom.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_7_zoom.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_2_policy_text_8</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_8.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_8.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_8.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_8.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_2_policy_text_8_fast</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_8_fast.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_8_fast.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_8_fast.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_2_policy_text_8_fast.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_3</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_3.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_3.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_3.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_3.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_3_policy_text_1</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_3_policy_text_1.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_3_policy_text_1.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_3_policy_text_1.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_3_policy_text_1.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_3_policy_text_1_notice_price</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_3_policy_text_1_notice_price.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_3_policy_text_1_notice_price.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_3_policy_text_1_notice_price.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_3_policy_text_1_notice_price.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_3f</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_3f.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_3f.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_3f.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_3f.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_auth</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_auth.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_auth.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_auth.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_auth.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_auth_2</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_auth_2.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_auth_2.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_auth_2.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_auth_2.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_auth_policy_text_1</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_auth_policy_text_1.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_auth_policy_text_1.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_auth_policy_text_1.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_auth_policy_text_1.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_nox_video_auth_policy_text_1_notice_price</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_auth_policy_text_1_notice_price.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_auth_policy_text_1_notice_price.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_nox_video_auth_policy_text_1_notice_price.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_nox_video_auth_policy_text_1_notice_price.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_timer_x_video_2_text_1</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_timer_x_video_2_text_1.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_timer_x_video_2_text_1.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_timer_x_video_2_text_1.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_timer_x_video_2_text_1.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_video_2_policy_text_1</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_video_2_policy_text_1.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_video_2_policy_text_1.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_video_2_policy_text_1.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_video_2_policy_text_1.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_video_2_policy_text_1_x</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_video_2_policy_text_1_x.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_video_2_policy_text_1_x.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_video_2_policy_text_1_x.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_video_2_policy_text_1_x.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_video_2_policy_text_1a</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_video_2_policy_text_1a.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_video_2_policy_text_1a.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_video_2_policy_text_1a.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_video_2_policy_text_1a.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r1_video_2_policy_text_2</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_video_2_policy_text_2.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_video_2_policy_text_2.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r1_video_2_policy_text_2.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r1_video_2_policy_text_2.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r2_nox</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r2_nox.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r2_nox.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r2_nox.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r2_nox.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r3_nox</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r3_nox.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r3_nox.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r3_nox.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r3_nox.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r4_video_2</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r4_video_2.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r4_video_2.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r4_video_2.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r4_video_2.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r4_video_congrats_1_1</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r4_video_congrats_1_1.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r4_video_congrats_1_1.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r4_video_congrats_1_1.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r4_video_congrats_1_1.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r4_video_congrats_1_2</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r4_video_congrats_1_2.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r4_video_congrats_1_2.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r4_video_congrats_1_2.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r4_video_congrats_1_2.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r4_video_congrats_1_3</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r4_video_congrats_1_3.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r4_video_congrats_1_3.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r4_video_congrats_1_3.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r4_video_congrats_1_3.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r4_video_congrats_2_1</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r4_video_congrats_2_1.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r4_video_congrats_2_1.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r4_video_congrats_2_1.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r4_video_congrats_2_1.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r4_video_congrats_2_2</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r4_video_congrats_2_2.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r4_video_congrats_2_2.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r4_video_congrats_2_2.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r4_video_congrats_2_2.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r4_video_congrats_2_3</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r4_video_congrats_2_3.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r4_video_congrats_2_3.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r4_video_congrats_2_3.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r4_video_congrats_2_3.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r4_video_congrats_3_1</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r4_video_congrats_3_1.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r4_video_congrats_3_1.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r4_video_congrats_3_1.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r4_video_congrats_3_1.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r4_video_congrats_3_3</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r4_video_congrats_3_3.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r4_video_congrats_3_3.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r4_video_congrats_3_3.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r4_video_congrats_3_3.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r4_video_policy_text_1</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r4_video_policy_text_1.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r4_video_policy_text_1.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r4_video_policy_text_1.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r4_video_policy_text_1.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_onboarding_registration_r4_video_policy_text_5</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_onboarding_registration_r4_video_policy_text_5.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r4_video_policy_text_5.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_onboarding_registration_r4_video_policy_text_5.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_onboarding_registration_r4_video_policy_text_5.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_store_r3_blue2</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_store_r3_blue2.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_store_r3_blue2.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_store_r3_blue2.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_store_r3_blue2.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_store_r3_blue2_install</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_store_r3_blue2_install.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_store_r3_blue2_install.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_store_r3_blue2_install.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_store_r3_blue2_install.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_store_r3_blue2_survey</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_store_r3_blue2_survey.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_store_r3_blue2_survey.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_store_r3_blue2_survey.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_store_r3_blue2_survey.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_store_r4</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_store_r4.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_store_r4.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_store_r4.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_store_r4.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_store_r5</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_store_r5.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_store_r5.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_store_r5.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_store_r5.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">CC</span><b>cc_form_store_r5_gpay</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_store_r5_gpay.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_store_r5_gpay.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_store_r5_gpay.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_store_r5_gpay.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_card_full_gift_r4_dynamic</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="pp_pp_card_full_gift_r4_dynamic.jpg" target="_blank"><div class="crop" style="background-image:url('pp_pp_card_full_gift_r4_dynamic.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="pp_pp_card_full_gift_r4_dynamic.jpg" target="_blank"><div class="crop" style="background-image:url('pp_pp_card_full_gift_r4_dynamic.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_card_full_gift_r4c_dynamic</b><span class="tag dark">dark 2.5 s</span></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="pp_pp_card_full_gift_r4c_dynamic.jpg" target="_blank"><div class="crop" style="background-image:url('pp_pp_card_full_gift_r4c_dynamic.jpg');background-size:300% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="pp_pp_card_full_gift_r4c_dynamic.jpg" target="_blank"><div class="crop" style="background-image:url('pp_pp_card_full_gift_r4c_dynamic.jpg');background-size:300% 100%;background-position:50% 0"></div><span>dark frame</span></a>
+      <a class="shot " href="pp_pp_card_full_gift_r4c_dynamic.jpg" target="_blank"><div class="crop" style="background-image:url('pp_pp_card_full_gift_r4c_dynamic.jpg');background-size:300% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_card_full_gift_r4e_dynamic</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="pp_pp_card_full_gift_r4e_dynamic.jpg" target="_blank"><div class="crop" style="background-image:url('pp_pp_card_full_gift_r4e_dynamic.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="pp_pp_card_full_gift_r4e_dynamic.jpg" target="_blank"><div class="crop" style="background-image:url('pp_pp_card_full_gift_r4e_dynamic.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_card_full_gift_r4f_dynamic</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="pp_pp_card_full_gift_r4f_dynamic.jpg" target="_blank"><div class="crop" style="background-image:url('pp_pp_card_full_gift_r4f_dynamic.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="pp_pp_card_full_gift_r4f_dynamic.jpg" target="_blank"><div class="crop" style="background-image:url('pp_pp_card_full_gift_r4f_dynamic.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_card_full_gift_r4g_dynamic</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="pp_pp_card_full_gift_r4g_dynamic.jpg" target="_blank"><div class="crop" style="background-image:url('pp_pp_card_full_gift_r4g_dynamic.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="pp_pp_card_full_gift_r4g_dynamic.jpg" target="_blank"><div class="crop" style="background-image:url('pp_pp_card_full_gift_r4g_dynamic.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_card_full_onboarding_r1</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="pp_pp_card_full_onboarding_r1.jpg" target="_blank"><div class="crop" style="background-image:url('pp_pp_card_full_onboarding_r1.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="pp_pp_card_full_onboarding_r1.jpg" target="_blank"><div class="crop" style="background-image:url('pp_pp_card_full_onboarding_r1.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_full_one_cta_dynamic_r3</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="pp_pp_full_one_cta_dynamic_r3.jpg" target="_blank"><div class="crop" style="background-image:url('pp_pp_full_one_cta_dynamic_r3.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="pp_pp_full_one_cta_dynamic_r3.jpg" target="_blank"><div class="crop" style="background-image:url('pp_pp_full_one_cta_dynamic_r3.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_full_one_cta_dynamic_r3_bundle</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="pp_pp_full_one_cta_dynamic_r3_bundle.jpg" target="_blank"><div class="crop" style="background-image:url('pp_pp_full_one_cta_dynamic_r3_bundle.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="pp_pp_full_one_cta_dynamic_r3_bundle.jpg" target="_blank"><div class="crop" style="background-image:url('pp_pp_full_one_cta_dynamic_r3_bundle.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_full_one_cta_dynamic_r3_cross_skip</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="pp_pp_full_one_cta_dynamic_r3_cross_skip.jpg" target="_blank"><div class="crop" style="background-image:url('pp_pp_full_one_cta_dynamic_r3_cross_skip.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="pp_pp_full_one_cta_dynamic_r3_cross_skip.jpg" target="_blank"><div class="crop" style="background-image:url('pp_pp_full_one_cta_dynamic_r3_cross_skip.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_full_one_cta_dynamic_r3_office</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="pp_pp_full_one_cta_dynamic_r3_office.jpg" target="_blank"><div class="crop" style="background-image:url('pp_pp_full_one_cta_dynamic_r3_office.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="pp_pp_full_one_cta_dynamic_r3_office.jpg" target="_blank"><div class="crop" style="background-image:url('pp_pp_full_one_cta_dynamic_r3_office.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_full_one_cta_dynamic_r4_bundle</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="pp_pp_full_one_cta_dynamic_r4_bundle.jpg" target="_blank"><div class="crop" style="background-image:url('pp_pp_full_one_cta_dynamic_r4_bundle.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="pp_pp_full_one_cta_dynamic_r4_bundle.jpg" target="_blank"><div class="crop" style="background-image:url('pp_pp_full_one_cta_dynamic_r4_bundle.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_full_one_cta_dynamic_r4_bundle_cross_skip</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="pp_pp_full_one_cta_dynamic_r4_bundle_cross_skip.jpg" target="_blank"><div class="crop" style="background-image:url('pp_pp_full_one_cta_dynamic_r4_bundle_cross_skip.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="pp_pp_full_one_cta_dynamic_r4_bundle_cross_skip.jpg" target="_blank"><div class="crop" style="background-image:url('pp_pp_full_one_cta_dynamic_r4_bundle_cross_skip.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_full_one_cta_r3_office</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="pp_pp_full_one_cta_r3_office.jpg" target="_blank"><div class="crop" style="background-image:url('pp_pp_full_one_cta_r3_office.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="pp_pp_full_one_cta_r3_office.jpg" target="_blank"><div class="crop" style="background-image:url('pp_pp_full_one_cta_r3_office.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_radio_1256x720_r1_dynamic</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="pp_pp_radio_1256x720_r1_dynamic.jpg" target="_blank"><div class="crop" style="background-image:url('pp_pp_radio_1256x720_r1_dynamic.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="pp_pp_radio_1256x720_r1_dynamic.jpg" target="_blank"><div class="crop" style="background-image:url('pp_pp_radio_1256x720_r1_dynamic.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_radio_1256x720_r2_dynamic</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="pp_pp_radio_1256x720_r2_dynamic.jpg" target="_blank"><div class="crop" style="background-image:url('pp_pp_radio_1256x720_r2_dynamic.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="pp_pp_radio_1256x720_r2_dynamic.jpg" target="_blank"><div class="crop" style="background-image:url('pp_pp_radio_1256x720_r2_dynamic.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_radio_468x770_r1_ask_dynamic</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="pp_pp_radio_468x770_r1_ask_dynamic.jpg" target="_blank"><div class="crop" style="background-image:url('pp_pp_radio_468x770_r1_ask_dynamic.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="pp_pp_radio_468x770_r1_ask_dynamic.jpg" target="_blank"><div class="crop" style="background-image:url('pp_pp_radio_468x770_r1_ask_dynamic.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_radio_full_onboarding_bundle_r2_dynamic</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="pp_pp_radio_full_onboarding_bundle_r2_dynamic.jpg" target="_blank"><div class="crop" style="background-image:url('pp_pp_radio_full_onboarding_bundle_r2_dynamic.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="pp_pp_radio_full_onboarding_bundle_r2_dynamic.jpg" target="_blank"><div class="crop" style="background-image:url('pp_pp_radio_full_onboarding_bundle_r2_dynamic.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_radio_full_onboarding_bundle_r2_dynamic_r1</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="pp_pp_radio_full_onboarding_bundle_r2_dynamic_r1.jpg" target="_blank"><div class="crop" style="background-image:url('pp_pp_radio_full_onboarding_bundle_r2_dynamic_r1.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="pp_pp_radio_full_onboarding_bundle_r2_dynamic_r1.jpg" target="_blank"><div class="crop" style="background-image:url('pp_pp_radio_full_onboarding_bundle_r2_dynamic_r1.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_radio_full_onboarding_bundle_r2_dynamic_r1_zoom</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="pp_pp_radio_full_onboarding_bundle_r2_dynamic_r1_zoom.jpg" target="_blank"><div class="crop" style="background-image:url('pp_pp_radio_full_onboarding_bundle_r2_dynamic_r1_zoom.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="pp_pp_radio_full_onboarding_bundle_r2_dynamic_r1_zoom.jpg" target="_blank"><div class="crop" style="background-image:url('pp_pp_radio_full_onboarding_bundle_r2_dynamic_r1_zoom.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_radio_full_onboarding_dynamic_r1</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="pp_pp_radio_full_onboarding_dynamic_r1.jpg" target="_blank"><div class="crop" style="background-image:url('pp_pp_radio_full_onboarding_dynamic_r1.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="pp_pp_radio_full_onboarding_dynamic_r1.jpg" target="_blank"><div class="crop" style="background-image:url('pp_pp_radio_full_onboarding_dynamic_r1.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_radio_full_onboarding_dynamic_r1_bm</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="pp_pp_radio_full_onboarding_dynamic_r1_bm.jpg" target="_blank"><div class="crop" style="background-image:url('pp_pp_radio_full_onboarding_dynamic_r1_bm.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="pp_pp_radio_full_onboarding_dynamic_r1_bm.jpg" target="_blank"><div class="crop" style="background-image:url('pp_pp_radio_full_onboarding_dynamic_r1_bm.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_radio_full_onboarding_dynamic_r1_credit</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="pp_pp_radio_full_onboarding_dynamic_r1_credit.jpg" target="_blank"><div class="crop" style="background-image:url('pp_pp_radio_full_onboarding_dynamic_r1_credit.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="pp_pp_radio_full_onboarding_dynamic_r1_credit.jpg" target="_blank"><div class="crop" style="background-image:url('pp_pp_radio_full_onboarding_dynamic_r1_credit.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_radio_full_onboarding_dynamic_r1_zoom</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="pp_pp_radio_full_onboarding_dynamic_r1_zoom.jpg" target="_blank"><div class="crop" style="background-image:url('pp_pp_radio_full_onboarding_dynamic_r1_zoom.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="pp_pp_radio_full_onboarding_dynamic_r1_zoom.jpg" target="_blank"><div class="crop" style="background-image:url('pp_pp_radio_full_onboarding_dynamic_r1_zoom.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_radio_full_onboarding_dynamic_r2</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="pp_pp_radio_full_onboarding_dynamic_r2.jpg" target="_blank"><div class="crop" style="background-image:url('pp_pp_radio_full_onboarding_dynamic_r2.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="pp_pp_radio_full_onboarding_dynamic_r2.jpg" target="_blank"><div class="crop" style="background-image:url('pp_pp_radio_full_onboarding_dynamic_r2.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_radio_full_onboarding_dynamic_r3</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="pp_pp_radio_full_onboarding_dynamic_r3.jpg" target="_blank"><div class="crop" style="background-image:url('pp_pp_radio_full_onboarding_dynamic_r3.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="pp_pp_radio_full_onboarding_dynamic_r3.jpg" target="_blank"><div class="crop" style="background-image:url('pp_pp_radio_full_onboarding_dynamic_r3.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_radio_full_onboarding_dynamic_r4</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="pp_pp_radio_full_onboarding_dynamic_r4.jpg" target="_blank"><div class="crop" style="background-image:url('pp_pp_radio_full_onboarding_dynamic_r4.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="pp_pp_radio_full_onboarding_dynamic_r4.jpg" target="_blank"><div class="crop" style="background-image:url('pp_pp_radio_full_onboarding_dynamic_r4.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_radio_full_onboarding_r11_dynamic</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="pp_pp_radio_full_onboarding_r11_dynamic.jpg" target="_blank"><div class="crop" style="background-image:url('pp_pp_radio_full_onboarding_r11_dynamic.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="pp_pp_radio_full_onboarding_r11_dynamic.jpg" target="_blank"><div class="crop" style="background-image:url('pp_pp_radio_full_onboarding_r11_dynamic.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_radio_full_onboarding_r11_dynamic_1</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="pp_pp_radio_full_onboarding_r11_dynamic_1.jpg" target="_blank"><div class="crop" style="background-image:url('pp_pp_radio_full_onboarding_r11_dynamic_1.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="pp_pp_radio_full_onboarding_r11_dynamic_1.jpg" target="_blank"><div class="crop" style="background-image:url('pp_pp_radio_full_onboarding_r11_dynamic_1.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_radio_full_onboarding_r11_text_2_dynamic_r1</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="pp_pp_radio_full_onboarding_r11_text_2_dynamic_r1.jpg" target="_blank"><div class="crop" style="background-image:url('pp_pp_radio_full_onboarding_r11_text_2_dynamic_r1.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="pp_pp_radio_full_onboarding_r11_text_2_dynamic_r1.jpg" target="_blank"><div class="crop" style="background-image:url('pp_pp_radio_full_onboarding_r11_text_2_dynamic_r1.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_radio_full_onboarding_r11_text_4</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="pp_pp_radio_full_onboarding_r11_text_4.jpg" target="_blank"><div class="crop" style="background-image:url('pp_pp_radio_full_onboarding_r11_text_4.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="pp_pp_radio_full_onboarding_r11_text_4.jpg" target="_blank"><div class="crop" style="background-image:url('pp_pp_radio_full_onboarding_r11_text_4.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">PP</span><b>pp_store_product_r1</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="pp_pp_store_product_r1.jpg" target="_blank"><div class="crop" style="background-image:url('pp_pp_store_product_r1.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="pp_pp_store_product_r1.jpg" target="_blank"><div class="crop" style="background-image:url('pp_pp_store_product_r1.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">TY</span><b>1256_720_onboarding_8.i0</b><span class="tag dark">dark 0.1 s</span></div>
+    <div class="detail">activated_important_1256x720_r4.twig</div>
+    <div class="shots">
+      <a class="shot " href="ty_1256_720_onboarding_8.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_1256_720_onboarding_8.i0.jpg');background-size:300% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="ty_1256_720_onboarding_8.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_1256_720_onboarding_8.i0.jpg');background-size:300% 100%;background-position:50% 0"></div><span>dark frame</span></a>
+      <a class="shot " href="ty_1256_720_onboarding_8.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_1256_720_onboarding_8.i0.jpg');background-size:300% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">TY</span><b>1256_720_onboarding_9.i0</b><span class="tag dark">dark 0.1 s</span></div>
+    <div class="detail">activated_important_1256x720_r5.twig</div>
+    <div class="shots">
+      <a class="shot " href="ty_1256_720_onboarding_9.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_1256_720_onboarding_9.i0.jpg');background-size:300% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="ty_1256_720_onboarding_9.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_1256_720_onboarding_9.i0.jpg');background-size:300% 100%;background-position:50% 0"></div><span>dark frame</span></a>
+      <a class="shot " href="ty_1256_720_onboarding_9.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_1256_720_onboarding_9.i0.jpg');background-size:300% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">TY</span><b>1256_720_r1_no_x.i0</b></div>
+    <div class="detail">activated_important_1256x720_r1_no_x.twig</div>
+    <div class="shots">
+      <a class="shot " href="ty_1256_720_r1_no_x.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_1256_720_r1_no_x.i0.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="ty_1256_720_r1_no_x.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_1256_720_r1_no_x.i0.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">TY</span><b>1256_720_r1.i0</b></div>
+    <div class="detail">activated_important_1256x720_r1.twig</div>
+    <div class="shots">
+      <a class="shot " href="ty_1256_720_r1.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_1256_720_r1.i0.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="ty_1256_720_r1.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_1256_720_r1.i0.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">TY</span><b>1256_720_r2_text_1_de.i0</b></div>
+    <div class="detail">activated_important_1256x720_r2_text_1_de.twig</div>
+    <div class="shots">
+      <a class="shot " href="ty_1256_720_r2_text_1_de.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_1256_720_r2_text_1_de.i0.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="ty_1256_720_r2_text_1_de.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_1256_720_r2_text_1_de.i0.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">TY</span><b>1256_720_r2_text_1_ja.i0</b></div>
+    <div class="detail">activated_important_1256x720_r2_text_1_ja.twig</div>
+    <div class="shots">
+      <a class="shot " href="ty_1256_720_r2_text_1_ja.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_1256_720_r2_text_1_ja.i0.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="ty_1256_720_r2_text_1_ja.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_1256_720_r2_text_1_ja.i0.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">TY</span><b>1256_720_r2_text_1_no.i0</b></div>
+    <div class="detail">activated_important_1256x720_r2_text_1_no.twig</div>
+    <div class="shots">
+      <a class="shot " href="ty_1256_720_r2_text_1_no.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_1256_720_r2_text_1_no.i0.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="ty_1256_720_r2_text_1_no.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_1256_720_r2_text_1_no.i0.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">TY</span><b>1256_720_r2_text_1_sv.i0</b></div>
+    <div class="detail">activated_important_1256x720_r2_text_1_sv.twig</div>
+    <div class="shots">
+      <a class="shot " href="ty_1256_720_r2_text_1_sv.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_1256_720_r2_text_1_sv.i0.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="ty_1256_720_r2_text_1_sv.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_1256_720_r2_text_1_sv.i0.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">TY</span><b>1256_720_r2_text_1.i0</b></div>
+    <div class="detail">activated_important_1256x720_r2_text_1.twig</div>
+    <div class="shots">
+      <a class="shot " href="ty_1256_720_r2_text_1.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_1256_720_r2_text_1.i0.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="ty_1256_720_r2_text_1.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_1256_720_r2_text_1.i0.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">TY</span><b>1256_720_r2.i0</b></div>
+    <div class="detail">activated_important_1256x720_r2.twig</div>
+    <div class="shots">
+      <a class="shot " href="ty_1256_720_r2.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_1256_720_r2.i0.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="ty_1256_720_r2.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_1256_720_r2.i0.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">TY</span><b>1256_720_r3.i0</b></div>
+    <div class="detail">activated_important_1256x720_r3.twig</div>
+    <div class="shots">
+      <a class="shot " href="ty_1256_720_r3.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_1256_720_r3.i0.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="ty_1256_720_r3.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_1256_720_r3.i0.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">TY</span><b>468_770_r1.i0</b></div>
+    <div class="detail">activated_important_468x770_r1.twig</div>
+    <div class="shots">
+      <a class="shot " href="ty_468_770_r1.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_468_770_r1.i0.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="ty_468_770_r1.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_468_770_r1.i0.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">TY</span><b>FULL_FULL_onboarding_1.i0</b><span class="tag dark">dark 3.3 s, 0.1 s</span></div>
+    <div class="detail">activated_important_onboarding_1.twig</div>
+    <div class="shots">
+      <a class="shot " href="ty_FULL_FULL_onboarding_1.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_FULL_FULL_onboarding_1.i0.jpg');background-size:300% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="ty_FULL_FULL_onboarding_1.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_FULL_FULL_onboarding_1.i0.jpg');background-size:300% 100%;background-position:50% 0"></div><span>dark frame</span></a>
+      <a class="shot " href="ty_FULL_FULL_onboarding_1.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_FULL_FULL_onboarding_1.i0.jpg');background-size:300% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">TY</span><b>FULL_FULL_onboarding_10.i0</b></div>
+    <div class="detail">activated_important_onboarding_10.twig</div>
+    <div class="shots">
+      <a class="shot " href="ty_FULL_FULL_onboarding_10.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_FULL_FULL_onboarding_10.i0.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="ty_FULL_FULL_onboarding_10.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_FULL_FULL_onboarding_10.i0.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">TY</span><b>FULL_FULL_onboarding_2_fast.i0</b><span class="tag dark">dark 3.2 s, 0.1 s</span></div>
+    <div class="detail">activated_important_onboarding_2_fast_r1.twig</div>
+    <div class="shots">
+      <a class="shot " href="ty_FULL_FULL_onboarding_2_fast.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_FULL_FULL_onboarding_2_fast.i0.jpg');background-size:300% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="ty_FULL_FULL_onboarding_2_fast.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_FULL_FULL_onboarding_2_fast.i0.jpg');background-size:300% 100%;background-position:50% 0"></div><span>dark frame</span></a>
+      <a class="shot " href="ty_FULL_FULL_onboarding_2_fast.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_FULL_FULL_onboarding_2_fast.i0.jpg');background-size:300% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">TY</span><b>FULL_FULL_onboarding_2.i0</b><span class="tag dark">dark 3.2 s, 0.1 s</span></div>
+    <div class="detail">activated_important_onboarding_2.twig</div>
+    <div class="shots">
+      <a class="shot " href="ty_FULL_FULL_onboarding_2.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_FULL_FULL_onboarding_2.i0.jpg');background-size:300% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="ty_FULL_FULL_onboarding_2.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_FULL_FULL_onboarding_2.i0.jpg');background-size:300% 100%;background-position:50% 0"></div><span>dark frame</span></a>
+      <a class="shot " href="ty_FULL_FULL_onboarding_2.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_FULL_FULL_onboarding_2.i0.jpg');background-size:300% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">TY</span><b>FULL_FULL_onboarding_3_center.i0</b><span class="tag dark">dark 0.2 s</span></div>
+    <div class="detail">activated_important_onboarding_3_center.twig</div>
+    <div class="shots">
+      <a class="shot " href="ty_FULL_FULL_onboarding_3_center.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_FULL_FULL_onboarding_3_center.i0.jpg');background-size:300% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="ty_FULL_FULL_onboarding_3_center.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_FULL_FULL_onboarding_3_center.i0.jpg');background-size:300% 100%;background-position:50% 0"></div><span>dark frame</span></a>
+      <a class="shot " href="ty_FULL_FULL_onboarding_3_center.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_FULL_FULL_onboarding_3_center.i0.jpg');background-size:300% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">TY</span><b>FULL_FULL_onboarding_3_es.i0</b><span class="tag dark">dark 0.2 s</span></div>
+    <div class="detail">activated_important_onboarding_3_es.twig</div>
+    <div class="shots">
+      <a class="shot " href="ty_FULL_FULL_onboarding_3_es.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_FULL_FULL_onboarding_3_es.i0.jpg');background-size:300% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="ty_FULL_FULL_onboarding_3_es.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_FULL_FULL_onboarding_3_es.i0.jpg');background-size:300% 100%;background-position:50% 0"></div><span>dark frame</span></a>
+      <a class="shot " href="ty_FULL_FULL_onboarding_3_es.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_FULL_FULL_onboarding_3_es.i0.jpg');background-size:300% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">TY</span><b>FULL_FULL_onboarding_3_short_2.i0</b></div>
+    <div class="detail">activated_important_onboarding_3_short_2.twig</div>
+    <div class="shots">
+      <a class="shot " href="ty_FULL_FULL_onboarding_3_short_2.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_FULL_FULL_onboarding_3_short_2.i0.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="ty_FULL_FULL_onboarding_3_short_2.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_FULL_FULL_onboarding_3_short_2.i0.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">TY</span><b>FULL_FULL_onboarding_3_short_qr.i0</b></div>
+    <div class="detail">activated_important_onboarding_3_short_qr.twig</div>
+    <div class="shots">
+      <a class="shot " href="ty_FULL_FULL_onboarding_3_short_qr.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_FULL_FULL_onboarding_3_short_qr.i0.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="ty_FULL_FULL_onboarding_3_short_qr.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_FULL_FULL_onboarding_3_short_qr.i0.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">TY</span><b>FULL_FULL_onboarding_3_short.i0</b></div>
+    <div class="detail">activated_important_onboarding_3_short.twig</div>
+    <div class="shots">
+      <a class="shot " href="ty_FULL_FULL_onboarding_3_short.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_FULL_FULL_onboarding_3_short.i0.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="ty_FULL_FULL_onboarding_3_short.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_FULL_FULL_onboarding_3_short.i0.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">TY</span><b>FULL_FULL_onboarding_3_validation.i0</b><span class="tag dark">dark 0.1 s</span></div>
+    <div class="detail">activated_important_onboarding_3_validation.twig</div>
+    <div class="shots">
+      <a class="shot " href="ty_FULL_FULL_onboarding_3_validation.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_FULL_FULL_onboarding_3_validation.i0.jpg');background-size:300% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="ty_FULL_FULL_onboarding_3_validation.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_FULL_FULL_onboarding_3_validation.i0.jpg');background-size:300% 100%;background-position:50% 0"></div><span>dark frame</span></a>
+      <a class="shot " href="ty_FULL_FULL_onboarding_3_validation.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_FULL_FULL_onboarding_3_validation.i0.jpg');background-size:300% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">TY</span><b>FULL_FULL_onboarding_3.i0</b><span class="tag dark">dark 0.1 s</span></div>
+    <div class="detail">activated_important_onboarding_3.twig</div>
+    <div class="shots">
+      <a class="shot " href="ty_FULL_FULL_onboarding_3.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_FULL_FULL_onboarding_3.i0.jpg');background-size:300% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="ty_FULL_FULL_onboarding_3.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_FULL_FULL_onboarding_3.i0.jpg');background-size:300% 100%;background-position:50% 0"></div><span>dark frame</span></a>
+      <a class="shot " href="ty_FULL_FULL_onboarding_3.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_FULL_FULL_onboarding_3.i0.jpg');background-size:300% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">TY</span><b>FULL_FULL_onboarding_4_acct.i0</b><span class="tag dark">dark 0.1 s</span></div>
+    <div class="detail">activated_important_onboarding_4_acct.twig</div>
+    <div class="shots">
+      <a class="shot " href="ty_FULL_FULL_onboarding_4_acct.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_FULL_FULL_onboarding_4_acct.i0.jpg');background-size:300% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="ty_FULL_FULL_onboarding_4_acct.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_FULL_FULL_onboarding_4_acct.i0.jpg');background-size:300% 100%;background-position:50% 0"></div><span>dark frame</span></a>
+      <a class="shot " href="ty_FULL_FULL_onboarding_4_acct.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_FULL_FULL_onboarding_4_acct.i0.jpg');background-size:300% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">TY</span><b>FULL_FULL_onboarding_4_es.i0</b><span class="tag dark">dark 0.1 s</span></div>
+    <div class="detail">activated_important_onboarding_4_es.twig</div>
+    <div class="shots">
+      <a class="shot " href="ty_FULL_FULL_onboarding_4_es.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_FULL_FULL_onboarding_4_es.i0.jpg');background-size:300% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="ty_FULL_FULL_onboarding_4_es.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_FULL_FULL_onboarding_4_es.i0.jpg');background-size:300% 100%;background-position:50% 0"></div><span>dark frame</span></a>
+      <a class="shot " href="ty_FULL_FULL_onboarding_4_es.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_FULL_FULL_onboarding_4_es.i0.jpg');background-size:300% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">TY</span><b>FULL_FULL_onboarding_4_muze.i0</b><span class="tag dark">dark 0.1 s</span></div>
+    <div class="detail">activated_important_onboarding_4_muze.twig</div>
+    <div class="shots">
+      <a class="shot " href="ty_FULL_FULL_onboarding_4_muze.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_FULL_FULL_onboarding_4_muze.i0.jpg');background-size:300% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="ty_FULL_FULL_onboarding_4_muze.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_FULL_FULL_onboarding_4_muze.i0.jpg');background-size:300% 100%;background-position:50% 0"></div><span>dark frame</span></a>
+      <a class="shot " href="ty_FULL_FULL_onboarding_4_muze.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_FULL_FULL_onboarding_4_muze.i0.jpg');background-size:300% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">TY</span><b>FULL_FULL_onboarding_4.i0</b><span class="tag dark">dark 0.1 s</span></div>
+    <div class="detail">activated_important_onboarding_4.twig</div>
+    <div class="shots">
+      <a class="shot " href="ty_FULL_FULL_onboarding_4.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_FULL_FULL_onboarding_4.i0.jpg');background-size:300% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="ty_FULL_FULL_onboarding_4.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_FULL_FULL_onboarding_4.i0.jpg');background-size:300% 100%;background-position:50% 0"></div><span>dark frame</span></a>
+      <a class="shot " href="ty_FULL_FULL_onboarding_4.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_FULL_FULL_onboarding_4.i0.jpg');background-size:300% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">TY</span><b>FULL_FULL_onboarding_5.i0</b><span class="tag dark">dark 0.1 s</span></div>
+    <div class="detail">activated_important_onboarding_5.twig</div>
+    <div class="shots">
+      <a class="shot " href="ty_FULL_FULL_onboarding_5.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_FULL_FULL_onboarding_5.i0.jpg');background-size:300% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="ty_FULL_FULL_onboarding_5.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_FULL_FULL_onboarding_5.i0.jpg');background-size:300% 100%;background-position:50% 0"></div><span>dark frame</span></a>
+      <a class="shot " href="ty_FULL_FULL_onboarding_5.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_FULL_FULL_onboarding_5.i0.jpg');background-size:300% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">TY</span><b>FULL_FULL_onboarding_6_lp_install.i0</b><span class="tag dark">dark 0.1 s</span></div>
+    <div class="detail">activated_important_onboarding_6_install.twig</div>
+    <div class="shots">
+      <a class="shot " href="ty_FULL_FULL_onboarding_6_lp_install.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_FULL_FULL_onboarding_6_lp_install.i0.jpg');background-size:300% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="ty_FULL_FULL_onboarding_6_lp_install.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_FULL_FULL_onboarding_6_lp_install.i0.jpg');background-size:300% 100%;background-position:50% 0"></div><span>dark frame</span></a>
+      <a class="shot " href="ty_FULL_FULL_onboarding_6_lp_install.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_FULL_FULL_onboarding_6_lp_install.i0.jpg');background-size:300% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">TY</span><b>FULL_FULL_onboarding_7.i0</b><span class="tag dark">dark 0.1 s</span></div>
+    <div class="detail">activated_important_onboarding_7.twig</div>
+    <div class="shots">
+      <a class="shot " href="ty_FULL_FULL_onboarding_7.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_FULL_FULL_onboarding_7.i0.jpg');background-size:300% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="ty_FULL_FULL_onboarding_7.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_FULL_FULL_onboarding_7.i0.jpg');background-size:300% 100%;background-position:50% 0"></div><span>dark frame</span></a>
+      <a class="shot " href="ty_FULL_FULL_onboarding_7.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_FULL_FULL_onboarding_7.i0.jpg');background-size:300% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">TY</span><b>FULL_FULL_onboarding_8.i0</b><span class="tag dark">dark 0.1 s</span></div>
+    <div class="detail">activated_important_onboarding_8.twig</div>
+    <div class="shots">
+      <a class="shot " href="ty_FULL_FULL_onboarding_8.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_FULL_FULL_onboarding_8.i0.jpg');background-size:300% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="ty_FULL_FULL_onboarding_8.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_FULL_FULL_onboarding_8.i0.jpg');background-size:300% 100%;background-position:50% 0"></div><span>dark frame</span></a>
+      <a class="shot " href="ty_FULL_FULL_onboarding_8.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_FULL_FULL_onboarding_8.i0.jpg');background-size:300% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">TY</span><b>FULL_FULL_onboarding_9.i0</b><span class="tag dark">dark 0.1 s</span></div>
+    <div class="detail">activated_important_onboarding_9.twig</div>
+    <div class="shots">
+      <a class="shot " href="ty_FULL_FULL_onboarding_9.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_FULL_FULL_onboarding_9.i0.jpg');background-size:300% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="ty_FULL_FULL_onboarding_9.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_FULL_FULL_onboarding_9.i0.jpg');background-size:300% 100%;background-position:50% 0"></div><span>dark frame</span></a>
+      <a class="shot " href="ty_FULL_FULL_onboarding_9.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_FULL_FULL_onboarding_9.i0.jpg');background-size:300% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">TY</span><b>FULL_FULL_store_blue_2_short.i0</b></div>
+    <div class="detail">activated_important_17.twig</div>
+    <div class="shots">
+      <a class="shot " href="ty_FULL_FULL_store_blue_2_short.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_FULL_FULL_store_blue_2_short.i0.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="ty_FULL_FULL_store_blue_2_short.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_FULL_FULL_store_blue_2_short.i0.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">TY</span><b>FULL_FULL_store_blue_2.i0</b></div>
+    <div class="detail">activated_important_16_cgi.twig, activated_important_16.twig</div>
+    <div class="shots">
+      <a class="shot " href="ty_FULL_FULL_store_blue_2.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_FULL_FULL_store_blue_2.i0.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="ty_FULL_FULL_store_blue_2.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_FULL_FULL_store_blue_2.i0.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">TY</span><b>FULL_FULL_store_blue_2.i1</b></div>
+    <div class="detail">activated_lic_notice_16.twig</div>
+    <div class="shots">
+      <a class="shot " href="ty_FULL_FULL_store_blue_2.i1.jpg" target="_blank"><div class="crop" style="background-image:url('ty_FULL_FULL_store_blue_2.i1.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="ty_FULL_FULL_store_blue_2.i1.jpg" target="_blank"><div class="crop" style="background-image:url('ty_FULL_FULL_store_blue_2.i1.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">TY</span><b>FULL_FULL_store_blue_2.i2</b></div>
+    <div class="detail">activated_lic_10.twig</div>
+    <div class="shots">
+      <a class="shot " href="ty_FULL_FULL_store_blue_2.i2.jpg" target="_blank"><div class="crop" style="background-image:url('ty_FULL_FULL_store_blue_2.i2.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="ty_FULL_FULL_store_blue_2.i2.jpg" target="_blank"><div class="crop" style="background-image:url('ty_FULL_FULL_store_blue_2.i2.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card pass">
+    <div class="head"><span class="kind">TY</span><b>FULL_FULL_store_r1.i0</b></div>
+    <div class="detail">activated_important_18.twig</div>
+    <div class="shots">
+      <a class="shot " href="ty_FULL_FULL_store_r1.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_FULL_FULL_store_r1.i0.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="ty_FULL_FULL_store_r1.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_FULL_FULL_store_r1.i0.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div></div></details></section><section id="light"><h2>⬜ Light design, not checked <small>17 · white once loaded: a white flash cannot show on white</small></h2><details><summary>show 17</summary><div class="grid">
+  <div class="card light">
+    <div class="head"><span class="kind">PP</span><b>pp_pay_any_r1</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="pp_pp_pay_any_r1.jpg" target="_blank"><div class="crop" style="background-image:url('pp_pp_pay_any_r1.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="pp_pp_pay_any_r1.jpg" target="_blank"><div class="crop" style="background-image:url('pp_pp_pay_any_r1.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card light">
+    <div class="head"><span class="kind">CC</span><b>cc_form_store_r2_bright</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_store_r2_bright.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_store_r2_bright.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_store_r2_bright.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_store_r2_bright.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card light">
+    <div class="head"><span class="kind">CC</span><b>cc_form_full_1296_r1_gray</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_full_1296_r1_gray.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_full_1296_r1_gray.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_full_1296_r1_gray.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_full_1296_r1_gray.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card light">
+    <div class="head"><span class="kind">CC</span><b>cc_form_full_1060x600_r2_no_back_addon_1</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_full_1060x600_r2_no_back_addon_1.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_full_1060x600_r2_no_back_addon_1.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_full_1060x600_r2_no_back_addon_1.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_full_1060x600_r2_no_back_addon_1.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card light">
+    <div class="head"><span class="kind">CC</span><b>cc_form_full_1060x600_r2_no_back_timer_2</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_full_1060x600_r2_no_back_timer_2.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_full_1060x600_r2_no_back_timer_2.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_full_1060x600_r2_no_back_timer_2.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_full_1060x600_r2_no_back_timer_2.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card light">
+    <div class="head"><span class="kind">CC</span><b>cc_form_full_1060x600_r2_no_back_addon_2</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_full_1060x600_r2_no_back_addon_2.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_full_1060x600_r2_no_back_addon_2.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_full_1060x600_r2_no_back_addon_2.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_full_1060x600_r2_no_back_addon_2.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card light">
+    <div class="head"><span class="kind">CC</span><b>cc_form_full_1060x600_r2_no_back_timer_1</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_full_1060x600_r2_no_back_timer_1.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_full_1060x600_r2_no_back_timer_1.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_full_1060x600_r2_no_back_timer_1.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_full_1060x600_r2_no_back_timer_1.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card light">
+    <div class="head"><span class="kind">CC</span><b>cc_form_full_1060x600_r2_no_back_coupon_1</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_full_1060x600_r2_no_back_coupon_1.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_full_1060x600_r2_no_back_coupon_1.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_full_1060x600_r2_no_back_coupon_1.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_full_1060x600_r2_no_back_coupon_1.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card light">
+    <div class="head"><span class="kind">CC</span><b>cc_form_fast_800x425_r1</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_fast_800x425_r1.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_fast_800x425_r1.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_fast_800x425_r1.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_fast_800x425_r1.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card light">
+    <div class="head"><span class="kind">CC</span><b>cc_form_fast_fullxfull_r2</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_fast_fullxfull_r2.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_fast_fullxfull_r2.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_fast_fullxfull_r2.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_fast_fullxfull_r2.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card light">
+    <div class="head"><span class="kind">TY</span><b>1200_800_store_bright.i0</b></div>
+    <div class="detail">activated_important_13.twig, activated_important_13_cgi.twig</div>
+    <div class="shots">
+      <a class="shot " href="ty_1200_800_store_bright.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_1200_800_store_bright.i0.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="ty_1200_800_store_bright.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_1200_800_store_bright.i0.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card light">
+    <div class="head"><span class="kind">TY</span><b>FULL_FULL_store_bright.i1</b></div>
+    <div class="detail">activated_lic_notice_14.twig</div>
+    <div class="shots">
+      <a class="shot " href="ty_FULL_FULL_store_bright.i1.jpg" target="_blank"><div class="crop" style="background-image:url('ty_FULL_FULL_store_bright.i1.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="ty_FULL_FULL_store_bright.i1.jpg" target="_blank"><div class="crop" style="background-image:url('ty_FULL_FULL_store_bright.i1.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card light">
+    <div class="head"><span class="kind">TY</span><b>FULL_FULL_store_bright.i0</b></div>
+    <div class="detail">activated_important_14.twig, activated_important_14_cgi.twig</div>
+    <div class="shots">
+      <a class="shot " href="ty_FULL_FULL_store_bright.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_FULL_FULL_store_bright.i0.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="ty_FULL_FULL_store_bright.i0.jpg" target="_blank"><div class="crop" style="background-image:url('ty_FULL_FULL_store_bright.i0.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card light">
+    <div class="head"><span class="kind">TY</span><b>1200_800_store_bright.i1</b></div>
+    <div class="detail">activated_lic_notice_13.twig</div>
+    <div class="shots">
+      <a class="shot " href="ty_1200_800_store_bright.i1.jpg" target="_blank"><div class="crop" style="background-image:url('ty_1200_800_store_bright.i1.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="ty_1200_800_store_bright.i1.jpg" target="_blank"><div class="crop" style="background-image:url('ty_1200_800_store_bright.i1.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card light">
+    <div class="head"><span class="kind">CC</span><b>cc_store_1200x800_r1_bright</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_store_1200x800_r1_bright.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_store_1200x800_r1_bright.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_store_1200x800_r1_bright.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_store_1200x800_r1_bright.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card light">
+    <div class="head"><span class="kind">CC</span><b>cc_form_full_1060x600_r3_no_back_paypal_gpay</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_full_1060x600_r3_no_back_paypal_gpay.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_full_1060x600_r3_no_back_paypal_gpay.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_full_1060x600_r3_no_back_paypal_gpay.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_full_1060x600_r3_no_back_paypal_gpay.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div>
+  <div class="card light">
+    <div class="head"><span class="kind">CC</span><b>cc_form_full_1060x600_r3_no_back_gpay</b></div>
+    <div class="detail"></div>
+    <div class="shots">
+      <a class="shot " href="cc_cc_form_full_1060x600_r3_no_back_gpay.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_full_1060x600_r3_no_back_gpay.jpg');background-size:200% 100%;background-position:0% 0"></div><span>Before JS</span></a>
+      <a class="shot " href="cc_cc_form_full_1060x600_r3_no_back_gpay.jpg" target="_blank"><div class="crop" style="background-image:url('cc_cc_form_full_1060x600_r3_no_back_gpay.jpg');background-size:200% 100%;background-position:100% 0"></div><span>Final (4 s)</span></a></div>
+  </div></div></details></section>
+  <section id="ignored"><h2>⏭️ On the developers' ignore list, not checked <small>91 · their loading backgrounds do not reach these (data/template-background-ignore.json)</small></h2>
+    
+    <details><summary>show 91</summary><div class="names"><span><span class="kind">PP</span> pp_radio_full_nba_dynamic_r1</span><span><span class="kind">PP</span> pp_one_cta_470x290_dynamic_r1</span><span><span class="kind">PP</span> pp_store_product_bundle_r1</span><span><span class="kind">PP</span> pp_radio_468x770_r2_dynamic</span><span><span class="kind">PP</span> pp_radio_468x770_r1_dynamic_bundle</span><span><span class="kind">PP</span> pp_radio_468x770_r1_dynamic_black_friday</span><span><span class="kind">PP</span> pp_radio_468x770_r1_dynamic_halloween</span><span><span class="kind">PP</span> pp_radio_468x770_r1_dynamic_bundle_black_friday</span><span><span class="kind">PP</span> pp_radio_468x770_r1_dynamic_bundle_halloween</span><span><span class="kind">PP</span> pp_radio_full_onboarding_r11_dynamic_black_friday</span><span><span class="kind">PP</span> pp_radio_iolo_1256x720_r1_dynamic</span><span><span class="kind">PP</span> pp_radio_full_super_bowl_dynamic_r1</span><span><span class="kind">PP</span> pp_radio_full_valentine_dynamic_r1</span><span><span class="kind">PP</span> pp_card_full_gift_dynamic_r1</span><span><span class="kind">PP</span> pp_full_one_cta_dynamic_r1</span><span><span class="kind">PP</span> pp_radio_full_womans_day_dynamic_r1</span><span><span class="kind">PP</span> pp_radio_468x770_r1_dynamic</span><span><span class="kind">PP</span> pp_card_full_gift_r1_text_3a_dynamic</span><span><span class="kind">PP</span> pp_radio_full_onboarding_r13_counter_dynamic</span><span><span class="kind">PP</span> pp_full_one_cta_dynamic_r2</span><span><span class="kind">CC</span> cc_coupon_full_1460x720_r1</span><span><span class="kind">CC</span> cc_form_coupon_full_1460x720_r2</span><span><span class="kind">CC</span> cc_form_fast_776x428_r1</span><span><span class="kind">CC</span> cc_form_fast_800x425_r2</span><span><span class="kind">CC</span> cc_form_fast_800x425_r3</span><span><span class="kind">CC</span> cc_form_fast_800x425_r4</span><span><span class="kind">CC</span> cc_form_fast_fullxfull_r1</span><span><span class="kind">CC</span> cc_form_full_1296_r1_purple</span><span><span class="kind">CC</span> cc_form_full_1296_r1_purple_gbp</span><span><span class="kind">CC</span> cc_form_full_1296_r1_purple_paypal</span><span><span class="kind">CC</span> cc_form_full_1296_r1_purple_paypal_gpay</span><span><span class="kind">CC</span> cc_form_full_1296_r2_purple</span><span><span class="kind">CC</span> cc_form_full_1296_r2_purple_gbp</span><span><span class="kind">CC</span> cc_form_full_1460x720_r01_fomo</span><span><span class="kind">CC</span> cc_form_full_1460x720_r01_review</span><span><span class="kind">CC</span> cc_form_full_1460x720_r01_scarcity</span><span><span class="kind">CC</span> cc_form_full_1460x720_r01_scarcity_fomo</span><span><span class="kind">CC</span> cc_form_full_1460x720_r01_timer_1</span><span><span class="kind">CC</span> cc_form_full_1460x720_r02_addon_1</span><span><span class="kind">CC</span> cc_form_full_1460x720_r02_addon_2</span><span><span class="kind">CC</span> cc_form_full_1460x720_r02_paypal</span><span><span class="kind">CC</span> cc_form_full_store_r1_purple</span><span><span class="kind">CC</span> cc_form_onboarding_r1_addon</span><span><span class="kind">CC</span> cc_form_onboarding_registration_r1_gpay_nox_policy</span><span><span class="kind">CC</span> cc_form_onboarding_registration_r1_nox_video_3a</span><span><span class="kind">CC</span> cc_form_onboarding_registration_r1_nox_video_3b</span><span><span class="kind">CC</span> cc_form_onboarding_registration_r1_nox_video_3c</span><span><span class="kind">CC</span> cc_form_onboarding_registration_r1_nox_video_3d</span><span><span class="kind">CC</span> cc_form_onboarding_registration_r1_nox_video_3e</span><span><span class="kind">CC</span> cc_form_sa_full_1460x720_r1</span><span><span class="kind">CC</span> cc_form_store_820x492_r1</span><span><span class="kind">CC</span> cc_form_store_r2</span><span><span class="kind">CC</span> cc_form_store_r2_blue</span><span><span class="kind">CC</span> cc_form_store_r2_blue_valid</span><span><span class="kind">CC</span> cc_form_store_r3_blue</span><span><span class="kind">CC</span> cc_form_store_r3_purple</span><span><span class="kind">CC</span> cc_store_1200x800_r1</span><span><span class="kind">CC</span> cc_store_1200x800_r1_blue</span><span><span class="kind">CC</span> cc_store_1200x800_r1_no_gpay</span><span><span class="kind">CC</span> cc_store_1200x800_r1_valid</span><span><span class="kind">TY</span> 1200_800_store_blue.i0</span><span><span class="kind">TY</span> 1200_800_store_blue.i1</span><span><span class="kind">TY</span> 1200_800_store_blue.i2</span><span><span class="kind">TY</span> 1200_800_store_bright.i2</span><span><span class="kind">TY</span> 1200_800_store_purple.i0</span><span><span class="kind">TY</span> 1200_800_store_purple.i1</span><span><span class="kind">TY</span> 1200_800_store_purple.i2</span><span><span class="kind">TY</span> 600_400_white_blue.i0</span><span><span class="kind">TY</span> 600_400_white_blue.i1</span><span><span class="kind">TY</span> 600_400_white_blue.i2</span><span><span class="kind">TY</span> 600_400_white_blue_es.i0</span><span><span class="kind">TY</span> 600_400_white_blue_es.i1</span><span><span class="kind">TY</span> 600_400_white_blue_es.i2</span><span><span class="kind">TY</span> 600_400_white_blue_it.i0</span><span><span class="kind">TY</span> 600_400_white_blue_it.i1</span><span><span class="kind">TY</span> 600_400_white_blue_it.i2</span><span><span class="kind">TY</span> 600_400_white_blue_skip.i0</span><span><span class="kind">TY</span> 600_400_white_blue_skip.i1</span><span><span class="kind">TY</span> 600_400_white_blue_skip.i2</span><span><span class="kind">TY</span> 800_580_purple.i0</span><span><span class="kind">TY</span> 800_580_purple.i1</span><span><span class="kind">TY</span> 800_580_purple.i2</span><span><span class="kind">TY</span> 820_492_r1.i0</span><span><span class="kind">TY</span> FULL_FULL_onboarding_11.i0</span><span><span class="kind">TY</span> FULL_FULL_store_blue.i0</span><span><span class="kind">TY</span> FULL_FULL_store_blue.i1</span><span><span class="kind">TY</span> FULL_FULL_store_blue.i2</span><span><span class="kind">TY</span> FULL_FULL_store_bright.i2</span><span><span class="kind">TY</span> FULL_FULL_store_purple.i0</span><span><span class="kind">TY</span> FULL_FULL_store_purple.i1</span><span><span class="kind">TY</span> FULL_FULL_store_purple.i2</span></div></details>
+  </section>
+</main></body></html>
