@@ -259,3 +259,7 @@ date,window,attempt,startedAt,runId,suite,version,dsrVersion,key,text
 2026-12-21,2026-12-21-morning,1,2026-12-21T03:24:55.3029724Z,20261221-042404-random-apps-2050h-slot3,random-apps,2050h,,e5df6caa27,Install button not found (or page still loading) for Opera Browser
 2026-12-22,2026-12-22-morning,1,2026-12-22T04:57:59.4813444Z,20261222-055706-ui-start-menu-2050ja-slot5,ui-start-menu,2050ja,,77ba0fc5f5,"Expected the 'Explore' sidebar beside the Start Menu for <VER>, found the older Start Menu panel instead."
 2026-12-22,2026-12-22-morning,1,2026-12-22T05:31:36.0701219Z,20261222-063041-after-install-2050ja-slot5,after-install,2050ja,,2109614244,"Expected the 'Explore' sidebar beside the Start Menu for <VER>, found the older Start Menu panel instead."
+2026-12-23,2026-12-23-morning,1,2026-12-23T04:36:24.9255237Z,20261223-053533-search-partial-2050h-slot3,search-partial,2050h,,5b1d1b878e,Could not find exact match for app name on the page
+2026-12-23,2026-12-23-morning,1,2026-12-23T04:44:13.6819554Z,20261223-054319-search-partial-2050g-slot1,search-partial,2050g,,5b1d1b878e,Could not find exact match for app name on the page
+2026-12-23,2026-12-23-morning,1,2026-12-23T06:25:49.2432520Z,20261223-072450-search-partial-2050ja-slot5,search-partial,2050ja,,5b1d1b878e,Could not find exact match for app name on the page
+2026-12-23,2026-12-23-morning,1,2026-12-23T06:23:43.5904576Z,20261223-072251-search-partial-2050j-slot4,search-partial,2050j,,5b1d1b878e,Could not find exact match for app name on the page
