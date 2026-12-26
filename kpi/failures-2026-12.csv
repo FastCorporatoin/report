@@ -267,3 +267,5 @@ date,window,attempt,startedAt,runId,suite,version,dsrVersion,key,text
 2026-12-25,2026-12-25-morning,1,2026-12-25T04:12:15.5574057Z,20261225-051121-install-2-2050g-slot1,install-2,2050g,,c0765191e5,Installer process did not terminate after cancellation (waited <VER>).
 2026-12-25,2026-12-25-morning,1,2026-12-25T06:24:50.6227218Z,20261225-072356-install-2-2050j-slot4,install-2,2050j,,c0765191e5,Installer process did not terminate after cancellation (waited <VER>).
 2026-12-25,2026-12-25-morning,1,2026-12-25T06:29:57.9345488Z,20261225-072903-install-3-2050j-slot4,install-3,2050j,,54c0ded1ef,Installer process did not terminate after cancellation (waited <VER>).
+2026-12-26,2026-12-26-morning,1,2026-12-26T06:06:44.1766838Z,20261226-070552-ui-start-menu-2050ja-slot5,ui-start-menu,2050ja,,77ba0fc5f5,"Expected the 'Explore' sidebar beside the Start Menu for <VER>, found the older Start Menu panel instead."
+2026-12-26,2026-12-26-morning,1,2026-12-26T07:06:39.7189266Z,20261226-080545-after-install-2050ja-slot5,after-install,2050ja,,2109614244,"Expected the 'Explore' sidebar beside the Start Menu for <VER>, found the older Start Menu panel instead."
