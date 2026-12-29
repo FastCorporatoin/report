@@ -270,3 +270,4 @@ date,window,attempt,startedAt,runId,suite,version,dsrVersion,key,text
 2026-12-26,2026-12-26-morning,1,2026-12-26T06:06:44.1766838Z,20261226-070552-ui-start-menu-2050ja-slot5,ui-start-menu,2050ja,,77ba0fc5f5,"Expected the 'Explore' sidebar beside the Start Menu for <VER>, found the older Start Menu panel instead."
 2026-12-26,2026-12-26-morning,1,2026-12-26T07:06:39.7189266Z,20261226-080545-after-install-2050ja-slot5,after-install,2050ja,,2109614244,"Expected the 'Explore' sidebar beside the Start Menu for <VER>, found the older Start Menu panel instead."
 2026-12-28,2026-12-28-morning,1,2026-12-28T03:29:17.8565466Z,20261228-042823-random-apps-2050h-slot3,random-apps,2050h,,51b68c9bf2,Install button not found (or page still loading) for Spotify - Music and Podcasts
+2026-12-29,2026-12-29-morning,1,2026-12-29T04:17:25.8854289Z,20261229-051633-metrics-2050h-slot3,metrics,2050h,,5a30551158,'I Agree' button not found in 'Setup Wizard'
